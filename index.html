@@ -15,13 +15,12 @@
           colors: {
             cream: '#FAF6F0',
             creamDark: '#F1EAE0',
-            sage: '#5E7363',
-            sageDark: '#47594B',
-            terracotta: '#B86B4B',
-            terracottaDark: '#9A5437',
             ink: '#2A2623',
-            muted: '#69625B',
-            line: '#E4DBD0'
+            sage: '#4B5842',
+            sageDark: '#3A4533',
+            terracotta: '#B86B4B',
+            muted: '#6E675F',
+            line: '#E4DDD2'
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -29,14 +28,14 @@
           }
         }
       }
-    };
+    }
   </script>
   <style>
     html { scroll-behavior: smooth; }
     body {
       background-color: #FAF6F0;
       color: #2A2623;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     }
     .font-editorial {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -47,7 +46,7 @@
 
   <!-- Top Announcement Strip -->
   <div class="bg-sage text-cream text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
-    <span>Quiet Nook Goods — Thoughtful everyday pieces • All-in pricing with zero extra shipping fees</span>
+    <span>Quiet Nook Goods • Thoughtful everyday pieces • All-in pricing with zero extra shipping fees</span>
   </div>
 
   <!-- Sticky Mobile-First Header -->
@@ -55,880 +54,490 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
       <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
-        <span class="w-9 h-9 rounded-full bg-sage text-cream font-editorial text-xl font-semibold flex items-center justify-center shadow-xs group-hover:bg-sageDark transition">
-          Q
-        </span>
+        <span class="w-9 h-9 rounded-full bg-sage text-cream font-editorial text-xl font-semibold flex items-center justify-center">Q</span>
         <div>
-          <span class="block font-editorial text-xl sm:text-2xl font-semibold leading-none tracking-tight text-ink">
-            Quiet Nook Goods
-          </span>
-          <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">
-            Boutique Edit
-          </span>
+          <span class="block font-editorial text-xl sm:text-2xl font-semibold leading-none tracking-tight text-ink">Quiet Nook Goods</span>
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Boutique Edit</span>
         </div>
       </button>
 
       <!-- Desktop Navigation -->
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link py-1 border-b-2 border-transparent hover:text-terracotta transition">Home</button>
-        <button type="button" data-nav="shop" onclick="navigateTo('shop')" class="nav-link py-1 border-b-2 border-transparent hover:text-terracotta transition">Shop</button>
-        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1 border-b-2 border-transparent hover:text-terracotta transition">About</button>
-        <button type="button" data-nav="faq" onclick="navigateTo('faq')" class="nav-link py-1 border-b-2 border-transparent hover:text-terracotta transition">FAQ</button>
-        <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-link py-1 border-b-2 border-transparent hover:text-terracotta transition">Contact</button>
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link py-1 border-b-2 border-sage text-ink">Home</button>
+        <button type="button" data-nav="shop" onclick="navigateTo('shop')" class="nav-link py-1 border-b-2 border-transparent text-muted hover:text-ink">Shop</button>
+        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1 border-b-2 border-transparent text-muted hover:text-ink">About & FAQ</button>
       </nav>
 
-      <!-- Right Actions: Cart + Mobile Menu -->
+      <!-- Cart Trigger -->
       <div class="flex items-center gap-2">
-        <button
-          type="button"
-          onclick="openCart()"
-          aria-label="Open shopping bag"
-          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-creamDark hover:bg-line/70 text-ink text-sm font-medium transition border border-line"
-        >
-          <svg class="w-4 h-4 text-sageDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
+        <button type="button" onclick="navigateTo('shop')" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-creamDark/60 text-ink">Shop</button>
+        <button type="button" onclick="toggleCart(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ink text-cream text-xs sm:text-sm font-semibold hover:bg-sage transition">
           <span>Bag</span>
-          <span id="cart-count-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-cream text-xs font-semibold flex items-center justify-center">
-            0
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onclick="toggleMobileMenu()"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          id="mobile-menu-btn"
-          class="md:hidden p-2 rounded-full bg-creamDark hover:bg-line/70 text-ink border border-line transition"
-        >
-          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <span id="cart-count" class="px-2 py-0.5 rounded-full bg-cream text-ink text-xs font-bold">0</span>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-panel" class="hidden md:hidden border-t border-line bg-cream px-4 py-3 space-y-1">
-      <button type="button" data-nav="home" onclick="navigateTo('home'); closeMobileMenu();" class="nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-creamDark transition">Home</button>
-      <button type="button" data-nav="shop" onclick="navigateTo('shop'); closeMobileMenu();" class="nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-creamDark transition">Shop</button>
-      <button type="button" data-nav="about" onclick="navigateTo('about'); closeMobileMenu();" class="nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-creamDark transition">About</button>
-      <button type="button" data-nav="faq" onclick="navigateTo('faq'); closeMobileMenu();" class="nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-creamDark transition">FAQ</button>
-      <button type="button" data-nav="contact" onclick="navigateTo('contact'); closeMobileMenu();" class="nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-creamDark transition">Contact</button>
     </div>
   </header>
 
-  <!-- Main Content Area (Separate Views) -->
+  <!-- MAIN CONTENT -->
   <main class="flex-1">
 
     <!-- ==================== VIEW 1: HOME ==================== -->
-    <section id="view-home" class="page-view">
-      <!-- Hero Banner -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-14 sm:pb-16">
-        <div class="rounded-3xl bg-creamDark border border-line p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage/15 text-sageDark text-xs font-semibold tracking-wide uppercase">
-              Calm Living • Curated Soon
-            </span>
-            <h1 class="font-editorial text-4xl sm:text-6xl font-semibold text-ink leading-[1.06]">
-              Warm, unhurried essentials for quiet corners.
-            </h1>
-            <p class="text-muted text-base sm:text-lg leading-relaxed max-w-xl">
-              Quiet Nook Goods is a small-batch boutique storefront in the making. Every piece is chosen with intention, priced transparently with shipping already included, and backed by personal support on WhatsApp, phone, and Gmail.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onclick="navigateTo('shop')"
-                class="px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-cream text-sm font-semibold shadow-sm transition"
-              >
-                Explore the Shop
-              </button>
-              <button
-                type="button"
-                onclick="navigateTo('contact')"
-                class="px-6 py-3.5 rounded-full bg-cream hover:bg-white text-ink border border-line text-sm font-semibold transition"
-              >
-                Talk to Us
-              </button>
+    <section id="view-home" class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+      <div class="rounded-3xl bg-creamDark/80 border border-line p-7 sm:p-12 grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Curated Living • Direct Checkout</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-tight text-ink">
+            Calm, tactile essentials crafted for slower mornings.
+          </h1>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Small-batch stoneware, organic linens, and brass desk objects—priced transparently with free shipping and instant UPI or WhatsApp checkout.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" onclick="navigateTo('shop')" class="px-6 py-3 rounded-full bg-sage text-cream text-sm font-semibold hover:bg-sageDark transition">
+              Explore Collection
+            </button>
+            <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-full border border-line bg-cream text-ink text-sm font-semibold hover:bg-creamDark transition">
+              Our Story & Shipping
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-cream border border-line p-5 flex flex-col justify-between aspect-square">
+            <span class="text-3xl">🏺</span>
+            <div>
+              <p class="font-editorial text-xl font-semibold">Hand-Thrown</p>
+              <p class="text-xs text-muted mt-0.5">Matte stoneware ceramics</p>
             </div>
           </div>
-
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-cream border border-line p-6 sm:p-7 space-y-5">
-              <div class="flex items-center justify-between border-b border-line pb-4">
-                <span class="text-xs uppercase tracking-[0.16em] text-muted font-semibold">Storefront Status</span>
-                <span class="px-2.5 py-1 rounded-full bg-terracotta/15 text-terracottaDark text-xs font-semibold">
-                  Stock Arriving Soon
-                </span>
-              </div>
-              <p class="font-editorial text-2xl text-ink leading-snug">
-                “We are finalizing our wholesale selection so your first drop feels calm, cohesive, and worth keeping.”
-              </p>
-              <ul class="space-y-2.5 text-sm text-muted">
-                <li class="flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-sage"></span>
-                  <span>Simple all-inclusive prices — no surprise shipping checkout fees</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-sage"></span>
-                  <span>Direct human replies via WhatsApp, call, or Gmail</span>
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-sage"></span>
-                  <span>Dedicated pages for Shop, About, FAQ, and Contact</span>
-                </li>
-              </ul>
+          <div class="rounded-2xl bg-sage text-cream p-5 flex flex-col justify-between aspect-square">
+            <span class="text-3xl">🕯️</span>
+            <div>
+              <p class="font-editorial text-xl font-semibold">Pure Soy & Beeswax</p>
+              <p class="text-xs text-cream/80 mt-0.5">Botanical essential oils</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-creamDark border border-line p-5 flex flex-col justify-between aspect-square">
+            <span class="text-3xl">🧵</span>
+            <div>
+              <p class="font-editorial text-xl font-semibold">Washed Linen</p>
+              <p class="text-xs text-muted mt-0.5">Breathable table & home</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-cream border border-line p-5 flex flex-col justify-between aspect-square">
+            <span class="text-3xl">⚡</span>
+            <div>
+              <p class="font-editorial text-xl font-semibold">Instant UPI Pay</p>
+              <p class="text-xs text-muted mt-0.5">GPay, PhonePe & Paytm</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Featured Categories Preview -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <!-- Featured Picks -->
+      <div class="space-y-5">
+        <div class="flex items-end justify-between">
           <div>
-            <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Curated Collections</p>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink mt-1">What’s Coming to the Nook</h2>
+            <p class="text-xs uppercase tracking-[0.18em] text-muted">Editor's Selection</p>
+            <h2 class="font-editorial text-3xl font-semibold mt-1">Signature Pieces</h2>
           </div>
-          <button type="button" onclick="navigateTo('shop')" class="text-sm font-semibold text-sageDark hover:text-terracotta transition self-start sm:self-auto">
-            View full shop page →
-          </button>
+          <button type="button" onclick="navigateTo('shop')" class="text-sm font-semibold text-sage hover:underline">View all →</button>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <button type="button" onclick="openCategoryInShop('home-living')" class="text-left rounded-2xl bg-creamDark/70 hover:bg-creamDark border border-line p-6 transition group">
-            <span class="text-xs uppercase tracking-widest text-sageDark font-semibold">01 / Space</span>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mt-2 group-hover:text-terracotta transition">Home & Living</h3>
-            <p class="text-sm text-muted mt-2 leading-relaxed">
-              Tactile accents, tabletop pieces, and cozy details crafted to soften everyday rooms.
-            </p>
-          </button>
-
-          <button type="button" onclick="openCategoryInShop('everyday-essentials')" class="text-left rounded-2xl bg-creamDark/70 hover:bg-creamDark border border-line p-6 transition group">
-            <span class="text-xs uppercase tracking-widest text-sageDark font-semibold">02 / Ritual</span>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mt-2 group-hover:text-terracotta transition">Everyday Essentials</h3>
-            <p class="text-sm text-muted mt-2 leading-relaxed">
-              Practical daily staples selected for durability, warmth, and uncluttered routines.
-            </p>
-          </button>
-
-          <button type="button" onclick="openCategoryInShop('new-arrivals')" class="text-left rounded-2xl bg-creamDark/70 hover:bg-creamDark border border-line p-6 transition group">
-            <span class="text-xs uppercase tracking-widest text-sageDark font-semibold">03 / First Drop</span>
-            <h3 class="font-editorial text-2xl font-semibold text-ink mt-2 group-hover:text-terracotta transition">New Arrivals</h3>
-            <p class="text-sm text-muted mt-2 leading-relaxed">
-              Fresh wholesale batches added right as they arrive and pass our quality check.
-            </p>
-          </button>
-        </div>
+        <div id="featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
     <!-- ==================== VIEW 2: SHOP ==================== -->
-    <section id="view-shop" class="page-view hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-6 mb-8">
-          <div>
-            <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Storefront Catalog</p>
-            <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">Shop Quiet Nook Goods</h1>
-            <p class="text-sm sm:text-base text-muted mt-2">
-              Every listed item includes shipping in its displayed price — no separate shipping charges are added.
-            </p>
-          </div>
-
-          <!-- Category Filter Pills -->
-          <div id="category-filters" class="flex flex-wrap gap-2">
-            <button type="button" data-category="all" onclick="setShopCategory('all')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-cream transition">
-              All Items
-            </button>
-            <button type="button" data-category="home-living" onclick="setShopCategory('home-living')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
-              Home & Living
-            </button>
-            <button type="button" data-category="everyday-essentials" onclick="setShopCategory('everyday-essentials')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
-              Everyday Essentials
-            </button>
-            <button type="button" data-category="new-arrivals" onclick="setShopCategory('new-arrivals')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
-              New Arrivals
-            </button>
-          </div>
+    <section id="view-shop" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-muted">All-In Pricing • Free Delivery</p>
+          <h1 class="font-editorial text-3xl sm:text-4xl font-semibold mt-1">Shop the Edit</h1>
         </div>
-
-        <!-- Product Grid or Empty Inventory State -->
-        <div id="shop-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: ABOUT ==================== -->
-    <section id="view-about" class="page-view hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
-        <div class="space-y-4">
-          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Our Story</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink leading-tight">
-            Built for calm spaces and honest, straightforward shopping.
-          </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed">
-            Quiet Nook Goods was created to bring together practical, comforting pieces without noisy sales gimmicks or confusing checkout extras. Rather than inflating prices at the last step with surprise shipping fees, we fold shipping directly into our item pricing so what you see is clear from the start.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div class="rounded-2xl bg-creamDark border border-line p-6 space-y-2.5">
-            <h2 class="font-editorial text-2xl font-semibold text-ink">Thoughtful Sourcing</h2>
-            <p class="text-sm text-muted leading-relaxed">
-              We are curating our wholesale inventory deliberately so every item earned its place in the store for usefulness, finish, and everyday appeal.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-creamDark border border-line p-6 space-y-2.5">
-            <h2 class="font-editorial text-2xl font-semibold text-ink">Direct, Personal Care</h2>
-            <p class="text-sm text-muted leading-relaxed">
-              Have a question before or after ordering? Reach out directly by phone, WhatsApp, or Gmail and connect without automated runarounds.
-            </p>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-sage/10 border border-sage/25 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink">Want updates when the first stock lands?</h3>
-            <p class="text-sm text-muted mt-1">Message us on WhatsApp or email us anytime.</p>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <a
-              href="https://wa.me/918590329591?text=Hello%20Quiet%20Nook%20Goods%2C%20I%27d%20love%20to%20know%20when%20new%20items%20arrive%21"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-5 py-2.5 rounded-full bg-sage hover:bg-sageDark text-cream text-sm font-semibold transition"
-            >
-              Chat on WhatsApp
-            </a>
-            <button
-              type="button"
-              onclick="navigateTo('contact')"
-              class="px-5 py-2.5 rounded-full bg-cream hover:bg-white text-ink border border-line text-sm font-semibold transition"
-            >
-              Contact Page
-            </button>
-          </div>
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-category="all" onclick="setShopCategory('all')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ink text-cream border border-ink transition">
+            All Items
+          </button>
+          <button type="button" data-category="home-living" onclick="setShopCategory('home-living')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
+            Home & Living
+          </button>
+          <button type="button" data-category="everyday-essentials" onclick="setShopCategory('everyday-essentials')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
+            Everyday Essentials
+          </button>
+          <button type="button" data-category="new-arrivals" onclick="setShopCategory('new-arrivals')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
+            New Arrivals
+          </button>
         </div>
       </div>
+
+      <!-- Product Grid -->
+      <div id="shop-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ==================== VIEW 4: FAQ ==================== -->
-    <section id="view-faq" class="page-view hidden">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="mb-8">
-          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Helpful Answers</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">Frequently Asked Questions</h1>
-        </div>
-
-        <div class="space-y-4">
-          <details open class="rounded-2xl bg-creamDark/70 border border-line p-5">
-            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>Why is the shop currently showing no products?</span>
-              <span class="text-terracotta text-lg">+</span>
-            </summary>
-            <p class="text-sm text-muted mt-3 leading-relaxed">
-              We are currently preparing our wholesale stock so the catalog launches with real, ready-to-ship items. Check back on the Shop page soon or reach out on WhatsApp to ask about upcoming pieces.
-            </p>
-          </details>
-
-          <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
-            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>Do you charge extra shipping fees at checkout?</span>
-              <span class="text-terracotta text-lg">+</span>
-            </summary>
-            <p class="text-sm text-muted mt-3 leading-relaxed">
-              No. Shipping is already built into our product prices, so there are no separate shipping charges or hidden delivery line items.
-            </p>
-          </details>
-
-          <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
-            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>How can I place an order or ask a question?</span>
-              <span class="text-terracotta text-lg">+</span>
-            </summary>
-            <p class="text-sm text-muted mt-3 leading-relaxed">
-              Once items are added to your bag, you can review your order summary and share it straight to WhatsApp, or contact us directly by calling <a href="tel:+918590329591" class="underline text-ink font-medium">+91 8590329591</a>, messaging <a href="https://wa.me/918590329591" target="_blank" rel="noopener noreferrer" class="underline text-ink font-medium">WhatsApp</a>, or emailing <a href="mailto:quietnookgoods@gmail.com" class="underline text-ink font-medium">quietnookgoods@gmail.com</a>.
-            </p>
-          </details>
-
-          <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
-            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-4">
-              <span>Where can I read your store policies?</span>
-              <span class="text-terracotta text-lg">+</span>
-            </summary>
-            <p class="text-sm text-muted mt-3 leading-relaxed">
-              You can open our <button type="button" onclick="openPolicyModal('privacy')" class="underline text-ink font-medium">Privacy Policy</button>, <button type="button" onclick="openPolicyModal('terms')" class="underline text-ink font-medium">Terms of Service</button>, or <button type="button" onclick="openPolicyModal('returns')" class="underline text-ink font-medium">Returns & Support</button> anytime from the footer.
-            </p>
-          </details>
-        </div>
+    <!-- ==================== VIEW 3: ABOUT & FAQ ==================== -->
+    <section id="view-about" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+      <div class="space-y-3">
+        <p class="text-xs uppercase tracking-[0.18em] text-sage font-semibold">About Quiet Nook Goods</p>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-semibold">Thoughtful objects, honest pricing.</h1>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          We curate small-batch home goods and daily carry pieces designed to age gracefully. Every price listed includes packaging and tracked doorstep shipping across India—no surprise fees at checkout.
+        </p>
       </div>
-    </section>
 
-    <!-- ==================== VIEW 5: CONTACT ==================== -->
-    <section id="view-contact" class="page-view hidden">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="mb-8">
-          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Direct Channels</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-ink mt-1">Contact Quiet Nook Goods</h1>
-          <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
-            Reach out directly via WhatsApp, an immediate phone call, or Gmail—or send a quick note using the form below.
+      <div class="space-y-3">
+        <h2 class="font-editorial text-2xl font-semibold">Frequently Asked Questions</h2>
+
+        <details class="rounded-2xl bg-creamDark/70 border border-line p-5" open>
+          <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
+            <span>Are there any extra shipping charges?</span>
+            <span class="text-sage text-lg">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            No. Shipping is already built into our product prices, so there are no separate shipping charges or hidden delivery line items.
           </p>
-        </div>
+        </details>
 
-        <!-- High-Intent Direct Contact Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-          <!-- WhatsApp -->
-          <div class="rounded-2xl bg-creamDark border border-line p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-xs uppercase tracking-widest text-sageDark font-semibold">Instant Chat</span>
-              <h2 class="font-editorial text-2xl font-semibold text-ink">WhatsApp</h2>
-              <p class="text-sm text-muted">+91 8590329591</p>
-            </div>
-            <a
-              id="contact-whatsapp-link"
-              href="https://wa.me/918590329591?text=Hello%20Quiet%20Nook%20Goods%2C%20I%20would%20like%20to%20get%20in%20touch."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full text-center py-3 px-4 rounded-xl bg-sage hover:bg-sageDark text-cream text-sm font-semibold transition"
-            >
-              Chat on WhatsApp
-            </a>
-          </div>
-
-          <!-- Immediate Phone Call -->
-          <div class="rounded-2xl bg-creamDark border border-line p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Voice Line</span>
-              <h2 class="font-editorial text-2xl font-semibold text-ink">Call Now</h2>
-              <p class="text-sm text-muted">+91 8590329591</p>
-            </div>
-            <a
-              id="contact-call-link"
-              href="tel:+918590329591"
-              class="w-full text-center py-3 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-cream text-sm font-semibold transition"
-            >
-              Call +91 8590329591
-            </a>
-          </div>
-
-          <!-- Email / Gmail -->
-          <div class="rounded-2xl bg-creamDark border border-line p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-xs uppercase tracking-widest text-muted font-semibold">Email & Gmail</span>
-              <h2 class="font-editorial text-2xl font-semibold text-ink">Gmail</h2>
-              <p class="text-sm text-muted break-all">quietnookgoods@gmail.com</p>
-            </div>
-            <div class="space-y-2">
-              <a
-                id="contact-mailto-link"
-                href="mailto:quietnookgoods@gmail.com?subject=Inquiry%20for%20Quiet%20Nook%20Goods"
-                class="block w-full text-center py-3 px-4 rounded-xl bg-ink hover:bg-ink/85 text-cream text-sm font-semibold transition"
-              >
-                Email via Mail / Gmail
-              </a>
-              <a
-                id="contact-gmail-web-link"
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=quietnookgoods@gmail.com&su=Inquiry%20for%20Quiet%20Nook%20Goods"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block w-full text-center py-2 px-3 rounded-xl bg-cream hover:bg-white text-ink border border-line text-xs font-semibold transition"
-              >
-                Open Gmail Compose Web
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick Inquiry Form -->
-        <div class="rounded-2xl bg-creamDark/70 border border-line p-6 sm:p-8">
-          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-ink mb-1">Send a Quick Message</h2>
-          <p class="text-sm text-muted mb-6">
-            Fill in your details below to prepare a message or send directly via Gmail or WhatsApp.
+        <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
+          <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
+            <span>How does payment and order confirmation work?</span>
+            <span class="text-sage text-lg">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            Add your items to the bag, enter your delivery address, and tap <strong>Pay via UPI App</strong> (opens Google Pay, PhonePe, Paytm, or BHIM with your exact order total) or scan the QR code. Then tap <strong>Confirm Order on WhatsApp</strong> so we can dispatch your tracking link right away.
           </p>
+        </details>
 
-          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="c-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Your Name</label>
-                <input id="c-name" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-line text-sm text-ink focus:outline-none focus:border-sage" />
-              </div>
-              <div>
-                <label for="c-email" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Your Email</label>
-                <input id="c-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-line text-sm text-ink focus:outline-none focus:border-sage" />
-              </div>
-            </div>
-
-            <div>
-              <label for="c-message" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Message</label>
-              <textarea id="c-message" rows="4" required placeholder="How can we help?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-line text-sm text-ink focus:outline-none focus:border-sage"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="submit" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-cream text-sm font-semibold transition">
-                Save & Prepare Message
-              </button>
-              <a
-                id="form-gmail-compose-btn"
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=quietnookgoods@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-5 py-3 rounded-full bg-cream hover:bg-white text-ink border border-line text-sm font-semibold transition"
-              >
-                Compose in Gmail
-              </a>
-            </div>
-          </form>
-
-          <div id="contact-confirmation" class="hidden mt-5 rounded-xl bg-sage/15 border border-sage/30 p-4 text-sm text-ink space-y-2">
-            <p class="font-semibold text-sageDark">Your note is ready below.</p>
-            <p id="contact-summary-text" class="text-muted"></p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <a id="dynamic-wa-send" href="https://wa.me/918590329591" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-sageDark">Send on WhatsApp</a>
-              <a id="dynamic-gmail-send" href="https://mail.google.com/mail/?view=cm&fs=1&to=quietnookgoods@gmail.com" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-terracottaDark">Open in Gmail</a>
-            </div>
-          </div>
-        </div>
+        <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
+          <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
+            <span>How fast do orders ship?</span>
+            <span class="text-sage text-lg">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            Orders confirmed before 4:00 PM IST ship the next business day and typically arrive within 3–5 business days.
+          </p>
+        </details>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-creamDark border-t border-line mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-      <div class="space-y-2.5">
-        <p class="font-editorial text-2xl font-semibold text-ink">Quiet Nook Goods</p>
-        <p class="text-muted leading-relaxed">
-          Boutique storefront for calm everyday living. All-inclusive pricing with zero extra shipping fees.
-        </p>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-xs uppercase tracking-widest font-semibold text-ink">Pages</p>
-        <ul class="space-y-1.5 text-muted">
-          <li><button type="button" onclick="navigateTo('home')" class="hover:text-ink transition">Home</button></li>
-          <li><button type="button" onclick="navigateTo('shop')" class="hover:text-ink transition">Shop</button></li>
-          <li><button type="button" onclick="navigateTo('about')" class="hover:text-ink transition">About</button></li>
-          <li><button type="button" onclick="navigateTo('faq')" class="hover:text-ink transition">FAQ</button></li>
-          <li><button type="button" onclick="navigateTo('contact')" class="hover:text-ink transition">Contact</button></li>
-        </ul>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-xs uppercase tracking-widest font-semibold text-ink">Direct Contact</p>
-        <ul class="space-y-1.5 text-muted">
-          <li><a href="tel:+918590329591" class="hover:text-ink transition">Call: +91 8590329591</a></li>
-          <li><a href="https://wa.me/918590329591" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">WhatsApp: +91 8590329591</a></li>
-          <li><a href="mailto:quietnookgoods@gmail.com" class="hover:text-ink transition">quietnookgoods@gmail.com</a></li>
-          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=quietnookgoods@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">Gmail Web Compose</a></li>
-        </ul>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-xs uppercase tracking-widest font-semibold text-ink">Policies</p>
-        <ul class="space-y-1.5 text-muted">
-          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-ink transition">Privacy Policy</button></li>
-          <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-ink transition">Terms of Service</button></li>
-          <li><button type="button" onclick="openPolicyModal('returns')" class="hover:text-ink transition">Returns & Support</button></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="border-t border-line py-4 px-4 sm:px-6 text-center text-xs text-muted">
-      © <span id="footer-year">2026</span> Quiet Nook Goods. All rights reserved.
+  <footer class="border-t border-line bg-creamDark/50 py-8 px-4 sm:px-6 text-xs text-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-editorial text-base text-ink font-semibold">Quiet Nook Goods</p>
+      <p>© 2026 Quiet Nook Goods • All-in pricing • UPI & Direct Support</p>
     </div>
   </footer>
 
-  <!-- Slide-Out Shopping Bag Drawer -->
-  <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-ink/40 hidden"></div>
-  <aside id="cart-drawer" aria-label="Shopping Bag" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream border-l border-line shadow-2xl translate-x-full transition-transform duration-200 flex flex-col">
-    <div class="px-5 py-4 border-b border-line flex items-center justify-between">
-      <div>
-        <h2 class="font-editorial text-2xl font-semibold text-ink">Your Bag</h2>
-        <p class="text-xs text-muted">Shipping included in item prices</p>
+  <!-- ==================== SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-ink/40 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cream border-l border-line shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-2xl font-semibold">Your Bag & Checkout</h2>
+          <p class="text-xs text-muted">Free tracked delivery included</p>
+        </div>
+        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink hover:bg-creamDark">✕</button>
       </div>
-      <button type="button" onclick="closeCart()" aria-label="Close bag" class="p-2 rounded-full hover:bg-creamDark text-ink">
-        ✕
-      </button>
-    </div>
 
-    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Cart Items -->
+        <div id="cart-items" class="space-y-3"></div>
 
-    <div class="p-5 border-t border-line bg-creamDark/60 space-y-4">
-      <div class="flex items-center justify-between text-sm">
-        <span class="text-muted">Total (Shipping Included)</span>
-        <span id="cart-subtotal" class="text-lg font-bold text-ink">₹0</span>
-      </div>
-      <button
-        type="button"
-        onclick="openCheckoutModal()"
-        id="open-checkout-btn"
-        disabled
-        class="w-full py-3 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark disabled:opacity-45 disabled:pointer-events-none text-cream text-sm font-semibold transition"
-      >
-        Proceed to Order Summary
-      </button>
-    </div>
-  </aside>
+        <!-- Checkout & Payment Section -->
+        <div id="checkout-box" class="hidden space-y-4 pt-4 border-t border-line">
+          <h3 class="font-editorial text-xl font-semibold">1. Delivery Details</h3>
+          <div class="space-y-2.5">
+            <input id="cust-name" type="text" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage" />
+            <input id="cust-phone" type="tel" placeholder="Phone / WhatsApp Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage" />
+            <textarea id="cust-address" rows="2" placeholder="Full Delivery Address & PIN Code *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage"></textarea>
+          </div>
 
-  <!-- Checkout / Order Summary Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50">
-    <div class="w-full max-w-lg rounded-2xl bg-cream border border-line p-6 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b border-line pb-3">
-        <h3 class="font-editorial text-2xl font-semibold text-ink">Order Summary</h3>
-        <button type="button" onclick="closeCheckoutModal()" class="p-1.5 rounded-full hover:bg-creamDark text-ink">✕</button>
-      </div>
-      <p class="text-sm text-muted">
-        Send your bag summary directly to WhatsApp or reach out on phone or Gmail to confirm availability and delivery details.
-      </p>
-      <pre id="checkout-summary-box" class="p-4 rounded-xl bg-creamDark border border-line text-xs text-ink whitespace-pre-wrap font-sans"></pre>
-      <div class="flex flex-wrap gap-2.5 pt-1">
-        <a id="checkout-whatsapp-btn" href="https://wa.me/918590329591" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-sage hover:bg-sageDark text-cream text-sm font-semibold transition">
-          Share on WhatsApp
-        </a>
-        <a href="tel:+918590329591" class="py-2.5 px-4 rounded-xl bg-creamDark hover:bg-line/70 text-ink border border-line text-sm font-semibold transition">
-          Call
-        </a>
-      </div>
-    </div>
-  </div>
+          <h3 class="font-editorial text-xl font-semibold pt-2">2. Instant UPI Payment</h3>
+          <div class="rounded-2xl bg-creamDark/80 border border-line p-4 space-y-3 text-center">
+            <p class="text-xs text-muted">Pay exact total via any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
+            <img id="upi-qr" src="" alt="UPI Payment QR Code" class="w-40 h-40 mx-auto rounded-xl border border-line bg-white p-2" />
+            <p class="text-xs font-medium text-ink">UPI ID: <span id="upi-id-label" class="font-mono font-semibold"></span></p>
+            <a id="upi-pay-link" href="#" class="block w-full py-3 px-4 rounded-full bg-sage text-cream text-sm font-semibold hover:bg-sageDark transition">
+              Pay Now via UPI App (<span id="upi-btn-amount">₹0</span>)
+            </a>
+          </div>
 
-  <!-- Policy Modal -->
-  <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50">
-    <div class="w-full max-w-lg rounded-2xl bg-cream border border-line p-6 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b border-line pb-3">
-        <h3 id="policy-modal-title" class="font-editorial text-2xl font-semibold text-ink">Policy</h3>
-        <button type="button" onclick="closePolicyModal()" class="p-1.5 rounded-full hover:bg-creamDark text-ink">✕</button>
+          <div class="space-y-2">
+            <label class="block text-xs font-medium text-muted">Optional: Enter 12-digit UPI Transaction / UTR Ref after paying</label>
+            <input id="upi-ref" type="text" placeholder="e.g. 432198765432" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage" />
+            <button type="button" onclick="sendWhatsAppOrder()" class="w-full py-3 px-4 rounded-full bg-ink text-cream text-sm font-semibold hover:opacity-90 transition">
+              3. Confirm & Send Order on WhatsApp
+            </button>
+          </div>
+        </div>
       </div>
-      <div id="policy-modal-body" class="text-sm text-muted leading-relaxed space-y-3"></div>
-      <div class="pt-2 text-right">
-        <button type="button" onclick="closePolicyModal()" class="px-5 py-2 rounded-full bg-creamDark hover:bg-line/70 text-ink border border-line text-sm font-semibold transition">
-          Close
-        </button>
+
+      <!-- Drawer Footer -->
+      <div id="cart-footer" class="hidden px-5 py-4 border-t border-line bg-creamDark/60 space-y-2">
+        <div class="flex items-center justify-between text-xs text-muted">
+          <span>Shipping</span>
+          <span class="font-semibold text-sage">FREE (All-in pricing)</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold text-ink">
+          <span>Total Payable</span>
+          <span id="cart-total">₹0</span>
+        </div>
       </div>
-    </div>
+    </aside>
   </div>
 
   <script>
-    // Populate with products once wholesale inventory arrives.
-    // Example shape:
-    // {
-    //   id: 'item-1',
-    //   name: 'Stoneware Mug',
-    //   category: 'home-living', // 'home-living' | 'everyday-essentials' | 'new-arrivals'
-    //   price: 499, // Includes shipping
-    //   description: 'Warm matte glaze mug for slow mornings.',
-    //   image: ''
-    // }
-    const PRODUCTS = [];
+    // =========================================================
+    // STORE SETTINGS — REPLACE THESE TWO LINES WITH YOUR DETAILS
+    // =========================================================
+    const STORE_CONFIG = {
+      merchantName: "Quiet Nook Goods",
+      upiId: "amibismi2-2@okaxis",          // <-- Put your real UPI ID here
+      whatsappNumber: "918590329591"     // <-- Put your WhatsApp number with 91 (no +)
+    };
 
-    const WHATSAPP_NUMBER = '918590329591';
-    const PHONE_DISPLAY = '+91 8590329591';
-    const GMAIL_ADDRESS = 'quietnookgoods@gmail.com';
-
-    let currentView = 'home';
-    let currentCategory = 'all';
-    let cart = [];
-
-    function navigateTo(viewName) {
-      const validViews = ['home', 'shop', 'about', 'faq', 'contact'];
-      currentView = validViews.includes(viewName) ? viewName : 'home';
-
-      document.querySelectorAll('.page-view').forEach((sec) => {
-        sec.classList.add('hidden');
-      });
-      const target = document.getElementById(`view-${currentView}`);
-      if (target) target.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-link').forEach((btn) => {
-        const isActive = btn.dataset.nav === currentView;
-        btn.classList.toggle('text-terracotta', isActive);
-        btn.classList.toggle('font-semibold', isActive);
-        if (btn.classList.contains('border-b-2')) {
-          btn.classList.toggle('border-terracotta', isActive);
-          btn.classList.toggle('border-transparent', !isActive);
-        }
-      });
-
-      if (currentView === 'shop') {
-        renderShop();
+    // Sample Product Catalog (Edit names, prices, or descriptions anytime)
+    const PRODUCTS = [
+      {
+        id: "stoneware-mug",
+        name: "Speckled Oat Stoneware Mug",
+        category: "home-living",
+        categoryLabel: "Home & Living",
+        price: 650,
+        badge: "Bestseller",
+        emoji: "☕",
+        desc: "Hand-glazed 320ml ceramic mug with raw clay base. Microwave and dishwasher safe."
+      },
+      {
+        id: "linen-runner",
+        name: "Raw Flax Table Runner",
+        category: "home-living",
+        categoryLabel: "Home & Living",
+        price: 1150,
+        badge: "All-in Price",
+        emoji: "🧵",
+        desc: "100% stonewashed pure linen runner (180 × 35 cm) in warm unbleached oatmeal."
+      },
+      {
+        id: "brass-bookmark",
+        name: "Brushed Brass Page Marker",
+        category: "everyday-essentials",
+        categoryLabel: "Everyday Essentials",
+        price: 420,
+        badge: "Gift Pick",
+        emoji: "📖",
+        desc: "Minimalist solid brass ruler-bookmark that develops a rich natural patina over time."
+      },
+      {
+        id: "cedar-candle",
+        name: "Cedarwood & Bergamot Soy Candle",
+        category: "new-arrivals",
+        categoryLabel: "New Arrivals",
+        price: 790,
+        badge: "New",
+        emoji: "🕯️",
+        desc: "45-hour clean burn hand-poured soy candle in a reusable amber apothecary jar."
+      },
+      {
+        id: "canvas-tote",
+        name: "Heavyweight Market Tote",
+        category: "everyday-essentials",
+        categoryLabel: "Everyday Essentials",
+        price: 890,
+        badge: "Everyday",
+        emoji: "👜",
+        desc: "16oz organic cotton canvas tote with wide shoulder straps and internal bottle pocket."
+      },
+      {
+        id: "incense-holder",
+        name: "Travertine Pebble Incense Dish",
+        category: "new-arrivals",
+        categoryLabel: "New Arrivals",
+        price: 580,
+        badge: "New",
+        emoji: "🪨",
+        desc: "Carved natural travertine stone catch-all tray for standard stick or cone incense."
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    ];
 
-    function openCategoryInShop(category) {
-      currentCategory = category;
-      navigateTo('shop');
-      updateCategoryButtons();
-      renderShop();
-    }
-
-    function setShopCategory(category) {
-      currentCategory = category;
-      updateCategoryButtons();
-      renderShop();
-    }
-
-    function updateCategoryButtons() {
-      document.querySelectorAll('.cat-btn').forEach((btn) => {
-        const active = btn.dataset.category === currentCategory;
-        btn.className = active
-          ? 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-cream transition'
-          : 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition';
-      });
-    }
+    let cart = [];
+    let currentCategory = "all";
 
     function formatINR(amount) {
-      return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+      return "₹" + amount.toLocaleString("en-IN");
     }
 
-    function renderShop() {
-      const grid = document.getElementById('shop-grid');
-      const filtered = currentCategory === 'all'
-        ? PRODUCTS
-        : PRODUCTS.filter((p) => p.category === currentCategory);
+    function navigateTo(view) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.add("hidden"));
+      document.getElementById("view-" + view).classList.remove("hidden");
 
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="rounded-3xl bg-creamDark/70 border border-line p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-4">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-sage/15 text-sageDark text-xs font-semibold uppercase tracking-wider">
-              Wholesale Restock in Progress
-            </span>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-ink">
-              No items listed in this view yet
-            </h2>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              We are stocking our catalog with new wholesale items soon. Any item we list will include shipping in its price with zero extra shipping fees.
-            </p>
-            <div class="flex flex-wrap justify-center gap-3 pt-2">
-              <a
-                href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Quiet Nook Goods, I would like to ask about upcoming products.')}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-5 py-2.5 rounded-full bg-sage hover:bg-sageDark text-cream text-sm font-semibold transition"
-              >
-                Ask on WhatsApp
-              </a>
-              <button
-                type="button"
-                onclick="navigateTo('contact')"
-                class="px-5 py-2.5 rounded-full bg-cream hover:bg-white text-ink border border-line text-sm font-semibold transition"
-              >
-                Contact Options
-              </button>
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle("border-sage", active);
+        btn.classList.toggle("text-ink", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-muted", !active);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function productCardHTML(p) {
+      return `
+        <article class="rounded-2xl bg-white/80 border border-line p-5 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-creamDark text-muted">${p.categoryLabel}</span>
+              <span class="text-[11px] font-semibold text-sage">${p.badge}</span>
             </div>
+            <div class="h-36 rounded-xl bg-creamDark/60 border border-line/60 flex items-center justify-center text-5xl mb-4">
+              ${p.emoji}
+            </div>
+            <h3 class="font-editorial text-2xl font-semibold text-ink">${p.name}</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">${p.desc}</p>
           </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${filtered.map((item) => `
-            <article class="rounded-2xl bg-creamDark/70 border border-line overflow-hidden flex flex-col justify-between">
-              <div>
-                <div class="aspect-[4/3] bg-creamDark flex items-center justify-center overflow-hidden">
-                  ${item.image
-                    ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />`
-                    : `<span class="font-editorial text-2xl text-muted">${item.name}</span>`
-                  }
-                </div>
-                <div class="p-5 space-y-2">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <h3 class="font-editorial text-2xl font-semibold text-ink">${item.name}</h3>
-                    <span class="font-semibold text-ink">${formatINR(item.price)}</span>
-                  </div>
-                  <p class="text-xs text-sageDark font-medium">Shipping included</p>
-                  <p class="text-sm text-muted leading-relaxed">${item.description || ''}</p>
-                </div>
-              </div>
-              <div class="px-5 pb-5">
-                <button
-                  type="button"
-                  onclick="addToCart('${item.id}')"
-                  class="w-full py-2.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-cream text-sm font-semibold transition"
-                >
-                  Add to Bag
-                </button>
-              </div>
-            </article>
-          `).join('')}
-        </div>
+          <div class="pt-5 mt-5 border-t border-line/70 flex items-center justify-between">
+            <div>
+              <span class="text-lg font-bold text-ink">${formatINR(p.price)}</span>
+              <span class="block text-[10px] text-muted">Incl. free shipping</span>
+            </div>
+            <button type="button" onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-full bg-sage text-cream text-xs sm:text-sm font-semibold hover:bg-sageDark transition">
+              + Add to Bag
+            </button>
+          </div>
+        </article>
       `;
     }
 
-    function addToCart(productId) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
-      const existing = cart.find((c) => c.id === productId);
+    function renderProducts() {
+      const featured = PRODUCTS.slice(0, 3);
+      document.getElementById("featured-grid").innerHTML = featured.map(productCardHTML).join("");
+
+      const filtered = currentCategory === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentCategory);
+      document.getElementById("shop-grid").innerHTML = filtered.map(productCardHTML).join("");
+    }
+
+    function setShopCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.category === cat;
+        btn.classList.toggle("bg-ink", active);
+        btn.classList.toggle("text-cream", active);
+        btn.classList.toggle("border-ink", active);
+        btn.classList.toggle("bg-creamDark", !active);
+        btn.classList.toggle("text-ink", !active);
+        btn.classList.toggle("border-line", !active);
+      });
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: product.id, name: product.name, price: Number(product.price) || 0, qty: 1 });
+        const product = PRODUCTS.find(p => p.id === id);
+        cart.push({ ...product, qty: 1 });
       }
       updateCartUI();
-      openCart();
+      toggleCart(true);
     }
 
-    function updateQty(productId, delta) {
-      const idx = cart.findIndex((c) => c.id === productId);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
       }
       updateCartUI();
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-drawer").classList.toggle("hidden", !open);
     }
 
     function updateCartUI() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-      document.getElementById('cart-count-badge').textContent = totalQty;
-      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
-      document.getElementById('open-checkout-btn').disabled = cart.length === 0;
+      document.getElementById("cart-count").textContent = totalQty;
+      document.getElementById("cart-total").textContent = formatINR(totalAmt);
+      document.getElementById("upi-btn-amount").textContent = formatINR(totalAmt);
+      document.getElementById("upi-id-label").textContent = STORE_CONFIG.upiId;
 
-      const container = document.getElementById('cart-items-container');
-      if (!cart.length) {
-        container.innerHTML = `
-          <div class="text-center py-12 space-y-2">
-            <p class="font-editorial text-2xl text-ink">Your bag is empty</p>
-            <p class="text-sm text-muted">Items added from the Shop will appear here.</p>
-          </div>
-        `;
+      const itemsEl = document.getElementById("cart-items");
+      const checkoutBox = document.getElementById("checkout-box");
+      const footerEl = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="text-center py-12 text-sm text-muted">Your bag is currently empty. Add an item from the shop to checkout.</div>`;
+        checkoutBox.classList.add("hidden");
+        footerEl.classList.add("hidden");
         return;
       }
 
-      container.innerHTML = cart.map((item) => `
-        <div class="rounded-xl bg-creamDark border border-line p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="font-semibold text-sm text-ink">${item.name}</p>
-            <p class="text-xs text-muted">${formatINR(item.price)} each • Shipping included</p>
+      checkoutBox.classList.remove("hidden");
+      footerEl.classList.remove("hidden");
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-line">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${item.emoji}</span>
+            <div>
+              <p class="text-sm font-semibold text-ink">${item.name}</p>
+              <p class="text-xs text-muted">${formatINR(item.price)} each</p>
+            </div>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-cream border border-line text-sm font-bold">−</button>
-            <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
-            <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-cream border border-line text-sm font-bold">+</button>
+            <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-full border border-line text-sm font-bold">-</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-full border border-line text-sm font-bold">+</button>
           </div>
         </div>
-      `).join('');
+      `).join("");
+
+      // Build dynamic UPI deep link & QR code for exact total
+      const upiUri = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.merchantName)}&am=${totalAmt.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Order at " + STORE_CONFIG.merchantName)}`;
+      document.getElementById("upi-pay-link").href = upiUri;
+      document.getElementById("upi-qr").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
     }
 
-    function openCart() {
-      document.getElementById('cart-backdrop').classList.remove('hidden');
-      document.getElementById('cart-drawer').classList.remove('translate-x-full');
-    }
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const ref = document.getElementById("upi-ref").value.trim();
 
-    function closeCart() {
-      document.getElementById('cart-backdrop').classList.add('hidden');
-      document.getElementById('cart-drawer').classList.add('translate-x-full');
-    }
-
-    function openCheckoutModal() {
-      if (!cart.length) return;
-      const lines = cart.map((i) => `• ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const summary = [
-        'Quiet Nook Goods — Order Inquiry',
-        ...lines,
-        `Total (Shipping Included): ${formatINR(total)}`
-      ].join('\n');
-
-      document.getElementById('checkout-summary-box').textContent = summary;
-      document.getElementById('checkout-whatsapp-btn').href =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
-
-      const modal = document.getElementById('checkout-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCheckoutModal() {
-      const modal = document.getElementById('checkout-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function toggleMobileMenu() {
-      const panel = document.getElementById('mobile-nav-panel');
-      const btn = document.getElementById('mobile-menu-btn');
-      const isHidden = panel.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-      document.getElementById('menu-icon-open').classList.toggle('hidden', !isHidden);
-      document.getElementById('menu-icon-close').classList.toggle('hidden', isHidden);
-    }
-
-    function closeMobileMenu() {
-      const panel = document.getElementById('mobile-nav-panel');
-      const btn = document.getElementById('mobile-menu-btn');
-      panel.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-      document.getElementById('menu-icon-open').classList.remove('hidden');
-      document.getElementById('menu-icon-close').classList.add('hidden');
-    }
-
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('c-name').value.trim();
-      const email = document.getElementById('c-email').value.trim();
-      const message = document.getElementById('c-message').value.trim();
-
-      const bodyText = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-      const subjectText = `Quiet Nook Goods Inquiry from ${name}`;
-
-      document.getElementById('contact-summary-text').textContent =
-        `From ${name} (${email}): "${message}"`;
-      document.getElementById('dynamic-wa-send').href =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bodyText)}`;
-      document.getElementById('dynamic-gmail-send').href =
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(GMAIL_ADDRESS)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-      document.getElementById('form-gmail-compose-btn').href =
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(GMAIL_ADDRESS)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-
-      document.getElementById('contact-confirmation').classList.remove('hidden');
-    }
-
-    function openPolicyModal(type) {
-      const titleEl = document.getElementById('policy-modal-title');
-      const bodyEl = document.getElementById('policy-modal-body');
-
-      if (type === 'privacy') {
-        titleEl.textContent = 'Privacy Policy';
-        bodyEl.innerHTML = `
-          <p>Quiet Nook Goods respects your privacy. Information you share when reaching out by phone (${PHONE_DISPLAY}), WhatsApp, or email (${GMAIL_ADDRESS}) is used only to respond to your inquiry or coordinate your order.</p>
-          <p>We do not sell or rent your personal contact details to third parties.</p>
-        `;
-      } else if (type === 'terms') {
-        titleEl.textContent = 'Terms of Service';
-        bodyEl.innerHTML = `
-          <p>All listed prices for Quiet Nook Goods include shipping with no separate shipping fees added at checkout. Product availability depends on active stock at the time an order is confirmed.</p>
-          <p>By using this storefront, you agree to provide accurate contact details when placing inquiries or orders.</p>
-        `;
-      } else {
-        titleEl.textContent = 'Returns & Support';
-        bodyEl.innerHTML = `
-          <p>If an item arrives damaged, defective, or different from what you ordered, contact us promptly on WhatsApp or call ${PHONE_DISPLAY}, or email ${GMAIL_ADDRESS} so we can help make it right.</p>
-        `;
+      if (!name || !phone || !address) {
+        alert("Please fill in your Name, Phone Number, and Delivery Address first.");
+        return;
       }
 
-      const modal = document.getElementById('policy-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const lines = cart.map(i => `• ${i.name} × ${i.qty} = ${formatINR(i.price * i.qty)}`).join("\n");
+
+      const message =
+        `*New Order — ${STORE_CONFIG.merchantName}*\n\n` +
+        `${lines}\n\n` +
+        `*Total Paid:* ${formatINR(totalAmt)} (Free Shipping)\n` +
+        `*UPI Ref / UTR:* ${ref || "Paid via UPI"}\n\n` +
+        `*Customer:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Address:* ${address}`;
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
     }
 
-    function closePolicyModal() {
-      const modal = document.getElementById('policy-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
-    navigateTo('home');
+    // Initialize
+    renderProducts();
     updateCartUI();
   </script>
 </body>
