@@ -3,542 +3,1424 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Nook Goods — Boutique Home & Everyday Storefront</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF6F0',
-            creamDark: '#F1EAE0',
-            ink: '#2A2623',
-            sage: '#4B5842',
-            sageDark: '#3A4533',
-            terracotta: '#B86B4B',
-            muted: '#6E675F',
-            line: '#E4DDD2'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <title>Quiet Nook Goods — Curated Living & Slow Essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: #FAF6F0;
-      color: #2A2623;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    :root {
+      --cream: #F7F5F0;
+      --beige: #EFECE6;
+      --card: #FFFFFF;
+      --forest: #1E3528;
+      --forest-light: #2D4D3B;
+      --moss: #4A6B57;
+      --clay: #B87D56;
+      --ink: #1C241E;
+      --muted: #5E6861;
+      --border: #E2DDD3;
+      --radius: 14px;
     }
-    .font-editorial {
-      font-family: "Cormorant Garamond", Georgia, serif;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .announcement-bar button {
+      background: none;
+      border: none;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-right { justify-content: flex-end; }
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--forest);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: var(--beige); }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .brand-q {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--forest);
+      background: var(--beige);
+      color: var(--forest);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: 0.01em;
+    }
+    .cart-badge {
+      position: absolute;
+      top: 3px;
+      right: 2px;
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Search Drawer */
+    .search-bar-wrap {
+      display: none;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+    }
+    .search-bar-wrap.open { display: block; }
+    .search-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .search-bar-inner input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Slide-out Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 30, 0.45);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 84vw;
+      background: var(--cream);
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .nav-drawer.open { transform: translateX(0); }
+    .nav-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-links button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 12px 10px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      background: var(--beige);
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .drawer-socials {
+      display: flex;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Container & Views */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .view-section { display: none; padding-bottom: 56px; }
+    .view-section.active { display: block; }
+
+    /* Category Circles */
+    .cat-strip {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 18px 16px 10px;
+      max-width: 1180px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      width: 82px;
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .cat-circle {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 7px;
+      border-radius: 50%;
+      background: var(--beige);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cat-pill:hover .cat-circle {
+      transform: translateY(-2px);
+      border-color: var(--forest);
+    }
+    .cat-pill span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Hero Carousel */
+    .hero-wrap {
+      margin: 12px auto 28px;
+      max-width: 1180px;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #EAE4D7 0%, #DFD7C5 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 26px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 8px;
+    }
+    .hero-card h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.1;
+      color: var(--forest);
+      max-width: 540px;
+      margin-bottom: 12px;
+    }
+    .hero-card p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--forest);
+      color: var(--cream);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+    .btn-primary:hover { background: var(--forest-light); }
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-controls button {
+      background: var(--beige);
+      border: 1px solid var(--border);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 28px 0 16px;
+    }
+    .sec-head h2 {
+      font-size: 30px;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    }
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 99px;
+      z-index: 2;
+    }
+    .badge-sale { background: var(--forest); color: var(--cream); }
+    .badge-sold { background: #E5E0D8; color: var(--muted); }
+    .prod-img {
+      aspect-ratio: 1 / 1;
+      background: var(--beige);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      padding: 16px;
+      text-align: center;
+    }
+    .prod-img small {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .prod-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: center;
+    }
+    .prod-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .prod-stars {
+      font-size: 11px;
+      color: var(--clay);
+      margin-bottom: 6px;
+    }
+    .prod-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .prod-price s {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+      margin-right: 5px;
+    }
+    .btn-outline {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--forest);
+      background: transparent;
+      color: var(--forest);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--forest);
+      color: var(--cream);
+    }
+    .btn-outline:disabled {
+      border-color: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 12px 16px;
+      margin: 30px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px 32px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Shoppable Reels Strip */
+    .reels-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .reels-row {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .reels-row::-webkit-scrollbar { display: none; }
+      .reel-card { flex: 0 0 165px; }
+    }
+    .reel-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #24362B;
+      color: var(--cream);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .reel-visual {
+      height: 220px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(30,53,40,0.5) 0%, rgba(20,34,26,0.92) 100%);
+    }
+    .reel-badge {
+      align-self: flex-start;
+      background: rgba(247,245,240,0.18);
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .reel-caption {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .reel-cta {
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Catalog Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-bar select {
+      padding: 8px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Subpage Cards (Track, About, Contact) */
+    .page-box {
+      max-width: 640px;
+      margin: 24px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+    }
+    .page-box h1 {
+      font-size: 34px;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin: 16px 0;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-size: 14px;
+      outline: none;
+    }
+    .track-result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--beige);
+      font-size: 13.5px;
+      display: none;
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 340px;
+      max-width: 92vw;
+      background: var(--cream);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cart-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--beige);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--beige);
+      border-top: 1px solid var(--border);
+      padding: 36px 16px 28px;
+      margin-top: 20px;
+    }
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    .footer-col h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .footer-col button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-col button:hover { color: var(--forest); text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-sage/20 selection:text-ink">
+<body>
 
-  <!-- Top Announcement Strip -->
-  <div class="bg-sage text-cream text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
-    <span>Quiet Nook Goods • Thoughtful everyday pieces • All-in pricing with zero extra shipping fees</span>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <button onclick="prevAnnouncement()" aria-label="Previous">‹</button>
+    <span id="announcementText">FREE SHIPPING ACROSS INDIA · CURATED SLOW LIVING ESSENTIALS</span>
+    <button onclick="nextAnnouncement()" aria-label="Next">›</button>
   </div>
 
-  <!-- Sticky Mobile-First Header -->
-  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-line">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
-        <span class="w-9 h-9 rounded-full bg-sage text-cream font-editorial text-xl font-semibold flex items-center justify-center">Q</span>
-        <div>
-          <span class="block font-editorial text-xl sm:text-2xl font-semibold leading-none tracking-tight text-ink">Quiet Nook Goods</span>
-          <span class="block text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Boutique Edit</span>
-        </div>
-      </button>
-
-      <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link py-1 border-b-2 border-sage text-ink">Home</button>
-        <button type="button" data-nav="shop" onclick="navigateTo('shop')" class="nav-link py-1 border-b-2 border-transparent text-muted hover:text-ink">Shop</button>
-        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1 border-b-2 border-transparent text-muted hover:text-ink">About & FAQ</button>
-      </nav>
-
-      <!-- Cart Trigger -->
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="navigateTo('shop')" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-creamDark/60 text-ink">Shop</button>
-        <button type="button" onclick="toggleCart(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ink text-cream text-xs sm:text-sm font-semibold hover:bg-sage transition">
-          <span>Bag</span>
-          <span id="cart-count" class="px-2 py-0.5 rounded-full bg-cream text-ink text-xs font-bold">0</span>
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="icon-btn" onclick="toggleNav(true)" aria-label="Open menu">☰</button>
+        <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">🔍</button>
+      </div>
+      <div class="brand-logo" onclick="switchView('home')">
+        <div class="brand-q">Q</div>
+        <span class="brand-title">Quiet Nook Goods</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" onclick="switchView('track')" aria-label="Track Order" title="Track Order">🚚</button>
+        <button class="icon-btn" onclick="toggleCart(true)" aria-label="Shopping Bag">
+          🛍️
+          <span class="cart-badge" id="cartCount">0</span>
         </button>
+      </div>
+    </div>
+    <div class="search-bar-wrap" id="searchWrap">
+      <div class="search-bar-inner">
+        <input type="text" id="globalSearchInput" placeholder="Search brass bookmarks, candles, linen..." oninput="handleGlobalSearch(this.value)" />
+        <button class="btn-primary" onclick="switchView('catalog')">Browse</button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1">
+  <!-- Backdrop -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
 
-    <!-- ==================== VIEW 1: HOME ==================== -->
-    <section id="view-home" class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-12">
-      <div class="rounded-3xl bg-creamDark/80 border border-line p-7 sm:p-12 grid md:grid-cols-2 gap-8 items-center">
-        <div class="space-y-5">
-          <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Curated Living • Direct Checkout</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-tight text-ink">
-            Calm, tactile essentials crafted for slower mornings.
-          </h1>
-          <p class="text-sm sm:text-base text-muted leading-relaxed">
-            Small-batch stoneware, organic linens, and brass desk objects—priced transparently with free shipping and instant UPI or WhatsApp checkout.
-          </p>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button type="button" onclick="navigateTo('shop')" class="px-6 py-3 rounded-full bg-sage text-cream text-sm font-semibold hover:bg-sageDark transition">
-              Explore Collection
-            </button>
-            <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-full border border-line bg-cream text-ink text-sm font-semibold hover:bg-creamDark transition">
-              Our Story & Shipping
-            </button>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3.5">
-          <div class="rounded-2xl bg-cream border border-line p-5 flex flex-col justify-between aspect-square">
-            <span class="text-3xl">🏺</span>
-            <div>
-              <p class="font-editorial text-xl font-semibold">Hand-Thrown</p>
-              <p class="text-xs text-muted mt-0.5">Matte stoneware ceramics</p>
-            </div>
-          </div>
-          <div class="rounded-2xl bg-sage text-cream p-5 flex flex-col justify-between aspect-square">
-            <span class="text-3xl">🕯️</span>
-            <div>
-              <p class="font-editorial text-xl font-semibold">Pure Soy & Beeswax</p>
-              <p class="text-xs text-cream/80 mt-0.5">Botanical essential oils</p>
-            </div>
-          </div>
-          <div class="rounded-2xl bg-creamDark border border-line p-5 flex flex-col justify-between aspect-square">
-            <span class="text-3xl">🧵</span>
-            <div>
-              <p class="font-editorial text-xl font-semibold">Washed Linen</p>
-              <p class="text-xs text-muted mt-0.5">Breathable table & home</p>
-            </div>
-          </div>
-          <div class="rounded-2xl bg-cream border border-line p-5 flex flex-col justify-between aspect-square">
-            <span class="text-3xl">⚡</span>
-            <div>
-              <p class="font-editorial text-xl font-semibold">Instant UPI Pay</p>
-              <p class="text-xs text-muted mt-0.5">GPay, PhonePe & Paytm</p>
-            </div>
-          </div>
-        </div>
+  <!-- Navigation Drawer -->
+  <aside class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-head">
+      <div class="brand-logo" onclick="switchView('home'); closeAllDrawers();">
+        <div class="brand-q">Q</div>
+        <span class="brand-title" style="font-size:20px;">Quiet Nook Goods</span>
       </div>
+      <button class="icon-btn" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <ul class="nav-links">
+      <li><button onclick="navGo('home')" id="nav-home" class="active">Home</button></li>
+      <li><button onclick="navGo('catalog')" id="nav-catalog">Catalog</button></li>
+      <li><button onclick="navGo('about')" id="nav-about">About Us</button></li>
+      <li><button onclick="navGo('contact')" id="nav-contact">Contact Us</button></li>
+      <li><button onclick="navGo('faq')" id="nav-faq">FAQs</button></li>
+      <li><button onclick="navGo('track')" id="nav-track">🚚 Track Order</button></li>
+    </ul>
+    <div class="drawer-socials">
+      <a id="drawerIgLink" href="https://instagram.com/quietnookgoods" target="_blank">Instagram</a>
+      <span>·</span>
+      <a id="drawerYtLink" href="https://youtube.com/@quietnookgoods" target="_blank">YouTube</a>
+    </div>
+  </aside>
 
-      <!-- Featured Picks -->
-      <div class="space-y-5">
-        <div class="flex items-end justify-between">
-          <div>
-            <p class="text-xs uppercase tracking-[0.18em] text-muted">Editor's Selection</p>
-            <h2 class="font-editorial text-3xl font-semibold mt-1">Signature Pieces</h2>
-          </div>
-          <button type="button" onclick="navigateTo('shop')" class="text-sm font-semibold text-sage hover:underline">View all →</button>
-        </div>
-        <div id="featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="nav-drawer-head">
+      <h3 class="serif" style="font-size:24px; color:var(--forest);">Your Nook Bag</h3>
+      <button class="icon-btn" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsList"></div>
+    <div style="border-top:1px solid var(--border); padding-top:14px;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px;">
+        <span>Total (Free Shipping)</span>
+        <span id="cartTotal">₹0</span>
       </div>
-    </section>
+      <p id="upiHint" style="font-size:11.5px; color:var(--muted); margin-bottom:10px;"></p>
+      <button class="btn-primary" style="width:100%;" onclick="checkoutWhatsApp()">Order via WhatsApp & UPI →</button>
+    </div>
+  </aside>
 
-    <!-- ==================== VIEW 2: SHOP ==================== -->
-    <section id="view-shop" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="text-xs uppercase tracking-[0.18em] text-muted">All-In Pricing • Free Delivery</p>
-          <h1 class="font-editorial text-3xl sm:text-4xl font-semibold mt-1">Shop the Edit</h1>
-        </div>
-        <!-- Category Filter Pills -->
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-category="all" onclick="setShopCategory('all')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ink text-cream border border-ink transition">
-            All Items
-          </button>
-          <button type="button" data-category="home-living" onclick="setShopCategory('home-living')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
-            Home & Living
-          </button>
-          <button type="button" data-category="everyday-essentials" onclick="setShopCategory('everyday-essentials')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
-            Everyday Essentials
-          </button>
-          <button type="button" data-category="new-arrivals" onclick="setShopCategory('new-arrivals')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-creamDark text-ink border border-line hover:bg-line/60 transition">
-            New Arrivals
-          </button>
-        </div>
+  <!-- HOME VIEW -->
+  <main id="view-home" class="view-section active">
+    <!-- Category Circles -->
+    <div class="cat-strip">
+      <button class="cat-pill" onclick="openCategory('Desk Objects')">
+        <div class="cat-circle">🖋️</div>
+        <span>Desk Objects</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('Candles & Scent')">
+        <div class="cat-circle">🕯️</div>
+        <span>Candles & Scent</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('Linen & Wood')">
+        <div class="cat-circle">🪵</div>
+        <span>Linen & Wood</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('Combo Savers')">
+        <div class="cat-circle">🎁</div>
+        <span>Combo Savers</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('All')">
+        <div class="cat-circle">🌿</div>
+        <span>View All</span>
+      </button>
+    </div>
+
+    <!-- Hero Carousel -->
+    <div class="hero-wrap">
+      <div class="hero-card">
+        <span class="hero-tag" id="heroTag">SMALL-BATCH HOME ESSENTIALS</span>
+        <h1 id="heroTitle">Curated Living for Slower Mornings</h1>
+        <p id="heroDesc">Thoughtful brass desk pieces, hand-poured soy candles, and warm everyday objects dispatched from Kerala.</p>
+        <button class="btn-primary" onclick="switchView('catalog')">Explore Collection →</button>
       </div>
-
-      <!-- Product Grid -->
-      <div id="shop-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- ==================== VIEW 3: ABOUT & FAQ ==================== -->
-    <section id="view-about" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
-      <div class="space-y-3">
-        <p class="text-xs uppercase tracking-[0.18em] text-sage font-semibold">About Quiet Nook Goods</p>
-        <h1 class="font-editorial text-3xl sm:text-4xl font-semibold">Thoughtful objects, honest pricing.</h1>
-        <p class="text-sm sm:text-base text-muted leading-relaxed">
-          We curate small-batch home goods and daily carry pieces designed to age gracefully. Every price listed includes packaging and tracked doorstep shipping across India—no surprise fees at checkout.
-        </p>
+      <div class="hero-controls">
+        <button onclick="prevHero()">‹</button>
+        <span id="heroCounter">1 / 3</span>
+        <button onclick="nextHero()">›</button>
       </div>
+    </div>
 
-      <div class="space-y-3">
-        <h2 class="font-editorial text-2xl font-semibold">Frequently Asked Questions</h2>
-
-        <details class="rounded-2xl bg-creamDark/70 border border-line p-5" open>
-          <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
-            <span>Are there any extra shipping charges?</span>
-            <span class="text-sage text-lg">+</span>
-          </summary>
-          <p class="text-sm text-muted mt-3 leading-relaxed">
-            No. Shipping is already built into our product prices, so there are no separate shipping charges or hidden delivery line items.
-          </p>
-        </details>
-
-        <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
-          <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
-            <span>How does payment and order confirmation work?</span>
-            <span class="text-sage text-lg">+</span>
-          </summary>
-          <p class="text-sm text-muted mt-3 leading-relaxed">
-            Add your items to the bag, enter your delivery address, and tap <strong>Pay via UPI App</strong> (opens Google Pay, PhonePe, Paytm, or BHIM with your exact order total) or scan the QR code. Then tap <strong>Confirm Order on WhatsApp</strong> so we can dispatch your tracking link right away.
-          </p>
-        </details>
-
-        <details class="rounded-2xl bg-creamDark/70 border border-line p-5">
-          <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
-            <span>How fast do orders ship?</span>
-            <span class="text-sage text-lg">+</span>
-          </summary>
-          <p class="text-sm text-muted mt-3 leading-relaxed">
-            Orders confirmed before 4:00 PM IST ship the next business day and typically arrive within 3–5 business days.
-          </p>
-        </details>
+    <!-- Best Sellers -->
+    <div class="container">
+      <div class="sec-head">
+        <h2>Best Sellers</h2>
+        <button class="link-btn" onclick="switchView('catalog')">View All</button>
       </div>
-    </section>
+      <div class="product-grid" id="bestSellersGrid"></div>
+    </div>
 
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <span>✦ Free Pan-India Shipping</span>
+      <span>✦ Handpicked Small-Batch Goods</span>
+      <span>✦ Fast UPI Checkout on WhatsApp</span>
+    </div>
+
+    <!-- Shoppable Video / Reels Section -->
+    <div class="container">
+      <div class="sec-head">
+        <h2>Shop the Nook</h2>
+        <span style="font-size:12px; color:var(--muted);">@quietnookgoods</span>
+      </div>
+      <div class="reels-row" id="reelsRow"></div>
+
+      <!-- Home FAQs -->
+      <div class="sec-head" style="margin-top:36px;">
+        <h2>Frequently Asked Questions</h2>
+        <button class="link-btn" onclick="switchView('faq')">All FAQs</button>
+      </div>
+      <div class="faq-list" id="homeFaqList"></div>
+    </div>
   </main>
 
+  <!-- CATALOG VIEW -->
+  <section id="view-catalog" class="view-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="catalogHeading">All Products</h2>
+        <span id="catalogCount" style="font-size:13px; color:var(--muted);"></span>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group">
+          <select id="filterCategory" onchange="renderCatalog()">
+            <option value="All">Category: All</option>
+            <option value="Desk Objects">Desk Objects</option>
+            <option value="Candles & Scent">Candles & Scent</option>
+            <option value="Linen & Wood">Linen & Wood</option>
+            <option value="Combo Savers">Combo Savers</option>
+          </select>
+          <select id="filterAvail" onchange="renderCatalog()">
+            <option value="all">Availability: All</option>
+            <option value="in">In Stock</option>
+            <option value="out">Sold Out</option>
+          </select>
+          <select id="filterPrice" onchange="renderCatalog()">
+            <option value="all">Price: Any</option>
+            <option value="under400">Under ₹400</option>
+            <option value="400to700">₹400 – ₹700</option>
+            <option value="above700">Above ₹700</option>
+          </select>
+        </div>
+        <select id="sortSelect" onchange="renderCatalog()">
+          <option value="featured">Sort by: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="alpha">Alphabetically, A–Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- TRACK ORDER VIEW -->
+  <section id="view-track" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <h1>Track Your Order</h1>
+        <p style="font-size:13.5px; color:var(--muted);">Enter your Quiet Nook Goods order number or courier AWB tracking ID.</p>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabOrder" onclick="setTrackMode('order')">Order Number</button>
+          <button class="tab-btn" id="tabTracking" onclick="setTrackMode('tracking')">Tracking Number</button>
+        </div>
+        <div class="field">
+          <label id="trackInputLabel">Order Number (e.g. QNG-1042)</label>
+          <input type="text" id="trackCodeInput" placeholder="QNG-1042" />
+        </div>
+        <div class="field">
+          <label>Phone Number or Email</label>
+          <input type="text" id="trackContactInput" placeholder="10-digit mobile number" />
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="handleTrackSubmit()">Track Shipment</button>
+        <div class="track-result" id="trackResultBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US VIEW -->
+  <section id="view-about" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <span class="hero-tag">OUR STORY</span>
+        <h1>About Quiet Nook Goods</h1>
+        <p style="margin:12px 0; color:var(--muted); font-size:14.5px;">
+          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> curates calm, tactile everyday objects designed to turn busy corners of your home and desk into peaceful spaces.
+        </p>
+        <p style="margin:12px 0; color:var(--muted); font-size:14.5px;">
+          Every piece in our collection—from solid brass bookmarks and wooden desk trays to small-batch soy candles—is handpicked in limited lots, plastic-free wrapped, and shipped straight to your doorstep across India.
+        </p>
+        <div style="background:var(--beige); padding:16px; border-radius:12px; margin-top:16px; font-size:13.5px;">
+          <strong>Our Promise:</strong> Honest small-batch pricing, free shipping across India, and personal support directly on WhatsApp.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US VIEW -->
+  <section id="view-contact" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <h1>Contact Us</h1>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+          Have a question about an order, bulk gifting, or product restocks? Reach out anytime.
+        </p>
+        <div style="background:var(--beige); padding:14px; border-radius:12px; font-size:13.5px; margin-bottom:18px; display:flex; flex-direction:column; gap:6px;">
+          <div><strong>Location:</strong> <span id="contactLocation"></span></div>
+          <div><strong>WhatsApp & Call:</strong> <a id="contactPhoneLink" href="#"></a></div>
+          <div><strong>Email:</strong> <a id="contactEmailLink" href="#"></a></div>
+        </div>
+        <form onsubmit="submitContactForm(event)">
+          <div class="field"><label>Name</label><input type="text" id="cName" required /></div>
+          <div class="field"><label>Email *</label><input type="email" id="cEmail" required /></div>
+          <div class="field"><label>Phone Number</label><input type="tel" id="cPhone" /></div>
+          <div class="field"><label>Comment</label><textarea id="cMsg" rows="3" required></textarea></div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+        <p id="contactSentMsg" style="display:none; margin-top:12px; color:var(--forest); font-weight:600; font-size:13.5px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL FAQ VIEW -->
+  <section id="view-faq" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <h1>Frequently Asked Questions</h1>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">Everything you need to know about ordering, shipping, and care.</p>
+        <div class="faq-list" id="fullFaqList"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
-  <footer class="border-t border-line bg-creamDark/50 py-8 px-4 sm:px-6 text-xs text-muted">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="font-editorial text-base text-ink font-semibold">Quiet Nook Goods</p>
-      <p>© 2026 Quiet Nook Goods • All-in pricing • UPI & Direct Support</p>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom:10px;">
+          <div class="brand-q">Q</div>
+          <span class="brand-title">Quiet Nook Goods</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--muted); max-width:320px;">
+          Curated living and everyday slow essentials crafted for quieter mornings. Dispatched with care from Kerala.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><button onclick="switchView('about')">About Us</button></li>
+          <li><button onclick="switchView('catalog')">All Products</button></li>
+          <li><button onclick="switchView('track')">Track Order</button></li>
+          <li><button onclick="switchView('faq')">FAQs</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><button onclick="switchView('contact')">Contact Us</button></li>
+          <li><button onclick="switchView('faq')">Shipping & Delivery</button></li>
+          <li><button onclick="switchView('faq')">Returns & Exchanges</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Quiet Nook Goods · Malappuram, Kerala</span>
+      <span>UPI · GPay · PhonePe · Paytm Accepted</span>
     </div>
   </footer>
 
-  <!-- ==================== SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart(false)" class="absolute inset-0 bg-ink/40 backdrop-blur-xs"></div>
-    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cream border-l border-line shadow-2xl flex flex-col">
-      <!-- Drawer Header -->
-      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
-        <div>
-          <h2 class="font-editorial text-2xl font-semibold">Your Bag & Checkout</h2>
-          <p class="text-xs text-muted">Free tracked delivery included</p>
-        </div>
-        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink hover:bg-creamDark">✕</button>
-      </div>
-
-      <!-- Drawer Body -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-6">
-        <!-- Cart Items -->
-        <div id="cart-items" class="space-y-3"></div>
-
-        <!-- Checkout & Payment Section -->
-        <div id="checkout-box" class="hidden space-y-4 pt-4 border-t border-line">
-          <h3 class="font-editorial text-xl font-semibold">1. Delivery Details</h3>
-          <div class="space-y-2.5">
-            <input id="cust-name" type="text" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage" />
-            <input id="cust-phone" type="tel" placeholder="Phone / WhatsApp Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage" />
-            <textarea id="cust-address" rows="2" placeholder="Full Delivery Address & PIN Code *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage"></textarea>
-          </div>
-
-          <h3 class="font-editorial text-xl font-semibold pt-2">2. Instant UPI Payment</h3>
-          <div class="rounded-2xl bg-creamDark/80 border border-line p-4 space-y-3 text-center">
-            <p class="text-xs text-muted">Pay exact total via any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
-            <img id="upi-qr" src="" alt="UPI Payment QR Code" class="w-40 h-40 mx-auto rounded-xl border border-line bg-white p-2" />
-            <p class="text-xs font-medium text-ink">UPI ID: <span id="upi-id-label" class="font-mono font-semibold"></span></p>
-            <a id="upi-pay-link" href="#" class="block w-full py-3 px-4 rounded-full bg-sage text-cream text-sm font-semibold hover:bg-sageDark transition">
-              Pay Now via UPI App (<span id="upi-btn-amount">₹0</span>)
-            </a>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block text-xs font-medium text-muted">Optional: Enter 12-digit UPI Transaction / UTR Ref after paying</label>
-            <input id="upi-ref" type="text" placeholder="e.g. 432198765432" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm focus:outline-none focus:border-sage" />
-            <button type="button" onclick="sendWhatsAppOrder()" class="w-full py-3 px-4 rounded-full bg-ink text-cream text-sm font-semibold hover:opacity-90 transition">
-              3. Confirm & Send Order on WhatsApp
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Drawer Footer -->
-      <div id="cart-footer" class="hidden px-5 py-4 border-t border-line bg-creamDark/60 space-y-2">
-        <div class="flex items-center justify-between text-xs text-muted">
-          <span>Shipping</span>
-          <span class="font-semibold text-sage">FREE (All-in pricing)</span>
-        </div>
-        <div class="flex items-center justify-between text-base font-bold text-ink">
-          <span>Total Payable</span>
-          <span id="cart-total">₹0</span>
-        </div>
-      </div>
-    </aside>
-  </div>
-
   <script>
-    // =========================================================
-    // STORE SETTINGS — REPLACE THESE TWO LINES WITH YOUR DETAILS
-    // =========================================================
+    // =========================================================================
+    // 1. EDIT YOUR STORE DETAILS HERE (Replace placeholders with your real info)
+    // =========================================================================
     const STORE_CONFIG = {
-      merchantName: "Quiet Nook Goods",
-      upiId: "amibismi2-2@okaxis",          // <-- Put your real UPI ID here
-      whatsappNumber: "918590329591"     // <-- Put your WhatsApp number with 91 (no +)
+      brandName: "Quiet Nook Goods",
+      whatsappNumber: "918590329591",       // Format: 91 followed by your 10-digit mobile number (no + or spaces)
+      displayPhone: "+918590329591",      // Displayed on the Contact Us page
+      email: "quietnookgoods@gmail.com",    // Your brand email address
+      upiId: "amibismi2-2@okaxis",             // Your UPI ID shown at checkout (or leave "" to hide)
+      location: "Malappuram, Kerala, India",
+      instagramUrl: "https://instagram.com/quietnookgoods",
+      youtubeUrl: "https://youtube.com/@quietnookgoods"
     };
 
-    // Sample Product Catalog (Edit names, prices, or descriptions anytime)
+    // =========================================================================
+    // 2. EDIT YOUR PRODUCTS HERE (Update names, prices, and stock after Dec 5)
+    // =========================================================================
     const PRODUCTS = [
-      {
-        id: "stoneware-mug",
-        name: "Speckled Oat Stoneware Mug",
-        category: "home-living",
-        categoryLabel: "Home & Living",
-        price: 650,
-        badge: "Bestseller",
-        emoji: "☕",
-        desc: "Hand-glazed 320ml ceramic mug with raw clay base. Microwave and dishwasher safe."
-      },
-      {
-        id: "linen-runner",
-        name: "Raw Flax Table Runner",
-        category: "home-living",
-        categoryLabel: "Home & Living",
-        price: 1150,
-        badge: "All-in Price",
-        emoji: "🧵",
-        desc: "100% stonewashed pure linen runner (180 × 35 cm) in warm unbleached oatmeal."
-      },
-      {
-        id: "brass-bookmark",
-        name: "Brushed Brass Page Marker",
-        category: "everyday-essentials",
-        categoryLabel: "Everyday Essentials",
-        price: 420,
-        badge: "Gift Pick",
-        emoji: "📖",
-        desc: "Minimalist solid brass ruler-bookmark that develops a rich natural patina over time."
-      },
-      {
-        id: "cedar-candle",
-        name: "Cedarwood & Bergamot Soy Candle",
-        category: "new-arrivals",
-        categoryLabel: "New Arrivals",
-        price: 790,
-        badge: "New",
-        emoji: "🕯️",
-        desc: "45-hour clean burn hand-poured soy candle in a reusable amber apothecary jar."
-      },
-      {
-        id: "canvas-tote",
-        name: "Heavyweight Market Tote",
-        category: "everyday-essentials",
-        categoryLabel: "Everyday Essentials",
-        price: 890,
-        badge: "Everyday",
-        emoji: "👜",
-        desc: "16oz organic cotton canvas tote with wide shoulder straps and internal bottle pocket."
-      },
-      {
-        id: "incense-holder",
-        name: "Travertine Pebble Incense Dish",
-        category: "new-arrivals",
-        categoryLabel: "New Arrivals",
-        price: 580,
-        badge: "New",
-        emoji: "🪨",
-        desc: "Carved natural travertine stone catch-all tray for standard stick or cone incense."
-      }
+      { id: 1, title: "Handcrafted Brass Leaf Bookmark", category: "Desk Objects", price: 299, oldPrice: 399, inStock: true, bestSeller: true, icon: "🌿", note: "Solid brushed brass" },
+      { id: 2, title: "Sandalwood & Fig Soy Candle (120g)", category: "Candles & Scent", price: 449, oldPrice: 549, inStock: true, bestSeller: true, icon: "🕯️", note: "25-hour clean burn" },
+      { id: 3, title: "Handloom Raw Linen Table Runner", category: "Linen & Wood", price: 599, oldPrice: 749, inStock: true, bestSeller: true, icon: "🧵", note: "Natural unbleached weave" },
+      { id: 4, title: "The Slow Morning Desk Combo", category: "Combo Savers", price: 699, oldPrice: 899, inStock: true, bestSeller: true, icon: "🎁", note: "Bookmark + Candle Gift Box" },
+      { id: 5, title: "Teakwood Pen & Incense Tray", category: "Linen & Wood", price: 379, oldPrice: 450, inStock: true, bestSeller: false, icon: "🪵", note: "Matte beeswax finish" },
+      { id: 6, title: "Hammered Brass Tea Light Holder", category: "Candles & Scent", price: 349, oldPrice: 429, inStock: false, bestSeller: false, icon: "✨", note: "Restocking soon" }
     ];
 
-    let cart = [];
-    let currentCategory = "all";
+    const ANNOUNCEMENTS = [
+      "FREE SHIPPING ACROSS INDIA · CURATED SLOW LIVING ESSENTIALS",
+      "PREPAID UPI ORDERS DISPATCHED WITHIN 24–48 HOURS FROM KERALA",
+      "COMBO SAVERS: SAVE UP TO ₹200 ON CURATED GIFT SETS"
+    ];
 
-    function formatINR(amount) {
-      return "₹" + amount.toLocaleString("en-IN");
+    const HERO_SLIDES = [
+      { tag: "SMALL-BATCH HOME ESSENTIALS", title: "Curated Living for Slower Mornings", desc: "Thoughtful brass desk pieces, hand-poured soy candles, and warm everyday objects dispatched from Kerala." },
+      { tag: "THOUGHTFUL GIFTING", title: "The Slow Morning Desk Set", desc: "Pair our solid brass leaf bookmark with a sandalwood soy candle in eco-friendly kraft gift packaging." },
+      { tag: "PAN-INDIA FREE DELIVERY", title: "Simple Objects, Quietly Made", desc: "Zero hidden shipping charges. Order seamlessly via WhatsApp with instant UPI confirmation." }
+    ];
+
+    const FAQS = [
+      { q: "How do I place an order?", a: "Add your favorite items to the Nook Bag and tap 'Order via WhatsApp & UPI'. Your itemized cart opens in WhatsApp where we confirm stock and share our UPI QR/ID." },
+      { q: "When will my order ship?", a: "Orders are packed in plastic-free honeycomb paper and dispatched within 24–48 hours from Malappuram, Kerala via Shiprocket (Delhivery / Blue Dart / India Post)." },
+      { q: "Is shipping really free across India?", a: "Yes! Every order includes free pan-India delivery with live tracking shared directly on WhatsApp." },
+      { q: "What if an item arrives damaged?", a: "Please share a quick unboxing video within 24 hours of delivery on WhatsApp and we will send a free replacement right away." }
+    ];
+
+    // Sample orders for the Track Order page (Add real customer Order IDs + Shiprocket links here)
+    const SAMPLE_ORDERS = {
+      "QNG-1042": { status: "In Transit", courier: "Delhivery Surface", awb: "DLV98234110", eta: "Arriving in 2 days", location: "Kochi Hub, Kerala" }
+    };
+
+    // =========================================================================
+    // 3. STOREFRONT LOGIC (No need to edit below unless customizing layout)
+    // =========================================================================
+    let cart = JSON.parse(localStorage.getItem("qng_cart") || "[]");
+    let annIdx = 0;
+    let heroIdx = 0;
+    let trackMode = "order";
+
+    function initStore() {
+      document.getElementById("contactLocation").textContent = STORE_CONFIG.location;
+      const phoneEl = document.getElementById("contactPhoneLink");
+      phoneEl.textContent = STORE_CONFIG.displayPhone;
+      phoneEl.href = "tel:" + STORE_CONFIG.whatsappNumber;
+
+      const emailEl = document.getElementById("contactEmailLink");
+      emailEl.textContent = STORE_CONFIG.email;
+      emailEl.href = "mailto:" + STORE_CONFIG.email;
+
+      document.getElementById("drawerIgLink").href = STORE_CONFIG.instagramUrl;
+      document.getElementById("drawerYtLink").href = STORE_CONFIG.youtubeUrl;
+
+      if (STORE_CONFIG.upiId) {
+        document.getElementById("upiHint").textContent = "UPI ID: " + STORE_CONFIG.upiId;
+      }
+
+      renderBestSellers();
+      renderReels();
+      renderFaqs();
+      renderCatalog();
+      updateCartUI();
     }
 
-    function navigateTo(view) {
-      document.querySelectorAll(".page-view").forEach(el => el.classList.add("hidden"));
-      document.getElementById("view-" + view).classList.remove("hidden");
+    function prevAnnouncement() {
+      annIdx = (annIdx - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+      document.getElementById("announcementText").textContent = ANNOUNCEMENTS[annIdx];
+    }
+    function nextAnnouncement() {
+      annIdx = (annIdx + 1) % ANNOUNCEMENTS.length;
+      document.getElementById("announcementText").textContent = ANNOUNCEMENTS[annIdx];
+    }
 
-      document.querySelectorAll(".nav-link").forEach(btn => {
-        const active = btn.dataset.nav === view;
-        btn.classList.toggle("border-sage", active);
-        btn.classList.toggle("text-ink", active);
-        btn.classList.toggle("border-transparent", !active);
-        btn.classList.toggle("text-muted", !active);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function prevHero() {
+      heroIdx = (heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      updateHero();
+    }
+    function nextHero() {
+      heroIdx = (heroIdx + 1) % HERO_SLIDES.length;
+      updateHero();
+    }
+    function updateHero() {
+      const s = HERO_SLIDES[heroIdx];
+      document.getElementById("heroTag").textContent = s.tag;
+      document.getElementById("heroTitle").textContent = s.title;
+      document.getElementById("heroDesc").textContent = s.desc;
+      document.getElementById("heroCounter").textContent = `${heroIdx + 1} / ${HERO_SLIDES.length}`;
     }
 
     function productCardHTML(p) {
       return `
-        <article class="rounded-2xl bg-white/80 border border-line p-5 flex flex-col justify-between hover:shadow-md transition">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-creamDark text-muted">${p.categoryLabel}</span>
-              <span class="text-[11px] font-semibold text-sage">${p.badge}</span>
-            </div>
-            <div class="h-36 rounded-xl bg-creamDark/60 border border-line/60 flex items-center justify-center text-5xl mb-4">
-              ${p.emoji}
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-ink">${p.name}</h3>
-            <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+        <article class="prod-card">
+          ${p.inStock ? `<span class="badge badge-sale">Sale</span>` : `<span class="badge badge-sold">Sold out</span>`}
+          <div class="prod-img">
+            <span>${p.icon}</span>
+            <small>${p.note}</small>
           </div>
-          <div class="pt-5 mt-5 border-t border-line/70 flex items-center justify-between">
-            <div>
-              <span class="text-lg font-bold text-ink">${formatINR(p.price)}</span>
-              <span class="block text-[10px] text-muted">Incl. free shipping</span>
-            </div>
-            <button type="button" onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-full bg-sage text-cream text-xs sm:text-sm font-semibold hover:bg-sageDark transition">
-              + Add to Bag
+          <div class="prod-body">
+            <div class="prod-title">${p.title}</div>
+            <div class="prod-stars">★★★★★</div>
+            <div class="prod-price"><s>₹${p.oldPrice}</s>₹${p.price}</div>
+            <button class="btn-outline" ${p.inStock ? `onclick="addToCart(${p.id})"` : "disabled"}>
+              ${p.inStock ? "Add to bag" : "Sold out"}
             </button>
           </div>
         </article>
       `;
     }
 
-    function renderProducts() {
-      const featured = PRODUCTS.slice(0, 3);
-      document.getElementById("featured-grid").innerHTML = featured.map(productCardHTML).join("");
-
-      const filtered = currentCategory === "all"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === currentCategory);
-      document.getElementById("shop-grid").innerHTML = filtered.map(productCardHTML).join("");
+    function renderBestSellers() {
+      const list = PRODUCTS.filter(p => p.bestSeller);
+      document.getElementById("bestSellersGrid").innerHTML = list.map(productCardHTML).join("");
     }
 
-    function setShopCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(btn => {
-        const active = btn.dataset.category === cat;
-        btn.classList.toggle("bg-ink", active);
-        btn.classList.toggle("text-cream", active);
-        btn.classList.toggle("border-ink", active);
-        btn.classList.toggle("bg-creamDark", !active);
-        btn.classList.toggle("text-ink", !active);
-        btn.classList.toggle("border-line", !active);
+    function renderReels() {
+      const featured = PRODUCTS.filter(p => p.inStock).slice(0, 3);
+      document.getElementById("reelsRow").innerHTML = featured.map(p => `
+        <div class="reel-card">
+          <div class="reel-visual">
+            <span class="reel-badge">▶ Reel</span>
+            <div style="font-size:40px; text-align:center;">${p.icon}</div>
+            <div class="reel-caption">${p.title} · ₹${p.price}</div>
+          </div>
+          <button class="reel-cta" onclick="addToCart(${p.id})">+ Add to Bag</button>
+        </div>
+      `).join("");
+    }
+
+    function renderFaqs() {
+      const build = (items) => items.map((f, i) => `
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <button class="faq-q" type="button"><span>${f.q}</span><span>+</span></button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join("");
+      document.getElementById("homeFaqList").innerHTML = build(FAQS.slice(0, 3));
+      document.getElementById("fullFaqList").innerHTML = build(FAQS);
+    }
+
+    function renderCatalog() {
+      const cat = document.getElementById("filterCategory").value;
+      const avail = document.getElementById("filterAvail").value;
+      const price = document.getElementById("filterPrice").value;
+      const sort = document.getElementById("sortSelect").value;
+      const query = (document.getElementById("globalSearchInput").value || "").toLowerCase().trim();
+
+      let list = PRODUCTS.filter(p => {
+        if (cat !== "All" && p.category !== cat) return false;
+        if (avail === "in" && !p.inStock) return false;
+        if (avail === "out" && p.inStock) return false;
+        if (price === "under400" && p.price >= 400) return false;
+        if (price === "400to700" && (p.price < 400 || p.price > 700)) return false;
+        if (price === "above700" && p.price <= 700) return false;
+        if (query && !p.title.toLowerCase().includes(query) && !p.category.toLowerCase().includes(query)) return false;
+        return true;
       });
-      renderProducts();
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "alpha") list.sort((a, b) => a.title.localeCompare(b.title));
+
+      document.getElementById("catalogHeading").textContent = cat === "All" ? "All Products" : cat;
+      document.getElementById("catalogCount").textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
+      document.getElementById("catalogGrid").innerHTML = list.length
+        ? list.map(productCardHTML).join("")
+        : `<p style="grid-column:1/-1; color:var(--muted); padding:20px 0;">No products match these filters.</p>`;
+    }
+
+    function openCategory(cat) {
+      document.getElementById("filterCategory").value = cat;
+      switchView("catalog");
+      renderCatalog();
+    }
+
+    function handleGlobalSearch(val) {
+      switchView("catalog");
+      renderCatalog();
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll(".nav-links button").forEach(btn => btn.classList.remove("active"));
+      const activeNav = document.getElementById("nav-" + name);
+      if (activeNav) activeNav.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navGo(name) {
+      switchView(name);
+      closeAllDrawers();
+    }
+
+    function toggleNav(open) {
+      document.getElementById("navDrawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+
+    function toggleSearch() {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) document.getElementById("globalSearchInput").focus();
+    }
+
+    function closeAllDrawers() {
+      document.getElementById("navDrawer").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
     }
 
     function addToCart(id) {
       const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        const product = PRODUCTS.find(p => p.id === id);
-        cart.push({ ...product, qty: 1 });
-      }
-      updateCartUI();
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
       toggleCart(true);
     }
 
     function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("qng_cart", JSON.stringify(cart));
       updateCartUI();
     }
 
-    function toggleCart(open) {
-      document.getElementById("cart-drawer").classList.toggle("hidden", !open);
-    }
-
     function updateCartUI() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
 
-      document.getElementById("cart-count").textContent = totalQty;
-      document.getElementById("cart-total").textContent = formatINR(totalAmt);
-      document.getElementById("upi-btn-amount").textContent = formatINR(totalAmt);
-      document.getElementById("upi-id-label").textContent = STORE_CONFIG.upiId;
-
-      const itemsEl = document.getElementById("cart-items");
-      const checkoutBox = document.getElementById("checkout-box");
-      const footerEl = document.getElementById("cart-footer");
-
-      if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="text-center py-12 text-sm text-muted">Your bag is currently empty. Add an item from the shop to checkout.</div>`;
-        checkoutBox.classList.add("hidden");
-        footerEl.classList.add("hidden");
+      const listEl = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:13.5px; text-align:center; margin-top:32px;">Your bag is empty.</p>`;
+        document.getElementById("cartTotal").textContent = "₹0";
         return;
       }
 
-      checkoutBox.classList.remove("hidden");
-      footerEl.classList.remove("hidden");
-
-      itemsEl.innerHTML = cart.map(item => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-line">
-          <div class="flex items-center gap-3">
-            <span class="text-2xl">${item.emoji}</span>
+      let total = 0;
+      listEl.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return "";
+        total += p.price * item.qty;
+        return `
+          <div class="cart-row">
             <div>
-              <p class="text-sm font-semibold text-ink">${item.name}</p>
-              <p class="text-xs text-muted">${formatINR(item.price)} each</p>
+              <div style="font-size:13px; font-weight:600;">${p.title}</div>
+              <div style="font-size:12px; color:var(--muted);">₹${p.price} each</div>
+            </div>
+            <div class="qty-box">
+              <button onclick="changeQty(${p.id}, -1)">−</button>
+              <span style="font-size:13px; font-weight:600;">${item.qty}</span>
+              <button onclick="changeQty(${p.id}, 1)">+</button>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-full border border-line text-sm font-bold">-</button>
-            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-            <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-full border border-line text-sm font-bold">+</button>
-          </div>
-        </div>
-      `).join("");
-
-      // Build dynamic UPI deep link & QR code for exact total
-      const upiUri = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.merchantName)}&am=${totalAmt.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Order at " + STORE_CONFIG.merchantName)}`;
-      document.getElementById("upi-pay-link").href = upiUri;
-      document.getElementById("upi-qr").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+        `;
+      }).join("");
+      document.getElementById("cartTotal").textContent = "₹" + total;
     }
 
-    function sendWhatsAppOrder() {
-      const name = document.getElementById("cust-name").value.trim();
-      const phone = document.getElementById("cust-phone").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
-      const ref = document.getElementById("upi-ref").value.trim();
+    function checkoutWhatsApp() {
+      if (!cart.length) return;
+      const orderId = "QNG-" + Math.floor(1000 + Math.random() * 9000);
+      let total = 0;
+      const lines = cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        const sub = p.price * item.qty;
+        total += sub;
+        return `• ${p.title} x${item.qty} = ₹${sub}`;
+      });
 
-      if (!name || !phone || !address) {
-        alert("Please fill in your Name, Phone Number, and Delivery Address first.");
-        return;
+      const msg = [
+        `Hello ${STORE_CONFIG.brandName}! I'd like to place an order:`,
+        ``,
+        `Order Ref: ${orderId}`,
+        ...lines,
+        ``,
+        `Total (Free Shipping): ₹${total}`,
+        `Payment Method: UPI`,
+        ``,
+        `My Delivery Name & Address:`
+      ].join("\n");
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function setTrackMode(mode) {
+      trackMode = mode;
+      document.getElementById("tabOrder").classList.toggle("active", mode === "order");
+      document.getElementById("tabTracking").classList.toggle("active", mode === "tracking");
+      document.getElementById("trackInputLabel").textContent =
+        mode === "order" ? "Order Number (e.g. QNG-1042)" : "Courier AWB Tracking Number";
+      document.getElementById("trackCodeInput").placeholder =
+        mode === "order" ? "QNG-1042" : "DLV98234110";
+    }
+
+    function handleTrackSubmit() {
+      const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackResultBox");
+      box.style.display = "block";
+      const match = SAMPLE_ORDERS[code] || Object.values(SAMPLE_ORDERS).find(o => o.awb === code);
+      if (match) {
+        box.innerHTML = `
+          <strong>Status: ${match.status}</strong><br>
+          Courier: ${match.courier} (AWB: ${match.awb})<br>
+          Last Scan: ${match.location} · ${match.eta}
+        `;
+      } else {
+        box.innerHTML = `
+          No automated scan found yet for <strong>${code || "that ID"}</strong>.<br>
+          Need live status? <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi Quiet Nook Goods, please share tracking status for: " + code)}" target="_blank" style="text-decoration:underline; font-weight:600;">Message us on WhatsApp →</a>
+        `;
       }
-
-      const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const lines = cart.map(i => `• ${i.name} × ${i.qty} = ${formatINR(i.price * i.qty)}`).join("\n");
-
-      const message =
-        `*New Order — ${STORE_CONFIG.merchantName}*\n\n` +
-        `${lines}\n\n` +
-        `*Total Paid:* ${formatINR(totalAmt)} (Free Shipping)\n` +
-        `*UPI Ref / UTR:* ${ref || "Paid via UPI"}\n\n` +
-        `*Customer:* ${name}\n` +
-        `*Phone:* ${phone}\n` +
-        `*Address:* ${address}`;
-
-      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank");
     }
 
-    // Initialize
-    renderProducts();
-    updateCartUI();
+    function submitContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value;
+      const msg = document.getElementById("cMsg").value;
+      const el = document.getElementById("contactSentMsg");
+      el.style.display = "block";
+      el.innerHTML = `Thanks, ${name}! <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Inquiry from " + name + ": " + msg)}" target="_blank" style="text-decoration:underline;">Tap here to send directly on WhatsApp →</a>`;
+    }
+
+    initStore();
   </script>
 </body>
 </html>
