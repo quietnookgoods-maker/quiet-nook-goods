@@ -821,7 +821,7 @@
   <!-- Announcement Bar -->
   <div class="announcement-bar">
     <button onclick="prevAnnouncement()" aria-label="Previous">&#8249;</button>
-    <span id="announcementText">FREE SHIPPING ACROSS INDIA · ALL-IN-ONE DIY CRAFT KITS</span>
+    <span id="announcementText">FREE SHIPPING ACROSS INDIA · CURATED ON DEMAND</span>
     <button onclick="nextAnnouncement()" aria-label="Next">&#8250;</button>
   </div>
 
@@ -892,7 +892,7 @@
         <span id="cartTotal">&#8377;0</span>
       </div>
       <input type="text" id="custContactInput" placeholder="Your Phone Number or Gmail (for tracking) *" />
-      <input type="text" id="custAddressInput" placeholder="Delivery City & Pincode *" />
+      <input type="text" id="custAddressInput" placeholder="Full Delivery Address & Pincode *" />
 
       <button class="btn-primary" style="width: 100%;" onclick="payWithGPayAndSave()">
         Pay via Google Pay / UPI &rarr;
@@ -945,7 +945,7 @@
       <div class="hero-card">
         <span class="hero-tag" id="heroTag">BEGINNER-FRIENDLY DIY KITS</span>
         <h1 id="heroTitle">Slow-Craft Kits for Quiet Afternoons</h1>
-        <p id="heroDesc">Linen embroidery hoops, 3D wooden models, candle-making boxes, and value DIY combos shipped with care from Kerala.</p>
+        <p id="heroDesc">Linen embroidery hoops, 3D wooden models, candle-making boxes, and value DIY combos packed on demand and shipped free across India.</p>
         <button class="btn-primary" onclick="switchView('catalog')">Explore DIY Kits &rarr;</button>
       </div>
       <div class="hero-controls">
@@ -966,7 +966,7 @@
     <div class="trust-strip">
       <span>&#10022; Free Pan-India Shipping</span>
       <span>&#10022; Direct Google Pay / UPI Checkout</span>
-      <span>&#10022; Instant On-Site Order Tracking</span>
+      <span>&#10022; Dispatched in 3–4 Days · Delivered in 5–8 Days</span>
     </div>
 
     <div class="container">
@@ -1057,10 +1057,10 @@
           Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> curates screen-free DIY craft kits—from linen embroidery hoops and wooden desk models to candle-making and maker combos.
         </p>
         <p style="margin: 12px 0; color: var(--muted); font-size: 14.5px;">
-          Every box is packed with beginner-friendly tools and materials so you can sit down, unwind, and build something tactile with your own hands.
+          Every box is assembled to order with beginner-friendly tools and materials so you can sit down, unwind, and build something tactile with your own hands without waste.
         </p>
         <div style="background: var(--beige); padding: 16px; border-radius: 12px; margin-top: 16px; font-size: 13.5px;">
-          <strong>Our Promise:</strong> Honest small-batch pricing, complete starter materials in every kit, free shipping across India, and personal support directly from our studio.
+          <strong>Our Promise:</strong> Honest made-to-order curation, complete starter materials in every kit, free shipping across India (delivered in 5–8 working days), and personal support directly from our studio.
         </div>
       </div>
     </div>
@@ -1072,7 +1072,7 @@
       <div class="page-box">
         <h1>Contact Us</h1>
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
-          Have a question about a DIY kit, bulk workshop kits, or restocks? Reach out anytime.
+          Have a question about a DIY kit, bulk workshop kits, or custom gift bundles? Reach out anytime.
         </p>
         <div style="background: var(--beige); padding: 14px; border-radius: 12px; font-size: 13.5px; margin-bottom: 18px; display: grid; gap: 6px;">
           <div><strong>Location:</strong> <span id="contactLocation"></span></div>
@@ -1111,7 +1111,7 @@
           <span class="brand-title">Quiet Nook Goods</span>
         </div>
         <p style="font-size: 13.5px; color: var(--muted); max-width: 320px;">
-          Curated DIY craft kits and screen-free creative projects. Dispatched with care from Kerala.
+          Curated DIY craft kits and screen-free creative projects. Assembled on demand and shipped free across India.
         </p>
       </div>
       <div class="footer-col">
@@ -1154,45 +1154,44 @@
     };
 
     // =========================================================================
-    // 2. DIY PRODUCTS CATALOG
+    // 2. ZERO-RISK DIY PRODUCTS CATALOG (High-Margin Starter Selection)
     // =========================================================================
     const PRODUCTS = [
-      { id: 1, title: "Linen Floral Hoop Embroidery Kit", category: "Linen & Stitch", price: 699, oldPrice: 899, inStock: true, bestSeller: true, icon: "🧵", note: "8-inch hoop, linen & threads" },
-      { id: 2, title: "Cotton-Linen Cross Stitch Starter Set", category: "Linen & Stitch", price: 549, oldPrice: 699, inStock: true, bestSeller: false, icon: "🪡", note: "Pre-printed 20cm fabric" },
-      { id: 3, title: "Punch Needle & Macrame Duo", category: "Combo Savers", price: 1199, oldPrice: 1499, inStock: true, bestSeller: true, icon: "🧶", note: "Save ₹300 fiber combo" },
-      { id: 4, title: "3D Laser-Cut Wood Model Kit", category: "Wood & Craft", price: 799, oldPrice: 999, inStock: true, bestSeller: true, icon: "🪵", note: "No glue needed · 170+ pcs" },
-      { id: 5, title: "Weekend Craft & Journal Bundle", category: "Combo Savers", price: 999, oldPrice: 1299, inStock: true, bestSeller: true, icon: "🎁", note: "2-in-1 maker gift box" },
-      { id: 6, title: "Soy Wax & Dried Floral Candle Kit", category: "Candle & Soap", price: 699, oldPrice: 899, inStock: true, bestSeller: false, icon: "🕯️", note: "Soy wax, wicks & botanicals" },
-      { id: 7, title: "Mini Wooden Book Nook Shelf Kit", category: "Wood & Craft", price: 1399, oldPrice: 1699, inStock: true, bestSeller: false, icon: "📚", note: "LED bookshelf diorama" },
-      { id: 8, title: "Botanical Melt & Pour Soap Box", category: "Candle & Soap", price: 599, oldPrice: 749, inStock: false, bestSeller: false, icon: "🧼", note: "6 molds, base & essential oils" }
+      { id: 1, title: "Linen Floral Hoop Embroidery Kit", category: "Linen & Stitch", price: 599, oldPrice: 799, inStock: true, bestSeller: true, icon: "🧵", note: "8-inch hoop, linen & threads" },
+      { id: 2, title: "Cotton-Linen Cross Stitch Starter Set", category: "Linen & Stitch", price: 499, oldPrice: 649, inStock: true, bestSeller: false, icon: "🪡", note: "Pre-printed 20cm fabric" },
+      { id: 3, title: "3D Laser-Cut Wood Model Kit", category: "Wood & Craft", price: 699, oldPrice: 899, inStock: true, bestSeller: true, icon: "🪵", note: "No glue needed · 170+ pcs" },
+      { id: 4, title: "Mini Wooden Book Nook Shelf Kit", category: "Wood & Craft", price: 1199, oldPrice: 1499, inStock: true, bestSeller: false, icon: "📚", note: "LED bookshelf diorama" },
+      { id: 5, title: "Soy Wax & Dried Floral Candle Kit", category: "Candle & Soap", price: 649, oldPrice: 849, inStock: true, bestSeller: true, icon: "🕯️", note: "Soy wax, wicks & botanicals" },
+      { id: 6, title: "Botanical Melt & Pour Soap Box", category: "Candle & Soap", price: 549, oldPrice: 699, inStock: true, bestSeller: false, icon: "🧼", note: "Mold, soap base & oils" },
+      { id: 7, title: "Punch Needle & Macrame Duo", category: "Combo Savers", price: 1099, oldPrice: 1399, inStock: true, bestSeller: true, icon: "🧶", note: "Save ₹300 fiber combo" },
+      { id: 8, title: "Weekend Craft & Candle Bundle", category: "Combo Savers", price: 1149, oldPrice: 1449, inStock: true, bestSeller: false, icon: "🎁", note: "2-in-1 maker gift box" }
     ];
 
     const ANNOUNCEMENTS = [
-      "FREE SHIPPING ACROSS INDIA · ALL-IN-ONE DIY CRAFT KITS",
+      "FREE SHIPPING ACROSS INDIA · CURATED ON DEMAND",
       "SAVE UP TO ₹300 ON DIY COMBO SAVER BOXES",
-      "PAY DIRECTLY VIA GOOGLE PAY / UPI · DISPATCHED IN 24–48 HRS"
+      "DISPATCHED IN 3–4 DAYS · DELIVERED IN 5–8 WORKING DAYS"
     ];
 
     const HERO_SLIDES = [
-      { tag: "BEGINNER-FRIENDLY DIY KITS", title: "Slow-Craft Kits for Quiet Afternoons", desc: "Linen embroidery hoops, 3D wooden models, candle-making boxes, and value DIY combos shipped with care from Kerala." },
+      { tag: "BEGINNER-FRIENDLY DIY KITS", title: "Slow-Craft Kits for Quiet Afternoons", desc: "Linen embroidery hoops, 3D wooden models, candle-making boxes, and value DIY combos packed on demand and shipped free across India." },
       { tag: "LINEN & STITCH COLLECTION", title: "Unwind One Stitch at a Time", desc: "Complete cotton-linen embroidery kits with wooden hoops, needles, threads, and step-by-step stitch guides." },
       { tag: "COMBO SAVER PACKS", title: "Two Crafts in One Gift-Ready Box", desc: "Bundle your favorite fiber, wood, or candle kits and save up to ₹300 on every combo pack." }
     ];
 
     const REELS = [
       { badge: "0:28 · Linen Hoop", caption: "Unboxing our Floral Linen Embroidery Starter Kit", productId: 1 },
-      { badge: "0:35 · Combo Saver", caption: "Inside the Punch Needle & Macrame Maker Duo", productId: 3 },
-      { badge: "0:22 · Wood Craft", caption: "Building the 3D Laser-Cut Wooden Model", productId: 4 }
+      { badge: "0:35 · Combo Saver", caption: "Inside the Punch Needle & Macrame Maker Duo", productId: 7 },
+      { badge: "0:22 · Wood Craft", caption: "Building the 3D Laser-Cut Wooden Model", productId: 3 }
     ];
 
     const FAQS = [
       { q: "Are these DIY kits suitable for complete beginners?", a: "Yes. Every kit includes the base materials, tools, and step-by-step instructions so you can start right out of the box without buying extra supplies." },
-      { q: "How long does shipping take across India?", a: "Orders are dispatched from Malappuram, Kerala within 24–48 hours and typically arrive in 3–6 working days via Shiprocket or India Post." },
-      { q: "How does Google Pay / UPI payment & tracking work?", a: "Enter your phone or Gmail at checkout, tap Pay via Google Pay / UPI to pay directly, and send the order details on WhatsApp. You can check your order status anytime on our Track Order page using your Order ID and phone/Gmail." },
+      { q: "How long does shipping take across India?", a: "Each DIY kit is packed to order within 3–4 days and delivered across India in 5–8 working days via Shiprocket or India Post with free shipping." },
+      { q: "How does Google Pay / UPI payment & tracking work?", a: "Enter your phone or Gmail and delivery address at checkout, tap Pay via Google Pay / UPI to pay directly, and send the order details on WhatsApp. You can check your order status anytime on our Track Order page using your Order ID and phone/Gmail." },
       { q: "What if a kit arrives damaged or missing a piece?", a: "Send us a quick unboxing photo on WhatsApp within 48 hours of delivery and we will send a replacement part or kit right away." }
     ];
 
-    // Pre-loaded orders (you can add shipped orders & AWB numbers here anytime)
     const PRESET_ORDERS = {
       "QNG-1042": {
         contact: "quietnookgoods@gmail.com",
@@ -1201,7 +1200,7 @@
         awb: "EL482910442IN",
         eta: "Arriving within 2 days",
         items: "Linen Floral Hoop Embroidery Kit x1",
-        total: 699
+        total: 599
       }
     };
 
@@ -1309,7 +1308,7 @@
     function productCardHTML(p) {
       return `
         <div class="prod-card">
-          <span class="badge ${p.inStock ? 'badge-sale' : 'badge-sold'}">${p.inStock ? 'In Stock' : 'Sold out'}</span>
+          <span class="badge ${p.inStock ? 'badge-sale' : 'badge-sold'}">${p.inStock ? 'Available' : 'Sold out'}</span>
           <div class="prod-img">
             <span>${p.icon}</span>
             <small>${p.note}</small>
@@ -1456,7 +1455,7 @@
       const contact = document.getElementById("custContactInput").value.trim();
       const address = document.getElementById("custAddressInput").value.trim();
       if (!contact || !address) {
-        alert("Please enter your Phone Number or Gmail and Delivery City/Pincode so you can track your order.");
+        alert("Please enter your Phone Number or Gmail and Delivery Address/Pincode so you can track your order.");
         return;
       }
 
@@ -1465,7 +1464,6 @@
       const itemSummary = cart.map(i => `${i.title} x${i.qty}`).join(", ");
       const itemLines = cart.map(i => `• ${i.title} x${i.qty} = ₹${i.price * i.qty}`).join("\n");
 
-      // Save order for instant on-site tracking
       const orderRecord = {
         orderId,
         contact: contact.toLowerCase(),
@@ -1474,20 +1472,18 @@
         itemLines,
         total: totalAmt,
         date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-        status: "Order Placed · Awaiting Payment Verification",
+        status: "Order Placed · Packing Within 3–4 Days",
         courier: "Shiprocket / India Post",
-        awb: "Assigned after dispatch",
-        eta: "Dispatches within 24–48 hours"
+        awb: "Assigned once dispatched",
+        eta: "Estimated delivery in 5–8 working days"
       };
       savedOrders[orderId] = orderRecord;
       localStorage.setItem("qng_orders", JSON.stringify(savedOrders));
       lastPlacedOrder = orderRecord;
 
-      // Show confirmation card inside cart drawer
       document.getElementById("savedOrderId").textContent = orderId;
       document.getElementById("orderConfirmCard").style.display = "block";
 
-      // Launch Google Pay / UPI payment intent directly
       const upiParams = new URLSearchParams({
         pa: STORE_CONFIG.upiId,
         pn: STORE_CONFIG.brandName,
@@ -1495,8 +1491,7 @@
         cu: "INR",
         tn: orderId
       });
-      const upiUrl = "upi://pay?" + upiParams.toString();
-      window.location.href = upiUrl;
+      window.location.href = "upi://pay?" + upiParams.toString();
     }
 
     function copyUpiId() {
@@ -1519,7 +1514,7 @@
     function sendOrderToWhatsApp() {
       if (!lastPlacedOrder) return;
       const o = lastPlacedOrder;
-      const msg = `Hi ${STORE_CONFIG.brandName}! I have placed & paid for my DIY order:\n\nOrder ID: ${o.orderId}\nCustomer: ${o.contact}\nDelivery: ${o.address}\n\nItems:\n${o.itemLines}\n\nTotal Paid via UPI: ₹${o.total}\n(Attaching payment screenshot)`;
+      const msg = `Hi ${STORE_CONFIG.brandName}! I have placed & paid for my DIY order:\n\nOrder ID: ${o.orderId}\nCustomer: ${o.contact}\nDelivery Address: ${o.address}\n\nItems:\n${o.itemLines}\n\nTotal Paid via UPI: ₹${o.total}\n(Attaching payment screenshot)`;
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -1550,7 +1545,6 @@
       const allOrders = { ...PRESET_ORDERS, ...savedOrders };
       let found = allOrders[code];
 
-      // Also allow searching by AWB tracking number
       if (!found) {
         found = Object.values(allOrders).find(o => o.awb && o.awb.toUpperCase() === code);
       }
