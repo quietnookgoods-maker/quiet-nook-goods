@@ -32,15 +32,13 @@
   <style>
     html { scroll-behavior: smooth; }
     body { background-color: #F7F5F0; color: #1C1C1A; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-forest selection:text-cream">
 
   <!-- Announcement Bar -->
   <div class="bg-forest text-cream text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
-    <span>Free shipping across India • Dispatched in 3–4 days, delivered in 5–8 working days • Pay via Google Pay / UPI</span>
+    <span>Christmas Limited Edition Kits Live • Free shipping across India • Dispatched in 3–4 days • Pay via Google Pay / UPI</span>
   </div>
 
   <!-- Single-Line Header -->
@@ -59,7 +57,7 @@
       </div>
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink/85">
-        <a href="#catalog" class="hover:text-forest transition">Shop Kits</a>
+        <a href="#catalog" class="hover:text-forest transition">Shop All 12 Kits</a>
         <a href="#best-sellers" class="hover:text-forest transition">Best Sellers</a>
         <a href="#track-order" class="hover:text-forest transition">Track Order</a>
         <a href="#about" class="hover:text-forest transition">About</a>
@@ -84,7 +82,7 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="Search embroidery, book nook, soy candle, soap, combos..."
+            placeholder="Search ornaments, pastel stems, charms, snowman jar, book nook, candles..."
             class="w-full bg-cream border border-sand rounded-full pl-4 pr-10 py-1.5 text-sm focus:outline-none focus:border-forest"
           />
           <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-ink">✕</button>
@@ -112,7 +110,8 @@
           <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-beige">✕</button>
         </div>
         <div class="mt-6 flex flex-col gap-3 text-base font-medium">
-          <a href="#catalog" onclick="toggleDrawer(false)" class="py-1.5 hover:text-forest">All DIY Kits</a>
+          <a href="#catalog" onclick="selectCategory('All'); toggleDrawer(false);" class="py-1.5 hover:text-forest">All 12 DIY Kits</a>
+          <button onclick="selectCategory('Christmas Edition'); toggleDrawer(false);" class="text-left py-1.5 text-forest font-semibold">Christmas Edition</button>
           <button onclick="selectCategory('Linen & Stitch'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Linen & Stitch</button>
           <button onclick="selectCategory('Wood & Craft'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Wood & Craft</button>
           <button onclick="selectCategory('Candle & Soap'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Candle & Soap</button>
@@ -139,18 +138,18 @@
             Curated DIY Craft Kits & Slow Living Projects
           </span>
           <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-forest leading-[1.08]">
-            Unwind with tactile craft kits made for quiet evenings.
+            Unwind with tactile craft kits made for quiet winter evenings.
           </h1>
           <p class="text-muted text-sm sm:text-base max-w-xl leading-relaxed">
-            Every kit includes curated supplies, free pan-India shipping, and dispatch within 3–4 days (delivered in 5–8 working days). Pay easily via Google Pay or UPI.
+            Explore our core slow-living kits and Christmas Edition craft sets—every order includes free pan-India shipping, dispatch in 3–4 days (5–8 working days delivery), and instant Google Pay / UPI checkout.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#catalog" class="bg-forest text-cream px-6 py-3 rounded-full text-sm font-medium hover:bg-forestLight transition">
-              Explore All 8 Kits
-            </a>
-            <button onclick="selectCategory('Combo Savers')" class="bg-cream text-forest border border-forest/25 px-5 py-3 rounded-full text-sm font-medium hover:bg-white transition">
-              Shop Combo Savers
+            <button onclick="selectCategory('Christmas Edition')" class="bg-forest text-cream px-6 py-3 rounded-full text-sm font-medium hover:bg-forestLight transition">
+              Shop Christmas Edition
             </button>
+            <a href="#catalog" onclick="selectCategory('All')" class="bg-cream text-forest border border-forest/25 px-5 py-3 rounded-full text-sm font-medium hover:bg-white transition">
+              Explore All 12 Kits
+            </a>
           </div>
         </div>
         <div class="lg:col-span-5">
@@ -164,34 +163,41 @@
         </div>
       </div>
 
-      <!-- 4 DIY Category Circles -->
-      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <button onclick="selectCategory('Linen & Stitch')" class="group flex items-center gap-3.5 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=300&q=80" alt="Linen & Stitch" class="w-14 h-14 rounded-full object-cover border border-sand shrink-0" />
+      <!-- Category Circles -->
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+        <button onclick="selectCategory('Christmas Edition')" class="group flex items-center gap-3 bg-forest/5 hover:bg-forest/10 border border-forest/25 rounded-2xl p-3 text-left transition">
+          <img src="images/amazon-wood-ornaments.jpg" onerror="this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=300&q=80';" alt="Christmas Edition" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
           <div>
-            <p class="font-serif text-lg font-semibold text-forest group-hover:underline">Linen & Stitch</p>
-            <p class="text-xs text-muted">Hoops & cross stitch</p>
+            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Christmas</p>
+            <p class="text-[11px] text-muted">4 holiday sets</p>
           </div>
         </button>
-        <button onclick="selectCategory('Wood & Craft')" class="group flex items-center gap-3.5 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Wood & Craft" class="w-14 h-14 rounded-full object-cover border border-sand shrink-0" />
+        <button onclick="selectCategory('Linen & Stitch')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
+          <img src="https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=300&q=80" alt="Linen & Stitch" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
           <div>
-            <p class="font-serif text-lg font-semibold text-forest group-hover:underline">Wood & Craft</p>
-            <p class="text-xs text-muted">3D models & book nooks</p>
+            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Linen & Stitch</p>
+            <p class="text-[11px] text-muted">Hoops & stems</p>
           </div>
         </button>
-        <button onclick="selectCategory('Candle & Soap')" class="group flex items-center gap-3.5 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=300&q=80" alt="Candle & Soap" class="w-14 h-14 rounded-full object-cover border border-sand shrink-0" />
+        <button onclick="selectCategory('Wood & Craft')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Wood & Craft" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
           <div>
-            <p class="font-serif text-lg font-semibold text-forest group-hover:underline">Candle & Soap</p>
-            <p class="text-xs text-muted">Soy wax & botanicals</p>
+            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Wood & Craft</p>
+            <p class="text-[11px] text-muted">Ornaments & nooks</p>
           </div>
         </button>
-        <button onclick="selectCategory('Combo Savers')" class="group flex items-center gap-3.5 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=300&q=80" alt="Combo Savers" class="w-14 h-14 rounded-full object-cover border border-sand shrink-0" />
+        <button onclick="selectCategory('Candle & Soap')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
+          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=300&q=80" alt="Candle & Soap" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
           <div>
-            <p class="font-serif text-lg font-semibold text-forest group-hover:underline">Combo Savers</p>
-            <p class="text-xs text-muted">Bundled craft pairs</p>
+            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Candle & Soap</p>
+            <p class="text-[11px] text-muted">Soy & botanicals</p>
+          </div>
+        </button>
+        <button onclick="selectCategory('Combo Savers')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition col-span-2 sm:col-span-1">
+          <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=300&q=80" alt="Combo Savers" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
+          <div>
+            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Combo Savers</p>
+            <p class="text-[11px] text-muted">Bundled sets</p>
           </div>
         </button>
       </div>
@@ -204,7 +210,7 @@
           <p class="text-xs uppercase tracking-[0.16em] text-muted">Most Loved</p>
           <h2 class="font-serif text-3xl font-semibold text-forest">Best Sellers</h2>
         </div>
-        <a href="#catalog" class="text-xs sm:text-sm font-medium text-forest underline underline-offset-4">View full catalog</a>
+        <a href="#catalog" onclick="selectCategory('All')" class="text-xs sm:text-sm font-medium text-forest underline underline-offset-4">View all 12 kits</a>
       </div>
       <div id="bestSellersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
@@ -213,63 +219,13 @@
     <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-sand">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
-          <p class="text-xs uppercase tracking-[0.16em] text-muted">8 Curated DIY Kits</p>
+          <p class="text-xs uppercase tracking-[0.16em] text-muted">12 Curated DIY Kits</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest">Shop All Craft Kits</h2>
         </div>
         <div id="categoryTabs" class="flex flex-wrap gap-2"></div>
       </div>
 
       <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-    </section>
-
-    <!-- Shoppable Craft Reels / Studio Moments -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-sand">
-      <div class="mb-5">
-        <p class="text-xs uppercase tracking-[0.16em] text-muted">Inside The Nook</p>
-        <h2 class="font-serif text-3xl font-semibold text-forest">Weekend Craft Moments</h2>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-beige rounded-2xl overflow-hidden border border-sand">
-          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80" alt="Mini Wooden Book Nook Shelf Kit" class="w-full aspect-[4/5] object-cover" />
-          <div class="p-3.5 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-semibold text-ink">Book Nook Shelf Kit</p>
-              <p class="text-xs text-muted">₹1,199</p>
-            </div>
-            <button onclick="addToBag(4)" class="text-xs bg-forest text-cream px-3 py-1.5 rounded-full">Add</button>
-          </div>
-        </div>
-        <div class="bg-beige rounded-2xl overflow-hidden border border-sand">
-          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80" alt="Soy Wax & Dried Floral Candle Kit" class="w-full aspect-[4/5] object-cover" />
-          <div class="p-3.5 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-semibold text-ink">Soy Floral Candle Kit</p>
-              <p class="text-xs text-muted">₹649</p>
-            </div>
-            <button onclick="addToBag(5)" class="text-xs bg-forest text-cream px-3 py-1.5 rounded-full">Add</button>
-          </div>
-        </div>
-        <div class="bg-beige rounded-2xl overflow-hidden border border-sand">
-          <img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=700&q=80" alt="Botanical Melt & Pour Soap Box" class="w-full aspect-[4/5] object-cover" />
-          <div class="p-3.5 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-semibold text-ink">Botanical Soap Box</p>
-              <p class="text-xs text-muted">₹549</p>
-            </div>
-            <button onclick="addToBag(6)" class="text-xs bg-forest text-cream px-3 py-1.5 rounded-full">Add</button>
-          </div>
-        </div>
-        <div class="bg-beige rounded-2xl overflow-hidden border border-sand">
-          <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=700&q=80" alt="Punch Needle & Macrame Duo" class="w-full aspect-[4/5] object-cover" />
-          <div class="p-3.5 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-semibold text-ink">Punch & Macrame Duo</p>
-              <p class="text-xs text-muted">₹1,099</p>
-            </div>
-            <button onclick="addToBag(7)" class="text-xs bg-forest text-cream px-3 py-1.5 rounded-full">Add</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- On-Site Order Tracking -->
@@ -384,89 +340,145 @@
         id: 1,
         name: 'Linen Floral Hoop Embroidery Kit',
         category: 'Linen & Stitch',
+        christmas: false,
         price: 599,
         oldPrice: 799,
         bestSeller: true,
         image: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🪡',
+        fallbackImage: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=800&q=85',
         description: 'Natural linen fabric, wooden hoop, and curated threads for delicate botanical stitching.'
       },
       {
         id: 2,
         name: 'Cotton-Linen Cross Stitch Starter Set',
         category: 'Linen & Stitch',
+        christmas: false,
         price: 499,
         oldPrice: 649,
         bestSeller: false,
         image: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🧵',
+        fallbackImage: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=85',
         description: 'Beginner-friendly cotton-linen starter kit with needle, threads, and clean pattern guide.'
       },
       {
         id: 3,
         name: '3D Laser-Cut Wood Model Kit',
         category: 'Wood & Craft',
+        christmas: false,
         price: 699,
         oldPrice: 899,
-        bestSeller: true,
+        bestSeller: false,
         image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🪵',
+        fallbackImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85',
         description: 'Precision laser-cut wooden puzzle pieces that assemble into a detailed display model.'
       },
       {
         id: 4,
         name: 'Mini Wooden Book Nook Shelf Kit',
         category: 'Wood & Craft',
+        christmas: false,
         price: 1199,
         oldPrice: 1499,
         bestSeller: true,
         image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '📚',
+        fallbackImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=85',
         description: 'Miniature architectural bookshelf diorama crafted to tuck between books on your shelf.'
       },
       {
         id: 5,
         name: 'Soy Wax & Dried Floral Candle Kit',
         category: 'Candle & Soap',
+        christmas: false,
         price: 649,
         oldPrice: 849,
-        bestSeller: true,
+        bestSeller: false,
         image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🕯️',
+        fallbackImage: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=85',
         description: 'Clean-burning soy wax flakes, wicks, and dried botanical blooms for cozy handmade candles.'
       },
       {
         id: 6,
         name: 'Botanical Melt & Pour Soap Box',
         category: 'Candle & Soap',
+        christmas: false,
         price: 549,
         oldPrice: 699,
         bestSeller: false,
         image: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🧼',
+        fallbackImage: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=85',
         description: 'Create natural-look herbal and botanical soap bars at home with easy melt-and-pour bases.'
       },
       {
         id: 7,
         name: 'Punch Needle & Macrame Duo',
         category: 'Combo Savers',
+        christmas: false,
         price: 1099,
         oldPrice: 1399,
         bestSeller: false,
         image: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🪢',
+        fallbackImage: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=85',
         description: 'Value bundle pairing textured punch needle yarn work with tactile knotted macrame craft.'
       },
       {
         id: 8,
         name: 'Weekend Craft & Candle Bundle',
         category: 'Combo Savers',
+        christmas: false,
         price: 1149,
         oldPrice: 1449,
         bestSeller: false,
         image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=85',
-        fallbackEmoji: '🎁',
+        fallbackImage: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=85',
         description: 'A complete slow-weekend bundle combining candle-making essentials with hands-on craft supplies.'
+      },
+      {
+        id: 9,
+        name: 'DIY Wooden Christmas Ornament Painting Set (10 Pcs)',
+        category: 'Wood & Craft',
+        christmas: true,
+        price: 699,
+        oldPrice: 949,
+        bestSeller: true,
+        image: 'images/amazon-wood-ornaments.jpg',
+        fallbackImage: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=85',
+        description: '10 pre-sanded wooden holiday cutouts with paints, brush, and hanging twine for cozy tree ornaments.'
+      },
+      {
+        id: 10,
+        name: 'Pastel Macaron Chenille Craft Stems (300 Pcs)',
+        category: 'Linen & Stitch',
+        christmas: true,
+        price: 599,
+        oldPrice: 849,
+        bestSeller: false,
+        image: 'images/amazon-pastel-stems.jpg',
+        fallbackImage: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=85',
+        description: '300 soft macaron-pastel chenille stems curated for handmade winter bouquets, wreaths, and floral stems.'
+      },
+      {
+        id: 11,
+        name: 'Antique Gold & Floral Enamel Craft Charm Set',
+        category: 'Wood & Craft',
+        christmas: true,
+        price: 749,
+        oldPrice: 999,
+        bestSeller: false,
+        image: 'images/amazon-enamel-charms.jpg',
+        fallbackImage: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85',
+        description: 'Assorted gold-tone botanical and celestial charms for custom bookmarks, gift toppers, and keepsake jewelry.'
+      },
+      {
+        id: 12,
+        name: 'DIY Ceramic Snowman Jar & Holiday Bookmark Combo',
+        category: 'Combo Savers',
+        christmas: true,
+        price: 999,
+        oldPrice: 1299,
+        bestSeller: true,
+        image: 'images/amazon-snowman-kit.jpg',
+        fallbackImage: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=85',
+        description: 'Paint-your-own ceramic snowman keepsake jar paired with matte designer bookmarks for winter gifting.'
       }
     ];
 
@@ -481,7 +493,7 @@
       }
     };
 
-    const CATEGORIES = ['All', 'Linen & Stitch', 'Wood & Craft', 'Candle & Soap', 'Combo Savers'];
+    const CATEGORIES = ['All', 'Christmas Edition', 'Linen & Stitch', 'Wood & Craft', 'Candle & Soap', 'Combo Savers'];
     let activeCategory = 'All';
     let bag = JSON.parse(localStorage.getItem('qng_bag') || '[]');
 
@@ -491,6 +503,9 @@
 
     function productCardHTML(product) {
       const savings = product.oldPrice - product.price;
+      const badge = product.christmas
+        ? `<span class="absolute top-3 right-3 bg-forest text-cream text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full">Christmas</span>`
+        : '';
       return `
         <article class="group bg-beige border border-sand rounded-2xl overflow-hidden flex flex-col justify-between transition hover:border-forest/40">
           <div>
@@ -499,15 +514,13 @@
                 src="${product.image}"
                 alt="${product.name}"
                 loading="lazy"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                onerror="this.onerror=null; this.src='${product.fallbackImage}';"
                 class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
-              <div style="display:none;" class="w-full h-full items-center justify-center text-5xl bg-cream">
-                ${product.fallbackEmoji}
-              </div>
               <span class="absolute top-3 left-3 bg-cream/95 text-forest text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sand">
                 Save ${formatINR(savings)}
               </span>
+              ${badge}
             </div>
             <div class="p-4">
               <p class="text-[11px] uppercase tracking-wider text-muted">${product.category}</p>
@@ -561,7 +574,9 @@
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
 
       let list = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchCat =
+          activeCategory === 'All' ||
+          (activeCategory === 'Christmas Edition' ? p.christmas : p.category === activeCategory);
         const matchText = !q ||
           p.name.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
@@ -624,7 +639,7 @@
         return `
           <div class="py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <img src="${prod.image}" alt="${prod.name}" class="w-14 h-14 rounded-xl object-cover border border-sand shrink-0" />
+              <img src="${prod.image}" onerror="this.onerror=null; this.src='${prod.fallbackImage}';" alt="${prod.name}" class="w-14 h-14 rounded-xl object-cover border border-sand shrink-0" />
               <div>
                 <p class="text-sm font-semibold text-ink">${prod.name}</p>
                 <p class="text-xs text-muted">${formatINR(prod.price)} each</p>
