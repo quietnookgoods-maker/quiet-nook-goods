@@ -3,783 +3,1710 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Nook Goods — Curated DIY Craft Kits & Slow Living Projects</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#F7F5F0',
-            beige: '#EFECE6',
-            forest: '#1E3528',
-            forestLight: '#2B4A38',
-            ink: '#1C1C1A',
-            muted: '#66645E',
-            sand: '#DDD7CC'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <title>Quiet Nook Goods — Curated DIY Craft Kits &amp; Slow Living Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #F7F5F0; color: #1C1C1A; font-family: 'Plus Jakarta Sans', sans-serif; }
+    :root {
+      --cream: #F7F5F0;
+      --beige: #EFECE6;
+      --card: #FFFFFF;
+      --forest: #1E3528;
+      --forest-light: #2D4D3B;
+      --moss: #4A6B57;
+      --clay: #B87D56;
+      --ink: #1C241E;
+      --muted: #5E6861;
+      --border: #E2DDD3;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .announcement-bar button {
+      background: none;
+      border: none;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .header-right { justify-content: flex-end; }
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--forest);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.2s;
+      font-size: 17px;
+    }
+    .icon-btn:hover { background: var(--beige); }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-q {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--forest);
+      background: var(--beige);
+      color: var(--forest);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(19px, 4.6vw, 24px);
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: 0.01em;
+    }
+    .cart-badge {
+      position: absolute;
+      top: 2px;
+      right: 1px;
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Search Drawer */
+    .search-bar-wrap {
+      display: none;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+    }
+    .search-bar-wrap.open { display: block; }
+    .search-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .search-bar-inner input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Slide-out Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 30, 0.45);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 84vw;
+      background: var(--cream);
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .nav-drawer.open { transform: translateX(0); }
+    .nav-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-links button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 12px 10px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      background: var(--beige);
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .drawer-socials {
+      display: flex;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Container & Views */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .view-section { display: none; padding-bottom: 56px; }
+    .view-section.active { display: block; }
+
+    /* Category Circles */
+    .cat-strip {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 18px 16px 10px;
+      max-width: 1180px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      width: 88px;
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .cat-circle {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 7px;
+      border-radius: 50%;
+      background: var(--beige);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cat-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cat-pill:hover .cat-circle {
+      transform: translateY(-2px);
+      border-color: var(--forest);
+    }
+    .cat-pill span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Hero Carousel */
+    .hero-wrap {
+      margin: 12px auto 22px;
+      max-width: 1180px;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: #24362B;
+      color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E5D8C3;
+      margin-bottom: 8px;
+    }
+    .hero-card h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.08;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .hero-card p {
+      font-size: 14px;
+      color: #ECE8DF;
+      max-width: 470px;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--forest);
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: fit-content;
+    }
+    .btn-primary:hover { background: var(--forest-light); }
+    .hero-card .btn-primary {
+      background: var(--cream);
+      color: var(--forest);
+      border: none;
+    }
+    .hero-card .btn-primary:hover { background: #EAE4D7; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25D366;
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-controls button {
+      background: var(--beige);
+      border: 1px solid var(--border);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 28px 0 16px;
+    }
+    .sec-head h2 {
+      font-size: 30px;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prod-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(28, 36, 30, 0.06);
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 99px;
+      z-index: 2;
+    }
+    .badge-sale { background: var(--forest); color: var(--cream); }
+    .badge-sold { background: #E5E0D8; color: var(--muted); }
+    .prod-img-wrap {
+      aspect-ratio: 4 / 3;
+      background: var(--beige);
+      overflow: hidden;
+      position: relative;
+    }
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .prod-card:hover .prod-img-wrap img {
+      transform: scale(1.04);
+    }
+    .prod-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: center;
+    }
+    .prod-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--moss);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .prod-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .prod-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .prod-stars {
+      font-size: 11.5px;
+      color: var(--clay);
+      margin-bottom: 6px;
+    }
+    .prod-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+    .prod-price s {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12.5px;
+      margin-right: 6px;
+    }
+    .btn-outline {
+      margin-top: auto;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--forest);
+      background: transparent;
+      color: var(--forest);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--forest);
+      color: var(--cream);
+    }
+    .btn-outline:disabled {
+      border-color: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 13px 16px;
+      margin: 32px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 32px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Shoppable Reels Strip */
+    .reels-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 680px) {
+      .reels-row {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .reels-row::-webkit-scrollbar { display: none; }
+      .reel-card { flex: 0 0 210px; }
+    }
+    .reel-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1C2B22;
+      color: var(--cream);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .reel-visual {
+      height: 240px;
+      position: relative;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .reel-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+      z-index: 0;
+    }
+    .reel-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,34,26,0.35) 0%, rgba(16,27,21,0.9) 100%);
+      z-index: 1;
+    }
+    .reel-badge, .reel-caption {
+      position: relative;
+      z-index: 2;
+    }
+    .reel-badge {
+      align-self: flex-start;
+      background: rgba(247,245,240,0.2);
+      backdrop-filter: blur(4px);
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .reel-caption {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .reel-cta {
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      padding: 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Catalog Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-bar select {
+      padding: 8px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Subpage Cards (Track, About, Contact) */
+    .page-box {
+      max-width: 640px;
+      margin: 24px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+    }
+    .page-box h1 {
+      font-size: 34px;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin: 16px 0;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-size: 14px;
+      outline: none;
+    }
+    .track-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--beige);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      display: none;
+    }
+    .status-pill {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 350px;
+      max-width: 94vw;
+      background: var(--cream);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-items {
+      flex: 1;
+      min-height: 90px;
+      overflow-y: auto;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--beige);
+      cursor: pointer;
+    }
+    .checkout-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checkout-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+      outline: none;
+    }
+    .order-confirm-card {
+      background: var(--card);
+      border: 1.5px solid var(--forest);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--beige);
+      border-top: 1px solid var(--border);
+      padding: 36px 16px 20px;
+      margin-top: 24px;
+    }
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    .footer-col h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .footer-col button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-col button:hover { color: var(--forest); text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-forest selection:text-cream">
+<body>
 
   <!-- Announcement Bar -->
-  <div class="bg-forest text-cream text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
-    <span>Christmas Limited Edition Kits Live • Free shipping across India • Dispatched in 3–4 days • Pay via Google Pay / UPI</span>
+  <div class="announcement-bar">
+    <button onclick="prevAnnouncement()" aria-label="Previous">&#8249;</button>
+    <span id="announcementText">FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND</span>
+    <button onclick="nextAnnouncement()" aria-label="Next">&#8250;</button>
   </div>
 
-  <!-- Single-Line Header -->
-  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sand">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button id="openMenuBtn" aria-label="Open Menu" class="p-2 -ml-2 rounded-lg hover:bg-beige transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-        <a href="#top" class="flex flex-col leading-none">
-          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest">Quiet Nook Goods</span>
-          <span class="text-[10px] uppercase tracking-[0.16em] text-muted hidden sm:block">Slow Living Craft Kits</span>
-        </a>
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="icon-btn" onclick="toggleNav(true)" aria-label="Open menu">&#9776;</button>
+        <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">&#128269;</button>
       </div>
-
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink/85">
-        <a href="#catalog" class="hover:text-forest transition">Shop All 12 Kits</a>
-        <a href="#best-sellers" class="hover:text-forest transition">Best Sellers</a>
-        <a href="#track-order" class="hover:text-forest transition">Track Order</a>
-        <a href="#about" class="hover:text-forest transition">About</a>
-        <a href="#faq" class="hover:text-forest transition">FAQs</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button onclick="openTrackSection()" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium border border-sand bg-beige hover:border-forest transition">
-          Track Order
-        </button>
-        <button id="openBagBtn" class="relative inline-flex items-center gap-2 bg-forest text-cream px-4 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-forestLight transition">
-          <span>Nook Bag</span>
-          <span id="bagCount" class="bg-cream text-forest text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      <div class="brand-logo" onclick="switchView('home')">
+        <div class="brand-q">Q</div>
+        <span class="brand-title">Quiet Nook Goods</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" onclick="switchView('track')" aria-label="Track Order" title="Track Order">&#128666;</button>
+        <button class="icon-btn" onclick="toggleCart(true)" aria-label="Shopping Bag">
+          &#128717;
+          <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
-
-    <!-- Search & Quick Filter Bar -->
-    <div class="bg-beige/70 border-t border-sand/80 py-2.5 px-4 sm:px-6">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        <div class="relative flex-1 max-w-xl">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search ornaments, pastel stems, charms, snowman jar, book nook, candles..."
-            class="w-full bg-cream border border-sand rounded-full pl-4 pr-10 py-1.5 text-sm focus:outline-none focus:border-forest"
-          />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-ink">✕</button>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-muted">
-          <label for="sortSelect" class="shrink-0">Sort:</label>
-          <select id="sortSelect" onchange="renderCatalog()" class="bg-cream border border-sand rounded-full px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-forest">
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="savings">Biggest Savings</option>
-          </select>
-        </div>
+    <div class="search-bar-wrap" id="searchWrap">
+      <div class="search-bar-inner">
+        <input type="text" id="globalSearchInput" placeholder="Search embroidery hoops, wooden blocks, soy candles..." oninput="handleSearchInput()" />
+        <button class="btn-primary" onclick="switchView('catalog')">Browse</button>
       </div>
     </div>
   </header>
 
-  <!-- Slide-Out Navigation Drawer -->
-  <div id="navDrawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/40"></div>
-    <aside class="relative w-80 max-w-[85vw] h-full bg-cream p-6 flex flex-col justify-between border-r border-sand z-10">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-sand">
-          <span class="font-serif text-2xl font-bold text-forest">Quiet Nook Goods</span>
-          <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-beige">✕</button>
+  <!-- Backdrop -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- Navigation Drawer -->
+  <aside class="nav-drawer" id="navDrawer">
+    <div class="nav-drawer-head">
+      <div class="brand-logo" onclick="switchView('home'); closeAllDrawers();">
+        <div class="brand-q">Q</div>
+        <span class="brand-title" style="font-size: 20px;">Quiet Nook Goods</span>
+      </div>
+      <button class="icon-btn" onclick="closeAllDrawers()">&#10005;</button>
+    </div>
+    <ul class="nav-links">
+      <li><button onclick="navGo('home')" id="nav-home" class="active">Home</button></li>
+      <li><button onclick="navGo('catalog')" id="nav-catalog">DIY Catalog</button></li>
+      <li><button onclick="navGo('about')" id="nav-about">About Us</button></li>
+      <li><button onclick="navGo('contact')" id="nav-contact">Contact Us</button></li>
+      <li><button onclick="navGo('faq')" id="nav-faq">FAQs</button></li>
+      <li><button onclick="navGo('track')" id="nav-track">&#128666; Track Order</button></li>
+    </ul>
+    <div class="drawer-socials">
+      <a id="drawerIgLink" href="https://instagram.com/quietnookgoods" target="_blank">Instagram</a>
+      <span>&middot;</span>
+      <a id="drawerYtLink" href="https://youtube.com/@quietnookgoods" target="_blank">YouTube</a>
+    </div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="nav-drawer-head">
+      <h3 class="serif" style="font-size: 24px; color: var(--forest);">Your Nook Bag</h3>
+      <button class="icon-btn" onclick="closeAllDrawers()">&#10005;</button>
+    </div>
+    <div class="cart-items" id="cartItemsList"></div>
+    <div class="checkout-box">
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 14px;">
+        <span>Total (Free Shipping)</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+      <input type="text" id="custContactInput" placeholder="Your Phone Number or Gmail (for tracking) *" />
+      <input type="text" id="custAddressInput" placeholder="Full Delivery Address & Pincode *" />
+
+      <button class="btn-primary" style="width: 100%;" onclick="payWithGPayAndSave()">
+        Pay via Google Pay / UPI &rarr;
+      </button>
+
+      <div id="orderConfirmCard" class="order-confirm-card">
+        <div style="font-weight: 700; color: var(--forest); margin-bottom: 4px;">
+          Order Saved: <span id="savedOrderId"></span>
         </div>
-        <div class="mt-6 flex flex-col gap-3 text-base font-medium">
-          <a href="#catalog" onclick="selectCategory('All'); toggleDrawer(false);" class="py-1.5 hover:text-forest">All 12 DIY Kits</a>
-          <button onclick="selectCategory('Christmas Edition'); toggleDrawer(false);" class="text-left py-1.5 text-forest font-semibold">Christmas Edition</button>
-          <button onclick="selectCategory('Linen & Stitch'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Linen & Stitch</button>
-          <button onclick="selectCategory('Wood & Craft'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Wood & Craft</button>
-          <button onclick="selectCategory('Candle & Soap'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Candle & Soap</button>
-          <button onclick="selectCategory('Combo Savers'); toggleDrawer(false);" class="text-left py-1.5 hover:text-forest">Combo Savers</button>
-          <a href="#track-order" onclick="toggleDrawer(false)" class="py-1.5 hover:text-forest">Track Order</a>
-          <a href="#about" onclick="toggleDrawer(false)" class="py-1.5 hover:text-forest">About & Zero-Inventory Model</a>
-          <a href="#faq" onclick="toggleDrawer(false)" class="py-1.5 hover:text-forest">FAQs</a>
-        </div>
-      </div>
-      <div class="pt-4 border-t border-sand text-xs text-muted space-y-1">
-        <p class="font-semibold text-ink">Malappuram, Kerala, India</p>
-        <p>WhatsApp: +91 85903 29591</p>
-        <p>Email: quietnookgoods@gmail.com</p>
-      </div>
-    </aside>
-  </div>
-
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-10">
-      <div class="grid lg:grid-cols-12 gap-6 items-center bg-beige rounded-3xl p-6 sm:p-10 border border-sand">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block text-xs uppercase tracking-[0.18em] font-semibold text-forest bg-cream px-3 py-1 rounded-full border border-sand">
-            Curated DIY Craft Kits & Slow Living Projects
-          </span>
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-forest leading-[1.08]">
-            Unwind with tactile craft kits made for quiet winter evenings.
-          </h1>
-          <p class="text-muted text-sm sm:text-base max-w-xl leading-relaxed">
-            Explore our core slow-living kits and Christmas Edition craft sets—every order includes free pan-India shipping, dispatch in 3–4 days (5–8 working days delivery), and instant Google Pay / UPI checkout.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button onclick="selectCategory('Christmas Edition')" class="bg-forest text-cream px-6 py-3 rounded-full text-sm font-medium hover:bg-forestLight transition">
-              Shop Christmas Edition
-            </button>
-            <a href="#catalog" onclick="selectCategory('All')" class="bg-cream text-forest border border-forest/25 px-5 py-3 rounded-full text-sm font-medium hover:bg-white transition">
-              Explore All 12 Kits
-            </a>
-          </div>
-        </div>
-        <div class="lg:col-span-5">
-          <div class="aspect-square rounded-2xl overflow-hidden bg-cream border border-sand shadow-sm">
-            <img
-              src="https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=900&q=85"
-              alt="Linen Floral Hoop Embroidery Kit on natural craft surface"
-              class="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </div>
-
-      <!-- Category Circles -->
-      <div class="mt-8 grid grid-cols-2 sm:grid-cols-5 gap-3.5">
-        <button onclick="selectCategory('Christmas Edition')" class="group flex items-center gap-3 bg-forest/5 hover:bg-forest/10 border border-forest/25 rounded-2xl p-3 text-left transition">
-          <img src="images/amazon-wood-ornaments.jpg" onerror="this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=300&q=80';" alt="Christmas Edition" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
-          <div>
-            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Christmas</p>
-            <p class="text-[11px] text-muted">4 holiday sets</p>
-          </div>
-        </button>
-        <button onclick="selectCategory('Linen & Stitch')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=300&q=80" alt="Linen & Stitch" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
-          <div>
-            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Linen & Stitch</p>
-            <p class="text-[11px] text-muted">Hoops & stems</p>
-          </div>
-        </button>
-        <button onclick="selectCategory('Wood & Craft')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Wood & Craft" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
-          <div>
-            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Wood & Craft</p>
-            <p class="text-[11px] text-muted">Ornaments & nooks</p>
-          </div>
-        </button>
-        <button onclick="selectCategory('Candle & Soap')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition">
-          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=300&q=80" alt="Candle & Soap" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
-          <div>
-            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Candle & Soap</p>
-            <p class="text-[11px] text-muted">Soy & botanicals</p>
-          </div>
-        </button>
-        <button onclick="selectCategory('Combo Savers')" class="group flex items-center gap-3 bg-beige/80 hover:bg-beige border border-sand rounded-2xl p-3 text-left transition col-span-2 sm:col-span-1">
-          <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=300&q=80" alt="Combo Savers" class="w-12 h-12 rounded-full object-cover border border-sand shrink-0" />
-          <div>
-            <p class="font-serif text-base font-semibold text-forest group-hover:underline">Combo Savers</p>
-            <p class="text-[11px] text-muted">Bundled sets</p>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- Best Sellers Strip -->
-    <section id="best-sellers" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 border-t border-sand">
-      <div class="flex items-end justify-between mb-5">
-        <div>
-          <p class="text-xs uppercase tracking-[0.16em] text-muted">Most Loved</p>
-          <h2 class="font-serif text-3xl font-semibold text-forest">Best Sellers</h2>
-        </div>
-        <a href="#catalog" onclick="selectCategory('All')" class="text-xs sm:text-sm font-medium text-forest underline underline-offset-4">View all 12 kits</a>
-      </div>
-      <div id="bestSellersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </section>
-
-    <!-- Full Filterable & Sortable Catalog -->
-    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-sand">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div>
-          <p class="text-xs uppercase tracking-[0.16em] text-muted">12 Curated DIY Kits</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest">Shop All Craft Kits</h2>
-        </div>
-        <div id="categoryTabs" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-    </section>
-
-    <!-- On-Site Order Tracking -->
-    <section id="track-order" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-sand">
-      <div class="bg-beige border border-sand rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto">
-        <p class="text-xs uppercase tracking-[0.16em] text-muted">Live Status Lookup</p>
-        <h2 class="font-serif text-3xl font-semibold text-forest mt-1">Track Your Order</h2>
-        <p class="text-sm text-muted mt-1">Enter your Order ID (e.g., <span class="font-medium text-ink">QNG-1042</span>) and the Phone Number or Gmail used at checkout.</p>
-
-        <form onsubmit="handleTrackOrder(event)" class="mt-5 grid sm:grid-cols-3 gap-3">
-          <input id="trackOrderId" type="text" required placeholder="Order ID (e.g. QNG-1042)" class="bg-cream border border-sand rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-forest" />
-          <input id="trackContact" type="text" required placeholder="Phone or Gmail" class="bg-cream border border-sand rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-forest" />
-          <button type="submit" class="bg-forest text-cream rounded-xl px-5 py-2.5 text-sm font-medium hover:bg-forestLight transition">
-            Track Order
-          </button>
-        </form>
-        <div id="trackResult" class="mt-4"></div>
-      </div>
-    </section>
-
-    <!-- About & FAQs -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-sand grid lg:grid-cols-2 gap-10">
-      <div class="space-y-4">
-        <p class="text-xs uppercase tracking-[0.16em] text-muted">Our Story</p>
-        <h2 class="font-serif text-3xl font-semibold text-forest">Thoughtful Craft From Malappuram</h2>
-        <p class="text-sm text-muted leading-relaxed">
-          Quiet Nook Goods curates tactile DIY kits designed to help you slow down and make something lasting with your hands. Every order is sourced fresh, packed carefully with a thank-you note, and shipped free across India with dispatch in 3–4 days and delivery in 5–8 working days.
+        <p style="color: var(--muted); margin-bottom: 8px;" id="savedOrderNote">
+          Complete your UPI payment in Google Pay, then tap below to share details on WhatsApp.
         </p>
-        <div class="bg-beige border border-sand rounded-2xl p-4 text-xs sm:text-sm space-y-1">
-          <p><strong class="text-forest">WhatsApp Support:</strong> +91 85903 29591</p>
-          <p><strong class="text-forest">Email:</strong> quietnookgoods@gmail.com</p>
-          <p><strong class="text-forest">Direct UPI ID:</strong> amibismi2-2@okaxis</p>
+        <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+          <button type="button" class="btn-outline" style="padding: 7px 10px; font-size: 11.5px;" onclick="copyUpiId()">Copy UPI ID</button>
+          <button type="button" class="btn-outline" style="padding: 7px 10px; font-size: 11.5px;" onclick="goToTrackOrder()">Track on Site</button>
+        </div>
+        <button type="button" class="btn-secondary" onclick="sendOrderToWhatsApp()">
+          Send Details on WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HOME VIEW -->
+  <main id="view-home" class="view-section active">
+    <div class="cat-strip">
+      <button class="cat-pill" onclick="openCategory('Linen & Stitch')">
+        <div class="cat-circle">
+          <img src="https://images.unsplash.com/photo-1584990347449-a62e932d3433?auto=format&fit=crop&w=300&q=80" alt="Linen and Stitch" />
+        </div>
+        <span>Linen &amp; Stitch</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('Wood & Craft')">
+        <div class="cat-circle">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Wood and Craft" />
+        </div>
+        <span>Wood &amp; Craft</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('Candle & Soap')">
+        <div class="cat-circle">
+          <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=300&q=80" alt="Candle and Soap" />
+        </div>
+        <span>Candle &amp; Soap</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('All')">
+        <div class="cat-circle">
+          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=300&q=80" alt="All DIY Kits" />
+        </div>
+        <span>All 3 Kits</span>
+      </button>
+    </div>
+
+    <div class="hero-wrap">
+      <div class="hero-card">
+        <img id="heroBgImg" class="hero-bg-img" src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=80" alt="Quiet Nook DIY Craft Kits" />
+        <div class="hero-content">
+          <span class="hero-tag" id="heroTag">BEGINNER-FRIENDLY DIY KITS</span>
+          <h1 id="heroTitle">Slow-Craft Kits for Quiet Afternoons</h1>
+          <p id="heroDesc">Embroidery hoops &amp; threads, carved wooden floral printing blocks, and soy candle kits packed on demand and shipped free across India.</p>
+          <button class="btn-primary" onclick="switchView('catalog')">Explore the 3 Kits &rarr;</button>
         </div>
       </div>
-
-      <div id="faq" class="space-y-3">
-        <p class="text-xs uppercase tracking-[0.16em] text-muted">Common Questions</p>
-        <h2 class="font-serif text-3xl font-semibold text-forest">FAQs</h2>
-        <details class="bg-beige border border-sand rounded-2xl p-4" open>
-          <summary class="font-medium text-sm cursor-pointer text-forest">How long does delivery take across India?</summary>
-          <p class="text-xs sm:text-sm text-muted mt-2">Orders are dispatched within 3–4 days and typically arrive within 5–8 working days with free shipping included.</p>
-        </details>
-        <details class="bg-beige border border-sand rounded-2xl p-4">
-          <summary class="font-medium text-sm cursor-pointer text-forest">How do I pay via Google Pay or UPI?</summary>
-          <p class="text-xs sm:text-sm text-muted mt-2">Add your kits to Nook Bag, enter your contact and delivery address, and tap Pay via Google Pay / UPI. Your Order ID (QNG-XXXX) is generated immediately along with the UPI payment link and WhatsApp confirmation option.</p>
-        </details>
-        <details class="bg-beige border border-sand rounded-2xl p-4">
-          <summary class="font-medium text-sm cursor-pointer text-forest">Are these kits beginner-friendly?</summary>
-          <p class="text-xs sm:text-sm text-muted mt-2">Yes—each kit is selected for relaxed, step-by-step home crafting without needing heavy studio tools.</p>
-        </details>
+      <div class="hero-controls">
+        <button onclick="prevHero()">&#8249;</button>
+        <span id="heroCounter">1 / 3</span>
+        <button onclick="nextHero()">&#8250;</button>
       </div>
-    </section>
+    </div>
+
+    <div class="container">
+      <div class="sec-head">
+        <h2>Starter DIY Selection</h2>
+        <button class="link-btn" onclick="switchView('catalog')">View Catalog</button>
+      </div>
+      <div class="product-grid" id="bestSellersGrid"></div>
+    </div>
+
+    <div class="trust-strip">
+      <span>&#10022; Free Pan-India Shipping</span>
+      <span>&#10022; Direct Google Pay / UPI Checkout</span>
+      <span>&#10022; Dispatched in 3–4 Days · Delivered in 5–8 Days</span>
+    </div>
+
+    <div class="container">
+      <div class="sec-head">
+        <h2>Make With The Nook</h2>
+        <span style="font-size: 12px; color: var(--muted);">@quietnookgoods</span>
+      </div>
+      <div class="reels-row" id="reelsRow"></div>
+
+      <div class="sec-head" style="margin-top: 36px;">
+        <h2>Frequently Asked Questions</h2>
+        <button class="link-btn" onclick="switchView('faq')">All FAQs</button>
+      </div>
+      <div class="faq-list" id="homeFaqList"></div>
+    </div>
   </main>
 
+  <!-- CATALOG VIEW -->
+  <section id="view-catalog" class="view-section">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="catalogHeading">All DIY Kits</h2>
+        <span id="catalogCount" style="font-size: 13px; color: var(--muted);"></span>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group">
+          <select id="filterCategory" onchange="renderCatalog()">
+            <option value="All">Category: All</option>
+            <option value="Linen & Stitch">Linen &amp; Stitch</option>
+            <option value="Wood & Craft">Wood &amp; Craft</option>
+            <option value="Candle & Soap">Candle &amp; Soap</option>
+          </select>
+          <select id="filterAvail" onchange="renderCatalog()">
+            <option value="all">Availability: All</option>
+            <option value="in">In Stock</option>
+            <option value="out">Sold Out</option>
+          </select>
+          <select id="filterPrice" onchange="renderCatalog()">
+            <option value="all">Price: Any</option>
+            <option value="under600">Under &#8377;600</option>
+            <option value="600to1000">&#8377;600 &ndash; &#8377;1,000</option>
+          </select>
+        </div>
+        <select id="sortSelect" onchange="renderCatalog()">
+          <option value="featured">Sort by: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="alpha">Alphabetically, A-Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- TRACK ORDER VIEW -->
+  <section id="view-track" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <h1>Track Your Order</h1>
+        <p style="font-size: 13.5px; color: var(--muted);">Enter your Order Number (or AWB) along with the Phone Number or Gmail used at checkout to view live status here.</p>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabOrder" onclick="setTrackMode('order')">Order Number</button>
+          <button class="tab-btn" id="tabTracking" onclick="setTrackMode('tracking')">Tracking Number</button>
+        </div>
+        <div class="field">
+          <label id="trackInputLabel">Order Number (e.g. QNG-1042)</label>
+          <input type="text" id="trackCodeInput" placeholder="QNG-1042" />
+        </div>
+        <div class="field">
+          <label>Phone Number or Gmail *</label>
+          <input type="text" id="trackContactInput" placeholder="Enter phone or Gmail used at checkout" />
+        </div>
+        <button class="btn-primary" style="width: 100%;" onclick="handleTrackSubmit()">Check Order Status</button>
+        <div class="track-result" id="trackResultBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US VIEW -->
+  <section id="view-about" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <span class="hero-tag" style="color: var(--moss);">OUR STORY</span>
+        <h1>About Quiet Nook Goods</h1>
+        <p style="margin: 12px 0; color: var(--muted); font-size: 14.5px;">
+          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> curates screen-free DIY craft kits—from embroidery hoops and colorful threads to wooden floral printing blocks and soy wax candle kits.
+        </p>
+        <p style="margin: 12px 0; color: var(--muted); font-size: 14.5px;">
+          Each kit is sourced on demand and packed with care so you can sit down, unwind, and make something tactile with your own hands without upfront waste.
+        </p>
+        <div style="background: var(--beige); padding: 16px; border-radius: 12px; margin-top: 16px; font-size: 13.5px;">
+          <strong>Our Promise:</strong> Honest made-to-order curation, free shipping across India (dispatched in 3–4 days, delivered in 5–8 working days), and personal support directly from our studio.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US VIEW -->
+  <section id="view-contact" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <h1>Contact Us</h1>
+        <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+          Have a question about a DIY kit, gifting, or order tracking? Reach out anytime.
+        </p>
+        <div style="background: var(--beige); padding: 14px; border-radius: 12px; font-size: 13.5px; margin-bottom: 18px; display: grid; gap: 6px;">
+          <div><strong>Location:</strong> <span id="contactLocation"></span></div>
+          <div><strong>WhatsApp &amp; Call:</strong> <a id="contactPhoneLink" href="#"></a></div>
+          <div><strong>Email:</strong> <a id="contactEmailLink" href="#"></a></div>
+        </div>
+        <form onsubmit="submitContactForm(event)">
+          <div class="field"><label>Name</label><input type="text" id="cName" required /></div>
+          <div class="field"><label>Email *</label><input type="email" id="cEmail" required /></div>
+          <div class="field"><label>Phone Number</label><input type="tel" id="cPhone" /></div>
+          <div class="field"><label>Comment *</label><textarea id="cMsg" rows="3" required></textarea></div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+        <p id="contactSentMsg" style="display: none; margin-top: 12px; color: var(--forest); font-weight: 600; font-size: 13.5px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL FAQ VIEW -->
+  <section id="view-faq" class="view-section">
+    <div class="container">
+      <div class="page-box">
+        <h1>Frequently Asked Questions</h1>
+        <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 16px;">Everything you need to know about DIY kits, ordering, and delivery.</p>
+        <div class="faq-list" id="fullFaqList"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
-  <footer class="bg-forest text-cream py-10 px-4 sm:px-6 mt-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs sm:text-sm">
-      <div>
-        <p class="font-serif text-2xl font-bold">Quiet Nook Goods</p>
-        <p class="text-cream/75 mt-1">Curated DIY Craft Kits & Slow Living Projects • Malappuram, Kerala</p>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="justify-content: flex-start; margin-bottom: 10px;">
+          <div class="brand-q">Q</div>
+          <span class="brand-title">Quiet Nook Goods</span>
+        </div>
+        <p style="font-size: 13.5px; color: var(--muted); max-width: 320px;">
+          Curated DIY craft kits and screen-free creative projects. Assembled on demand and shipped free across India.
+        </p>
       </div>
-      <div class="flex flex-wrap gap-5 text-cream/85">
-        <a href="https://instagram.com/quietnookgoods" target="_blank" rel="noopener" class="hover:underline">Instagram (@quietnookgoods)</a>
-        <a href="https://youtube.com/@quietnookgoods" target="_blank" rel="noopener" class="hover:underline">YouTube (@quietnookgoods)</a>
-        <a href="mailto:quietnookgoods@gmail.com" class="hover:underline">quietnookgoods@gmail.com</a>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><button onclick="switchView('about')">About Us</button></li>
+          <li><button onclick="switchView('catalog')">All DIY Kits</button></li>
+          <li><button onclick="switchView('track')">Track Order</button></li>
+          <li><button onclick="switchView('faq')">FAQs</button></li>
+        </ul>
       </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><button onclick="switchView('contact')">Contact Us</button></li>
+          <li><button onclick="switchView('faq')">Shipping &amp; Delivery</button></li>
+          <li><button onclick="switchView('faq')">Returns &amp; Exchanges</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Quiet Nook Goods &middot; Malappuram, Kerala</span>
+      <span>Google Pay &middot; UPI &middot; PhonePe &middot; Paytm Accepted</span>
     </div>
   </footer>
 
-  <!-- Nook Bag & UPI Checkout Drawer -->
-  <div id="bagModal" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleBag(false)" class="fixed inset-0 bg-black/45"></div>
-    <div class="relative ml-auto w-full max-w-lg h-full bg-cream z-10 flex flex-col justify-between p-6 overflow-y-auto border-l border-sand">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-sand">
-          <h3 class="font-serif text-2xl font-bold text-forest">Your Nook Bag</h3>
-          <button onclick="toggleBag(false)" class="p-1.5 rounded-lg hover:bg-beige">✕</button>
-        </div>
-
-        <div id="bagItems" class="divide-y divide-sand my-4"></div>
-
-        <!-- Checkout Form -->
-        <form id="upiCheckoutForm" onsubmit="handleUpiCheckout(event)" class="space-y-3 pt-4 border-t border-sand">
-          <h4 class="font-semibold text-sm text-forest">Delivery & UPI Checkout</h4>
-          <input id="custContact" type="text" required placeholder="Phone Number or Gmail *" class="w-full bg-beige border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
-          <textarea id="custAddress" rows="3" required placeholder="Full Delivery Address & Pincode *" class="w-full bg-beige border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest"></textarea>
-          <div class="flex items-center justify-between text-sm font-semibold pt-1">
-            <span>Total (Free Shipping Included)</span>
-            <span id="bagTotal" class="text-lg text-forest">₹0</span>
-          </div>
-          <button type="submit" class="w-full bg-forest text-cream py-3 rounded-xl text-sm font-semibold hover:bg-forestLight transition">
-            Pay via Google Pay / UPI
-          </button>
-        </form>
-
-        <!-- Order Confirmation Box -->
-        <div id="orderConfirmation" class="hidden mt-5 bg-beige border border-forest/30 rounded-2xl p-4 space-y-3 text-xs sm:text-sm"></div>
-      </div>
-    </div>
-  </div>
-
   <script>
+    // =========================================================================
+    // 1. STORE CONFIGURATION
+    // =========================================================================
     const STORE_CONFIG = {
-      name: 'Quiet Nook Goods',
-      upiId: 'amibismi2-2@okaxis',
-      whatsapp: '918590329591',
-      email: 'quietnookgoods@gmail.com'
+      brandName: "Quiet Nook Goods",
+      whatsappNumber: "918590329591",
+      displayPhone: "+91 85903 29591",
+      email: "quietnookgoods@gmail.com",
+      upiId: "amibismi2-2@okaxis",
+      location: "Malappuram, Kerala, India",
+      instagramUrl: "https://instagram.com/quietnookgoods",
+      youtubeUrl: "https://youtube.com/@quietnookgoods"
     };
 
+    // =========================================================================
+    // 2. FOCUSED 3-KIT STARTER CATALOG (With Real Photos + Local Fallback)
+    // =========================================================================
     const PRODUCTS = [
       {
         id: 1,
-        name: 'Linen Floral Hoop Embroidery Kit',
-        category: 'Linen & Stitch',
-        christmas: false,
+        title: "Embroidery Hoop & Threads Set",
+        category: "Linen & Stitch",
         price: 599,
         oldPrice: 799,
+        inStock: true,
         bestSeller: true,
-        image: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=800&q=85',
-        description: 'Natural linen fabric, wooden hoop, and curated threads for delicate botanical stitching.'
+        img: "https://images.unsplash.com/photo-1584990347449-a62e932d3433?auto=format&fit=crop&w=800&q=80",
+        localImg: "images/kit-embroidery.jpg",
+        note: "3 hoops, 20 multi threads, needles & craft tools"
       },
       {
         id: 2,
-        name: 'Cotton-Linen Cross Stitch Starter Set',
-        category: 'Linen & Stitch',
-        christmas: false,
+        title: "Wooden Floral Printing Blocks",
+        category: "Wood & Craft",
         price: 499,
         oldPrice: 649,
-        bestSeller: false,
-        image: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=85',
-        description: 'Beginner-friendly cotton-linen starter kit with needle, threads, and clean pattern guide.'
+        inStock: true,
+        bestSeller: true,
+        img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+        localImg: "images/kit-woodblocks.jpg",
+        note: "Carved botanical wooden stamps for fabric & paper"
       },
       {
         id: 3,
-        name: '3D Laser-Cut Wood Model Kit',
-        category: 'Wood & Craft',
-        christmas: false,
-        price: 699,
-        oldPrice: 899,
-        bestSeller: false,
-        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85',
-        description: 'Precision laser-cut wooden puzzle pieces that assemble into a detailed display model.'
-      },
-      {
-        id: 4,
-        name: 'Mini Wooden Book Nook Shelf Kit',
-        category: 'Wood & Craft',
-        christmas: false,
-        price: 1199,
-        oldPrice: 1499,
-        bestSeller: true,
-        image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=85',
-        description: 'Miniature architectural bookshelf diorama crafted to tuck between books on your shelf.'
-      },
-      {
-        id: 5,
-        name: 'Soy Wax & Dried Floral Candle Kit',
-        category: 'Candle & Soap',
-        christmas: false,
+        title: "DIY Soy Wax Candle Making Kit",
+        category: "Candle & Soap",
         price: 649,
         oldPrice: 849,
-        bestSeller: false,
-        image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=85',
-        description: 'Clean-burning soy wax flakes, wicks, and dried botanical blooms for cozy handmade candles.'
-      },
-      {
-        id: 6,
-        name: 'Botanical Melt & Pour Soap Box',
-        category: 'Candle & Soap',
-        christmas: false,
-        price: 549,
-        oldPrice: 699,
-        bestSeller: false,
-        image: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=85',
-        description: 'Create natural-look herbal and botanical soap bars at home with easy melt-and-pour bases.'
-      },
-      {
-        id: 7,
-        name: 'Punch Needle & Macrame Duo',
-        category: 'Combo Savers',
-        christmas: false,
-        price: 1099,
-        oldPrice: 1399,
-        bestSeller: false,
-        image: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=85',
-        description: 'Value bundle pairing textured punch needle yarn work with tactile knotted macrame craft.'
-      },
-      {
-        id: 8,
-        name: 'Weekend Craft & Candle Bundle',
-        category: 'Combo Savers',
-        christmas: false,
-        price: 1149,
-        oldPrice: 1449,
-        bestSeller: false,
-        image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=85',
-        fallbackImage: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=85',
-        description: 'A complete slow-weekend bundle combining candle-making essentials with hands-on craft supplies.'
-      },
-      {
-        id: 9,
-        name: 'DIY Wooden Christmas Ornament Painting Set (10 Pcs)',
-        category: 'Wood & Craft',
-        christmas: true,
-        price: 699,
-        oldPrice: 949,
+        inStock: true,
         bestSeller: true,
-        image: 'images/amazon-wood-ornaments.jpg',
-        fallbackImage: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=85',
-        description: '10 pre-sanded wooden holiday cutouts with paints, brush, and hanging twine for cozy tree ornaments.'
-      },
-      {
-        id: 10,
-        name: 'Pastel Macaron Chenille Craft Stems (300 Pcs)',
-        category: 'Linen & Stitch',
-        christmas: true,
-        price: 599,
-        oldPrice: 849,
-        bestSeller: false,
-        image: 'images/amazon-pastel-stems.jpg',
-        fallbackImage: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=85',
-        description: '300 soft macaron-pastel chenille stems curated for handmade winter bouquets, wreaths, and floral stems.'
-      },
-      {
-        id: 11,
-        name: 'Antique Gold & Floral Enamel Craft Charm Set',
-        category: 'Wood & Craft',
-        christmas: true,
-        price: 749,
-        oldPrice: 999,
-        bestSeller: false,
-        image: 'images/amazon-enamel-charms.jpg',
-        fallbackImage: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85',
-        description: 'Assorted gold-tone botanical and celestial charms for custom bookmarks, gift toppers, and keepsake jewelry.'
-      },
-      {
-        id: 12,
-        name: 'DIY Ceramic Snowman Jar & Holiday Bookmark Combo',
-        category: 'Combo Savers',
-        christmas: true,
-        price: 999,
-        oldPrice: 1299,
-        bestSeller: true,
-        image: 'images/amazon-snowman-kit.jpg',
-        fallbackImage: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=85',
-        description: 'Paint-your-own ceramic snowman keepsake jar paired with matte designer bookmarks for winter gifting.'
+        img: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80",
+        localImg: "images/kit-candle.jpg",
+        note: "Natural soy wax, wicks, jars & scent essentials"
       }
     ];
 
+    const ANNOUNCEMENTS = [
+      "FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND",
+      "3 CURATED STARTER DIY KITS · ZERO UPFRONT WASTE",
+      "DISPATCHED IN 3–4 DAYS · DELIVERED IN 5–8 WORKING DAYS"
+    ];
+
+    const HERO_SLIDES = [
+      {
+        tag: "BEGINNER-FRIENDLY DIY KITS",
+        title: "Slow-Craft Kits for Quiet Afternoons",
+        desc: "Embroidery hoops & threads, carved wooden floral printing blocks, and soy candle kits packed on demand and shipped free across India.",
+        img: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        tag: "LINEN & STITCH + WOOD CRAFT",
+        title: "Tactile Thread & Carved Wood",
+        desc: "Start a calming stitch project or press botanical patterns onto fabric and paper with hand-carved floral blocks.",
+        img: "https://images.unsplash.com/photo-1584990347449-a62e932d3433?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        tag: "WARM EVENING RITUALS",
+        title: "Pour Your Own Soy Candles",
+        desc: "Everything you need for a cozy weekend candle-making session, delivered free across India in 5–8 working days.",
+        img: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=1200&q=80"
+      }
+    ];
+
+    const REELS = [
+      { badge: "0:28 · Embroidery Set", caption: "Hoops, 20 threads & beginner stitching tools", productId: 1 },
+      { badge: "0:24 · Floral Blocks", caption: "Botanical wooden block printing ideas", productId: 2 },
+      { badge: "0:31 · Soy Candle Kit", caption: "Pouring a warm DIY soy candle at home", productId: 3 }
+    ];
+
+    const FAQS = [
+      { q: "Are these DIY kits suitable for complete beginners?", a: "Yes. Each kit is chosen for easy hands-on crafting so you can start right away without needing complicated studio gear." },
+      { q: "How long does shipping take across India?", a: "Each DIY kit is sourced and packed to order within 3–4 days and delivered across India in 5–8 working days with free shipping." },
+      { q: "How does Google Pay / UPI payment & tracking work?", a: "Enter your phone or Gmail and delivery address at checkout, tap Pay via Google Pay / UPI to pay directly, and send the order details on WhatsApp. You can check your order status anytime on our Track Order page using your Order ID and phone/Gmail." },
+      { q: "What if a kit arrives damaged or missing a piece?", a: "Send us a quick unboxing photo on WhatsApp within 48 hours of delivery and we will help make it right." }
+    ];
+
     const PRESET_ORDERS = {
-      'QNG-1042': {
-        orderId: 'QNG-1042',
-        contact: '918590329591',
-        status: 'Dispatched (3–4 Day Dispatch Window)',
-        eta: 'Expected delivery in 5–8 working days',
-        items: 'Linen Floral Hoop Embroidery Kit (₹599)',
+      "QNG-1042": {
+        contact: "quietnookgoods@gmail.com",
+        status: "In Transit",
+        courier: "India Post Speed Post",
+        awb: "EL482910442IN",
+        eta: "Arriving within 2 days",
+        items: "Embroidery Hoop & Threads Set x1",
         total: 599
       }
     };
 
-    const CATEGORIES = ['All', 'Christmas Edition', 'Linen & Stitch', 'Wood & Craft', 'Candle & Soap', 'Combo Savers'];
-    let activeCategory = 'All';
-    let bag = JSON.parse(localStorage.getItem('qng_bag') || '[]');
+    // =========================================================================
+    // 3. STATE & INITIALIZATION
+    // =========================================================================
+    let annIdx = 0;
+    let heroIdx = 0;
+    let trackMode = "order";
+    let cart = JSON.parse(localStorage.getItem("qng_cart") || "[]");
+    let savedOrders = JSON.parse(localStorage.getItem("qng_orders") || "{}");
+    let lastPlacedOrder = null;
 
-    function formatINR(amount) {
-      return '₹' + Number(amount).toLocaleString('en-IN');
+    function handleImgFallback(imgEl, localFallback) {
+      if (!imgEl.dataset.triedLocal && localFallback) {
+        imgEl.dataset.triedLocal = "1";
+        imgEl.src = localFallback;
+      } else {
+        imgEl.style.display = "none";
+      }
     }
 
-    function productCardHTML(product) {
-      const savings = product.oldPrice - product.price;
-      const badge = product.christmas
-        ? `<span class="absolute top-3 right-3 bg-forest text-cream text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full">Christmas</span>`
-        : '';
+    function initStore() {
+      document.getElementById("contactLocation").textContent = STORE_CONFIG.location;
+      const phoneLink = document.getElementById("contactPhoneLink");
+      phoneLink.textContent = STORE_CONFIG.displayPhone;
+      phoneLink.href = "tel:" + STORE_CONFIG.displayPhone.replace(/\s+/g, "");
+
+      const emailLink = document.getElementById("contactEmailLink");
+      emailLink.textContent = STORE_CONFIG.email;
+      emailLink.href = "mailto:" + STORE_CONFIG.email;
+
+      document.getElementById("drawerIgLink").href = STORE_CONFIG.instagramUrl;
+      document.getElementById("drawerYtLink").href = STORE_CONFIG.youtubeUrl;
+
+      renderHero();
+      renderBestSellers();
+      renderCatalog();
+      renderReels();
+      renderFaqs();
+      updateCartUI();
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & DRAWERS
+    // =========================================================================
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-links button").forEach(btn => btn.classList.remove("active"));
+      const navBtn = document.getElementById("nav-" + viewName);
+      if (navBtn) navBtn.classList.add("active");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navGo(viewName) {
+      switchView(viewName);
+      closeAllDrawers();
+    }
+
+    function toggleNav(open) {
+      document.getElementById("navDrawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+
+    function closeAllDrawers() {
+      document.getElementById("navDrawer").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
+    }
+
+    function toggleSearch() {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) {
+        document.getElementById("globalSearchInput").focus();
+      }
+    }
+
+    function handleSearchInput() {
+      switchView("catalog");
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 5. CAROUSELS & RENDERING
+    // =========================================================================
+    function nextAnnouncement() {
+      annIdx = (annIdx + 1) % ANNOUNCEMENTS.length;
+      document.getElementById("announcementText").textContent = ANNOUNCEMENTS[annIdx];
+    }
+    function prevAnnouncement() {
+      annIdx = (annIdx - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+      document.getElementById("announcementText").textContent = ANNOUNCEMENTS[annIdx];
+    }
+
+    function renderHero() {
+      const s = HERO_SLIDES[heroIdx];
+      document.getElementById("heroTag").textContent = s.tag;
+      document.getElementById("heroTitle").textContent = s.title;
+      document.getElementById("heroDesc").textContent = s.desc;
+      document.getElementById("heroBgImg").src = s.img;
+      document.getElementById("heroBgImg").alt = s.title;
+      document.getElementById("heroCounter").textContent = (heroIdx + 1) + " / " + HERO_SLIDES.length;
+    }
+    function nextHero() { heroIdx = (heroIdx + 1) % HERO_SLIDES.length; renderHero(); }
+    function prevHero() { heroIdx = (heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+
+    function productCardHTML(p) {
       return `
-        <article class="group bg-beige border border-sand rounded-2xl overflow-hidden flex flex-col justify-between transition hover:border-forest/40">
-          <div>
-            <div class="relative aspect-square overflow-hidden bg-cream">
-              <img
-                src="${product.image}"
-                alt="${product.name}"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='${product.fallbackImage}';"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-              />
-              <span class="absolute top-3 left-3 bg-cream/95 text-forest text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sand">
-                Save ${formatINR(savings)}
-              </span>
-              ${badge}
-            </div>
-            <div class="p-4">
-              <p class="text-[11px] uppercase tracking-wider text-muted">${product.category}</p>
-              <h3 class="font-serif text-xl font-semibold text-forest mt-0.5 leading-snug">${product.name}</h3>
-              <p class="text-xs text-muted mt-1.5 line-clamp-2">${product.description}</p>
-            </div>
+        <div class="prod-card">
+          <span class="badge ${p.inStock ? 'badge-sale' : 'badge-sold'}">${p.inStock ? 'Made to Order' : 'Sold out'}</span>
+          <div class="prod-img-wrap">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="handleImgFallback(this, '${p.localImg || ''}')" />
           </div>
-          <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-sand/60">
-            <div class="flex items-baseline gap-2">
-              <span class="font-bold text-base text-ink">${formatINR(product.price)}</span>
-              <span class="text-xs line-through text-muted">${formatINR(product.oldPrice)}</span>
-            </div>
-            <button onclick="addToBag(${product.id})" class="bg-forest text-cream px-4 py-2 rounded-full text-xs font-medium hover:bg-forestLight transition">
-              Add to Bag
+          <div class="prod-body">
+            <div class="prod-cat">${p.category}</div>
+            <div class="prod-title">${p.title}</div>
+            <div class="prod-note">${p.note}</div>
+            <div class="prod-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="prod-price"><s>&#8377;${p.oldPrice}</s>&#8377;${p.price}</div>
+            <button class="btn-outline" ${p.inStock ? `onclick="addToCart(${p.id})"` : "disabled"}>
+              ${p.inStock ? "Add to bag" : "Sold out"}
             </button>
           </div>
-        </article>
+        </div>
       `;
-    }
-
-    function renderCategoryTabs() {
-      const container = document.getElementById('categoryTabs');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const active = activeCategory === cat;
-        return `
-          <button
-            onclick="selectCategory('${cat}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
-              active ? 'bg-forest text-cream' : 'bg-beige text-ink border border-sand hover:border-forest'
-            }"
-          >${cat}</button>
-        `;
-      }).join('');
-    }
-
-    function selectCategory(category) {
-      activeCategory = category;
-      renderCategoryTabs();
-      renderCatalog();
-      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderBestSellers() {
-      const best = PRODUCTS.filter(p => p.bestSeller);
-      document.getElementById('bestSellersGrid').innerHTML = best.map(productCardHTML).join('');
+      const list = PRODUCTS.filter(p => p.bestSeller);
+      document.getElementById("bestSellersGrid").innerHTML = list.map(productCardHTML).join("");
     }
 
-    function renderCatalog() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const sort = document.getElementById('sortSelect').value;
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
-
-      let list = PRODUCTS.filter(p => {
-        const matchCat =
-          activeCategory === 'All' ||
-          (activeCategory === 'Christmas Edition' ? p.christmas : p.category === activeCategory);
-        const matchText = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
-      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
-      if (sort === 'savings') list.sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price));
-
-      const grid = document.getElementById('catalogGrid');
-      grid.innerHTML = list.length
-        ? list.map(productCardHTML).join('')
-        : '<p class="col-span-full text-sm text-muted py-8 text-center">No craft kits match that search or filter.</p>';
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
+    function openCategory(cat) {
+      document.getElementById("filterCategory").value = cat;
+      switchView("catalog");
       renderCatalog();
     }
 
-    function saveBag() {
-      localStorage.setItem('qng_bag', JSON.stringify(bag));
-      renderBag();
+    function renderCatalog() {
+      const cat = document.getElementById("filterCategory").value;
+      const avail = document.getElementById("filterAvail").value;
+      const price = document.getElementById("filterPrice").value;
+      const sort = document.getElementById("sortSelect").value;
+      const query = (document.getElementById("globalSearchInput").value || "").trim().toLowerCase();
+
+      let list = PRODUCTS.filter(p => {
+        if (cat !== "All" && p.category !== cat) return false;
+        if (avail === "in" && !p.inStock) return false;
+        if (avail === "out" && p.inStock) return false;
+        if (price === "under600" && p.price >= 600) return false;
+        if (price === "600to1000" && (p.price < 600 || p.price > 1000)) return false;
+        if (query && !p.title.toLowerCase().includes(query) && !p.category.toLowerCase().includes(query) && !p.note.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "alpha") list.sort((a, b) => a.title.localeCompare(b.title));
+
+      document.getElementById("catalogHeading").textContent = cat === "All" ? "All DIY Kits" : cat;
+      document.getElementById("catalogCount").textContent = list.length + (list.length === 1 ? " kit" : " kits");
+      document.getElementById("catalogGrid").innerHTML = list.length
+        ? list.map(productCardHTML).join("")
+        : `<p style="grid-column: 1/-1; color: var(--muted); padding: 24px 0;">No DIY kits match those filters.</p>`;
     }
 
-    function addToBag(productId) {
-      const found = bag.find(item => item.id === productId);
-      if (found) found.qty += 1;
-      else bag.push({ id: productId, qty: 1 });
-      saveBag();
-      toggleBag(true);
+    function renderReels() {
+      document.getElementById("reelsRow").innerHTML = REELS.map(r => {
+        const prod = PRODUCTS.find(p => p.id === r.productId);
+        return `
+          <div class="reel-card">
+            <div class="reel-visual">
+              ${prod ? `<img src="${prod.img}" alt="${prod.title}" loading="lazy" onerror="handleImgFallback(this, '${prod.localImg || ''}')" />` : ""}
+              <span class="reel-badge">${r.badge}</span>
+              <div class="reel-caption">${r.caption}</div>
+            </div>
+            <button class="reel-cta" onclick="addToCart(${r.productId})">Shop This Kit &middot; &#8377;${prod ? prod.price : ""}</button>
+          </div>
+        `;
+      }).join("");
     }
 
-    function updateQty(productId, delta) {
-      const idx = bag.findIndex(item => item.id === productId);
+    function renderFaqs() {
+      const html = FAQS.map((f, i) => `
+        <div class="faq-item" id="faq-${i}">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>${f.q}</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join("");
+      document.getElementById("homeFaqList").innerHTML = html;
+      document.getElementById("fullFaqList").innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. CART, GOOGLE PAY / UPI DEEP LINK & WHATSAPP ORDER HANDOFF
+    // =========================================================================
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod || !prod.inStock) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, title: prod.title, price: prod.price, qty: 1 });
+      saveCart();
+      toggleCart(true);
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
       if (idx === -1) return;
-      bag[idx].qty += delta;
-      if (bag[idx].qty <= 0) bag.splice(idx, 1);
-      saveBag();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
     }
 
-    function renderBag() {
-      const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('bagCount').textContent = totalCount;
+    function saveCart() {
+      localStorage.setItem("qng_cart", JSON.stringify(cart));
+      updateCartUI();
+    }
 
-      const container = document.getElementById('bagItems');
-      if (!bag.length) {
-        container.innerHTML = '<p class="text-sm text-muted py-6 text-center">Your Nook Bag is empty.</p>';
-        document.getElementById('bagTotal').textContent = formatINR(0);
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmt = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = "₹" + totalAmt;
+
+      const listEl = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="color: var(--muted); font-size: 13.5px; text-align: center; margin-top: 24px;">Your bag is empty. Add a DIY kit to start.</p>`;
+        return;
+      }
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-row">
+          <div>
+            <div style="font-size: 13px; font-weight: 600;">${item.title}</div>
+            <div style="font-size: 12px; color: var(--muted);">₹${item.price} each</div>
+          </div>
+          <div class="qty-box">
+            <button onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="font-size: 13px; font-weight: 600;">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function payWithGPayAndSave() {
+      if (!cart.length) {
+        alert("Please add at least one DIY kit to your bag first.");
+        return;
+      }
+      const contact = document.getElementById("custContactInput").value.trim();
+      const address = document.getElementById("custAddressInput").value.trim();
+      if (!contact || !address) {
+        alert("Please enter your Phone Number or Gmail and Delivery Address/Pincode so you can track your order.");
         return;
       }
 
-      let total = 0;
-      container.innerHTML = bag.map(item => {
-        const prod = PRODUCTS.find(p => p.id === item.id);
-        if (!prod) return '';
-        total += prod.price * item.qty;
-        return `
-          <div class="py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <img src="${prod.image}" onerror="this.onerror=null; this.src='${prod.fallbackImage}';" alt="${prod.name}" class="w-14 h-14 rounded-xl object-cover border border-sand shrink-0" />
-              <div>
-                <p class="text-sm font-semibold text-ink">${prod.name}</p>
-                <p class="text-xs text-muted">${formatINR(prod.price)} each</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="updateQty(${prod.id}, -1)" class="w-7 h-7 rounded-full border border-sand bg-beige text-xs font-bold">−</button>
-              <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
-              <button onclick="updateQty(${prod.id}, 1)" class="w-7 h-7 rounded-full border border-sand bg-beige text-xs font-bold">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const orderId = "QNG-" + Math.floor(1000 + Math.random() * 9000);
+      const totalAmt = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const itemSummary = cart.map(i => `${i.title} x${i.qty}`).join(", ");
+      const itemLines = cart.map(i => `• ${i.title} x${i.qty} = ₹${i.price * i.qty}`).join("\n");
 
-      document.getElementById('bagTotal').textContent = formatINR(total);
-    }
-
-    function generateOrderId() {
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return `QNG-${num}`;
-    }
-
-    function handleUpiCheckout(e) {
-      e.preventDefault();
-      if (!bag.length) return alert('Add at least one craft kit to your bag first.');
-
-      const contact = document.getElementById('custContact').value.trim();
-      const address = document.getElementById('custAddress').value.trim();
-      const totalAmount = bag.reduce((sum, item) => {
-        const prod = PRODUCTS.find(p => p.id === item.id);
-        return sum + (prod ? prod.price * item.qty : 0);
-      }, 0);
-
-      const itemsSummary = bag.map(item => {
-        const prod = PRODUCTS.find(p => p.id === item.id);
-        return `${prod.name} x${item.qty}`;
-      }).join(', ');
-
-      const orderId = generateOrderId();
       const orderRecord = {
         orderId,
-        contact,
+        contact: contact.toLowerCase(),
         address,
-        items: itemsSummary,
-        total: totalAmount,
-        status: 'Awaiting UPI Payment / Order Placed',
-        eta: 'Dispatched in 3–4 days • Delivered in 5–8 working days',
-        createdAt: new Date().toISOString()
+        items: itemSummary,
+        itemLines,
+        total: totalAmt,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        status: "Order Placed · Packing Within 3–4 Days",
+        courier: "Shiprocket / India Post",
+        awb: "Assigned once dispatched",
+        eta: "Estimated delivery in 5–8 working days"
       };
-
-      const savedOrders = JSON.parse(localStorage.getItem('qng_orders') || '{}');
       savedOrders[orderId] = orderRecord;
-      localStorage.setItem('qng_orders', JSON.stringify(savedOrders));
+      localStorage.setItem("qng_orders", JSON.stringify(savedOrders));
+      lastPlacedOrder = orderRecord;
 
-      const upiLink = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.name)}&am=${totalAmount}&cu=INR&tn=${encodeURIComponent(orderId)}`;
-      const waText = encodeURIComponent(
-        `Hello Quiet Nook Goods! I placed Order ${orderId}.\nItems: ${itemsSummary}\nAmount: ₹${totalAmount}\nContact: ${contact}\nAddress: ${address}`
-      );
-      const waLink = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${waText}`;
+      document.getElementById("savedOrderId").textContent = orderId;
+      document.getElementById("orderConfirmCard").style.display = "block";
 
-      const conf = document.getElementById('orderConfirmation');
-      conf.classList.remove('hidden');
-      conf.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-forest">Order Created: ${orderId}</span>
-          <span class="text-xs font-semibold">${formatINR(totalAmount)}</span>
-        </div>
-        <p class="text-xs text-muted">Saved locally for tracking. Complete your payment of <strong>${formatINR(totalAmount)}</strong> to <strong>${STORE_CONFIG.upiId}</strong>.</p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <a href="${upiLink}" class="bg-forest text-cream px-3.5 py-2 rounded-lg text-xs font-semibold">Open UPI / GPay Link</a>
-          <button type="button" onclick="copyUpiId()" class="bg-cream border border-sand px-3.5 py-2 rounded-lg text-xs font-medium">Copy UPI ID</button>
-          <a href="${waLink}" target="_blank" rel="noopener" class="bg-cream border border-sand px-3.5 py-2 rounded-lg text-xs font-medium">Send Details on WhatsApp</a>
-          <button type="button" onclick="quickTrack('${orderId}', '${contact.replace(/'/g, "\\'")}')" class="bg-cream border border-sand px-3.5 py-2 rounded-lg text-xs font-medium">Track on Site</button>
-        </div>
-      `;
+      const upiParams = new URLSearchParams({
+        pa: STORE_CONFIG.upiId,
+        pn: STORE_CONFIG.brandName,
+        am: totalAmt.toFixed(2),
+        cu: "INR",
+        tn: orderId
+      });
+      window.location.href = "upi://pay?" + upiParams.toString();
     }
 
     function copyUpiId() {
-      navigator.clipboard?.writeText(STORE_CONFIG.upiId);
-      alert(`UPI ID copied: ${STORE_CONFIG.upiId}`);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(STORE_CONFIG.upiId);
+        alert("UPI ID copied: " + STORE_CONFIG.upiId);
+      }
     }
 
-    function quickTrack(orderId, contact) {
-      toggleBag(false);
-      document.getElementById('trackOrderId').value = orderId;
-      document.getElementById('trackContact').value = contact;
-      document.getElementById('track-order').scrollIntoView({ behavior: 'smooth' });
-      lookupOrder(orderId, contact);
+    function goToTrackOrder() {
+      if (lastPlacedOrder) {
+        document.getElementById("trackCodeInput").value = lastPlacedOrder.orderId;
+        document.getElementById("trackContactInput").value = lastPlacedOrder.contact;
+      }
+      closeAllDrawers();
+      switchView("track");
+      handleTrackSubmit();
     }
 
-    function handleTrackOrder(e) {
-      e.preventDefault();
-      const orderId = document.getElementById('trackOrderId').value.trim().toUpperCase();
-      const contact = document.getElementById('trackContact').value.trim().toLowerCase();
-      lookupOrder(orderId, contact);
+    function sendOrderToWhatsApp() {
+      if (!lastPlacedOrder) return;
+      const o = lastPlacedOrder;
+      const msg = `Hi ${STORE_CONFIG.brandName}! I have placed & paid for my DIY order:\n\nOrder ID: ${o.orderId}\nCustomer: ${o.contact}\nDelivery Address: ${o.address}\n\nItems:\n${o.itemLines}\n\nTotal Paid via UPI: ₹${o.total}\n(Attaching payment screenshot)`;
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function lookupOrder(orderId, contact) {
-      const savedOrders = JSON.parse(localStorage.getItem('qng_orders') || '{}');
-      const found = savedOrders[orderId] || PRESET_ORDERS[orderId];
-      const resultEl = document.getElementById('trackResult');
+    // =========================================================================
+    // 7. ON-SITE ORDER TRACKING & CONTACT FORM
+    // =========================================================================
+    function setTrackMode(mode) {
+      trackMode = mode;
+      document.getElementById("tabOrder").classList.toggle("active", mode === "order");
+      document.getElementById("tabTracking").classList.toggle("active", mode === "tracking");
+      document.getElementById("trackInputLabel").textContent =
+        mode === "order" ? "Order Number (e.g. QNG-1042)" : "Courier Tracking / AWB Number";
+      document.getElementById("trackCodeInput").placeholder =
+        mode === "order" ? "QNG-1042" : "EL482910442IN";
+    }
 
-      if (!found || found.contact.toLowerCase() !== contact.toLowerCase()) {
-        resultEl.innerHTML = `<div class="p-4 rounded-xl bg-cream border border-sand text-xs sm:text-sm text-muted">No matching order found for <strong>${orderId}</strong> with that Phone or Gmail.</div>`;
+    function handleTrackSubmit() {
+      const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
+      const contact = document.getElementById("trackContactInput").value.trim().toLowerCase();
+      const box = document.getElementById("trackResultBox");
+      box.style.display = "block";
+
+      if (!code || !contact) {
+        box.innerHTML = "Please enter both your <strong>Order/Tracking Number</strong> and the <strong>Phone Number or Gmail</strong> used during checkout.";
         return;
       }
 
-      resultEl.innerHTML = `
-        <div class="p-4 rounded-2xl bg-cream border border-forest/25 space-y-1.5 text-xs sm:text-sm">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-forest">${found.orderId}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-beige border border-sand text-xs font-medium">${found.status}</span>
-          </div>
-          <p><strong>Items:</strong> ${found.items}</p>
-          <p><strong>Total:</strong> ${formatINR(found.total)} (Free Shipping)</p>
-          <p><strong>Timeline:</strong> ${found.eta}</p>
-        </div>
-      `;
+      const allOrders = { ...PRESET_ORDERS, ...savedOrders };
+      let found = allOrders[code];
+
+      if (!found) {
+        found = Object.values(allOrders).find(o => o.awb && o.awb.toUpperCase() === code);
+      }
+
+      if (found) {
+        const storedContact = (found.contact || "").toLowerCase();
+        if (storedContact && storedContact !== contact) {
+          box.innerHTML = "The Phone Number or Gmail entered does not match this order. Please check and try again.";
+          return;
+        }
+        box.innerHTML = `
+          <span class="status-pill">${found.status}</span>
+          <div style="margin-bottom: 6px;"><strong>Order ID:</strong> ${found.orderId || code}</div>
+          ${found.date ? `<div style="margin-bottom: 4px;"><strong>Order Date:</strong> ${found.date}</div>` : ""}
+          ${found.items ? `<div style="margin-bottom: 4px;"><strong>Items:</strong> ${found.items} (₹${found.total})</div>` : ""}
+          ${found.address ? `<div style="margin-bottom: 4px;"><strong>Delivery:</strong> ${found.address}</div>` : ""}
+          <div style="margin-bottom: 4px;"><strong>Courier:</strong> ${found.courier}</div>
+          <div style="margin-bottom: 4px;"><strong>Tracking / AWB:</strong> ${found.awb}</div>
+          <div><strong>Update:</strong> ${found.eta}</div>
+        `;
+      } else {
+        box.innerHTML = `No order found for <strong>${code}</strong> with <strong>${contact}</strong>. Please double-check your Order ID (e.g. QNG-1042) or contact us on WhatsApp at <strong>${STORE_CONFIG.displayPhone}</strong>.`;
+      }
     }
 
-    function toggleDrawer(open) {
-      document.getElementById('navDrawer').classList.toggle('hidden', !open);
+    function submitContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const comment = document.getElementById("cMsg").value.trim();
+      const sent = document.getElementById("contactSentMsg");
+      sent.style.display = "block";
+      sent.textContent = "Opening WhatsApp to send your message to Quiet Nook Goods...";
+      const text = encodeURIComponent(`Website Inquiry from ${name}\nEmail: ${email}\nPhone: ${phone}\nMessage: ${comment}`);
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${text}`, "_blank");
     }
 
-    function toggleBag(open) {
-      document.getElementById('bagModal').classList.toggle('hidden', !open);
-    }
-
-    function openTrackSection() {
-      document.getElementById('track-order').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    document.getElementById('openMenuBtn').addEventListener('click', () => toggleDrawer(true));
-    document.getElementById('openBagBtn').addEventListener('click', () => toggleBag(true));
-    document.getElementById('searchInput').addEventListener('input', renderCatalog);
-
-    renderCategoryTabs();
-    renderBestSellers();
-    renderCatalog();
-    renderBag();
+    initStore();
   </script>
 </body>
 </html>
