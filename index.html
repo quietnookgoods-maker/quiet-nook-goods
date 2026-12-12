@@ -34,7 +34,6 @@
     button, input, select, textarea { font-family: inherit; }
     a { color: inherit; text-decoration: none; }
 
-    /* Announcement Bar */
     .announcement-bar {
       background: var(--forest);
       color: var(--cream);
@@ -58,7 +57,6 @@
       opacity: 0.85;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -145,7 +143,6 @@
       padding: 0 4px;
     }
 
-    /* Search Drawer */
     .search-bar-wrap {
       display: none;
       padding: 10px 16px 14px;
@@ -169,7 +166,6 @@
       outline: none;
     }
 
-    /* Slide-out Navigation Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -235,12 +231,10 @@
       color: var(--muted);
     }
 
-    /* Container & Views */
     .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
     .view-section { display: none; padding-bottom: 56px; }
     .view-section.active { display: block; }
 
-    /* Category Circles */
     .cat-strip {
       display: flex;
       gap: 18px;
@@ -287,7 +281,6 @@
       line-height: 1.25;
     }
 
-    /* Hero Carousel */
     .hero-wrap {
       margin: 12px auto 22px;
       max-width: 1180px;
@@ -398,7 +391,6 @@
       color: var(--forest);
     }
 
-    /* Section Headings */
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -420,7 +412,6 @@
       cursor: pointer;
     }
 
-    /* Product Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(1, 1fr);
@@ -540,7 +531,6 @@
       cursor: not-allowed;
     }
 
-    /* Trust Strip */
     .trust-strip {
       background: var(--forest);
       color: var(--cream);
@@ -556,7 +546,6 @@
       text-transform: uppercase;
     }
 
-    /* Shoppable Reels Strip */
     .reels-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -633,7 +622,6 @@
       cursor: pointer;
     }
 
-    /* FAQ Accordion */
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
     .faq-item {
       background: var(--card);
@@ -663,7 +651,6 @@
     }
     .faq-item.open .faq-a { display: block; }
 
-    /* Catalog Toolbar */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -684,7 +671,6 @@
       color: var(--ink);
     }
 
-    /* Subpage Cards (Track, About, Contact) */
     .page-box {
       max-width: 640px;
       margin: 24px auto 0;
@@ -755,7 +741,6 @@
       margin-bottom: 8px;
     }
 
-    /* Cart Drawer */
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -830,7 +815,6 @@
       display: none;
     }
 
-    /* Footer */
     footer {
       background: var(--beige);
       border-top: 1px solid var(--border);
@@ -881,14 +865,12 @@
 </head>
 <body>
 
-  <!-- Announcement Bar -->
   <div class="announcement-bar">
     <button onclick="prevAnnouncement()" aria-label="Previous">&#8249;</button>
     <span id="announcementText">FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND</span>
     <button onclick="nextAnnouncement()" aria-label="Next">&#8250;</button>
   </div>
 
-  <!-- Header -->
   <header>
     <div class="header-inner">
       <div class="header-left">
@@ -915,10 +897,8 @@
     </div>
   </header>
 
-  <!-- Backdrop -->
   <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
 
-  <!-- Navigation Drawer -->
   <aside class="nav-drawer" id="navDrawer">
     <div class="nav-drawer-head">
       <div class="brand-logo" onclick="switchView('home'); closeAllDrawers();">
@@ -942,7 +922,6 @@
     </div>
   </aside>
 
-  <!-- Cart Drawer -->
   <aside class="cart-drawer" id="cartDrawer">
     <div class="nav-drawer-head">
       <h3 class="serif" style="font-size: 24px; color: var(--forest);">Your Nook Bag</h3>
@@ -979,30 +958,29 @@
     </div>
   </aside>
 
-  <!-- HOME VIEW -->
   <main id="view-home" class="view-section active">
     <div class="cat-strip">
       <button class="cat-pill" onclick="openCategory('Linen & Stitch')">
         <div class="cat-circle">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg" alt="Linen and Stitch" />
+          <img src="./images/embroidery.jpg" onerror="handleImgFallback(this)" alt="Linen and Stitch" />
         </div>
         <span>Linen &amp; Stitch</span>
       </button>
       <button class="cat-pill" onclick="openCategory('Wood & Craft')">
         <div class="cat-circle">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Wooden_blocks_toy.jpg" alt="Wood and Craft" />
+          <img src="./images/wooden-blocks.jpg" onerror="handleImgFallback(this)" alt="Wood and Craft" />
         </div>
         <span>Wood &amp; Craft</span>
       </button>
       <button class="cat-pill" onclick="openCategory('Candle & Soap')">
         <div class="cat-circle">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Candle_flame.jpg" alt="Candle and Soap" />
+          <img src="./images/soy-candle.jpg" onerror="handleImgFallback(this)" alt="Candle and Soap" />
         </div>
         <span>Candle &amp; Soap</span>
       </button>
       <button class="cat-pill" onclick="openCategory('All')">
         <div class="cat-circle">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg" alt="All DIY Kits" />
+          <img src="./images/embroidery.jpg" onerror="handleImgFallback(this)" alt="All DIY Kits" />
         </div>
         <span>All 3 Kits</span>
       </button>
@@ -1010,7 +988,7 @@
 
     <div class="hero-wrap">
       <div class="hero-card">
-        <img id="heroBgImg" class="hero-bg-img" src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg" alt="Quiet Nook DIY Craft Kits" />
+        <img id="heroBgImg" class="hero-bg-img" src="./images/embroidery.jpg" onerror="handleImgFallback(this)" alt="Quiet Nook DIY Craft Kits" />
         <div class="hero-content">
           <span class="hero-tag" id="heroTag">BEGINNER-FRIENDLY DIY KITS</span>
           <h1 id="heroTitle">Slow-Craft Kits for Quiet Afternoons</h1>
@@ -1054,7 +1032,6 @@
     </div>
   </main>
 
-  <!-- CATALOG VIEW -->
   <section id="view-catalog" class="view-section">
     <div class="container">
       <div class="sec-head">
@@ -1091,7 +1068,6 @@
     </div>
   </section>
 
-  <!-- TRACK ORDER VIEW -->
   <section id="view-track" class="view-section">
     <div class="container">
       <div class="page-box">
@@ -1115,7 +1091,6 @@
     </div>
   </section>
 
-  <!-- ABOUT US VIEW -->
   <section id="view-about" class="view-section">
     <div class="container">
       <div class="page-box">
@@ -1134,7 +1109,6 @@
     </div>
   </section>
 
-  <!-- CONTACT US VIEW -->
   <section id="view-contact" class="view-section">
     <div class="container">
       <div class="page-box">
@@ -1159,7 +1133,6 @@
     </div>
   </section>
 
-  <!-- FULL FAQ VIEW -->
   <section id="view-faq" class="view-section">
     <div class="container">
       <div class="page-box">
@@ -1170,7 +1143,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
@@ -1207,9 +1179,6 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. STORE CONFIGURATION
-    // =========================================================================
     const STORE_CONFIG = {
       brandName: "Quiet Nook Goods",
       whatsappNumber: "918590329591",
@@ -1221,9 +1190,21 @@
       youtubeUrl: "https://youtube.com/@quietnookgoods"
     };
 
-    // =========================================================================
-    // 2. FOCUSED 3-KIT STARTER CATALOG
-    // =========================================================================
+    const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450' viewBox='0 0 600 450'>" +
+      "<rect width='600' height='450' fill='#EFECE6'/>" +
+      "<circle cx='300' cy='210' r='74' fill='#E2DDD3'/>" +
+      "<text x='300' y='218' text-anchor='middle' font-family='Georgia, serif' font-size='28' fill='#1E3528'>Quiet Nook</text>" +
+      "<text x='300' y='248' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#5E6861'>Add photo in images/</text>" +
+      "</svg>"
+    );
+
+    function handleImgFallback(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      img.src = FALLBACK_SVG;
+    }
+
     const PRODUCTS = [
       {
         id: 1,
@@ -1233,7 +1214,7 @@
         oldPrice: 799,
         inStock: true,
         bestSeller: true,
-        img: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg",
+        img: "./images/embroidery.jpg",
         note: "3 hoops, 20 multi threads, needles & craft tools"
       },
       {
@@ -1244,7 +1225,7 @@
         oldPrice: 649,
         inStock: true,
         bestSeller: true,
-        img: "https://upload.wikimedia.org/wikipedia/commons/4/45/Wooden_blocks_toy.jpg",
+        img: "./images/wooden-blocks.jpg",
         note: "Carved botanical wooden stamps for fabric & paper"
       },
       {
@@ -1255,7 +1236,7 @@
         oldPrice: 849,
         inStock: true,
         bestSeller: true,
-        img: "https://upload.wikimedia.org/wikipedia/commons/1/19/Candle_flame.jpg",
+        img: "./images/soy-candle.jpg",
         note: "Natural soy wax, wicks, jars & scent essentials"
       }
     ];
@@ -1271,19 +1252,19 @@
         tag: "BEGINNER-FRIENDLY DIY KITS",
         title: "Slow-Craft Kits for Quiet Afternoons",
         desc: "Embroidery hoops & threads, carved wooden floral printing blocks, and soy candle kits packed on demand and shipped free across India.",
-        img: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg"
+        img: "./images/embroidery.jpg"
       },
       {
         tag: "LINEN & STITCH + WOOD CRAFT",
         title: "Tactile Thread & Carved Wood",
         desc: "Start a calming stitch project or press botanical patterns onto fabric and paper with hand-carved floral blocks.",
-        img: "https://upload.wikimedia.org/wikipedia/commons/4/45/Wooden_blocks_toy.jpg"
+        img: "./images/wooden-blocks.jpg"
       },
       {
         tag: "WARM EVENING RITUALS",
         title: "Pour Your Own Soy Candles",
         desc: "Everything you need for a cozy weekend candle-making session, delivered free across India in 5–8 working days.",
-        img: "https://upload.wikimedia.org/wikipedia/commons/1/19/Candle_flame.jpg"
+        img: "./images/soy-candle.jpg"
       }
     ];
 
@@ -1312,9 +1293,6 @@
       }
     };
 
-    // =========================================================================
-    // 3. STATE & INITIALIZATION
-    // =========================================================================
     let annIdx = 0;
     let heroIdx = 0;
     let trackMode = "order";
@@ -1343,9 +1321,6 @@
       updateCartUI();
     }
 
-    // =========================================================================
-    // 4. NAVIGATION & DRAWERS
-    // =========================================================================
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
       const target = document.getElementById("view-" + viewName);
@@ -1392,9 +1367,6 @@
       renderCatalog();
     }
 
-    // =========================================================================
-    // 5. CAROUSELS & RENDERING
-    // =========================================================================
     function nextAnnouncement() {
       annIdx = (annIdx + 1) % ANNOUNCEMENTS.length;
       document.getElementById("announcementText").textContent = ANNOUNCEMENTS[annIdx];
@@ -1409,8 +1381,10 @@
       document.getElementById("heroTag").textContent = s.tag;
       document.getElementById("heroTitle").textContent = s.title;
       document.getElementById("heroDesc").textContent = s.desc;
-      document.getElementById("heroBgImg").src = s.img;
-      document.getElementById("heroBgImg").alt = s.title;
+      const bg = document.getElementById("heroBgImg");
+      delete bg.dataset.fallbackApplied;
+      bg.src = s.img;
+      bg.alt = s.title;
       document.getElementById("heroCounter").textContent = (heroIdx + 1) + " / " + HERO_SLIDES.length;
     }
     function nextHero() { heroIdx = (heroIdx + 1) % HERO_SLIDES.length; renderHero(); }
@@ -1421,7 +1395,7 @@
         <div class="prod-card">
           <span class="badge ${p.inStock ? 'badge-sale' : 'badge-sold'}">${p.inStock ? 'Made to Order' : 'Sold out'}</span>
           <div class="prod-img-wrap">
-            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <img src="${p.img}" onerror="handleImgFallback(this)" alt="${p.title}" loading="lazy" />
           </div>
           <div class="prod-body">
             <div class="prod-cat">${p.category}</div>
@@ -1482,7 +1456,7 @@
         return `
           <div class="reel-card">
             <div class="reel-visual">
-              ${prod ? `<img src="${prod.img}" alt="${prod.title}" loading="lazy" />` : ""}
+              ${prod ? `<img src="${prod.img}" onerror="handleImgFallback(this)" alt="${prod.title}" loading="lazy" />` : ""}
               <span class="reel-badge">${r.badge}</span>
               <div class="reel-caption">${r.caption}</div>
             </div>
@@ -1506,9 +1480,6 @@
       document.getElementById("fullFaqList").innerHTML = html;
     }
 
-    // =========================================================================
-    // 6. CART, GOOGLE PAY / UPI DEEP LINK & WHATSAPP ORDER HANDOFF
-    // =========================================================================
     function addToCart(productId) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod || !prod.inStock) return;
@@ -1629,9 +1600,6 @@
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    // =========================================================================
-    // 7. ON-SITE ORDER TRACKING & CONTACT FORM
-    // =========================================================================
     function setTrackMode(mode) {
       trackMode = mode;
       document.getElementById("tabOrder").classList.toggle("active", mode === "order");
