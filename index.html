@@ -15,7 +15,6 @@
       --accent: #2E6F40;
       --accent-dark: #1E4D2B;
       --accent-soft: #EAF3EC;
-      --clay: #B87D56;
       --ink: #1B241E;
       --muted: #5C6860;
       --border: #E2E7E3;
@@ -119,7 +118,6 @@
       font-size: 26px;
       font-weight: 700;
       color: var(--accent);
-      letter-spacing: 0.01em;
       line-height: 1;
     }
     .brand-sub {
@@ -424,7 +422,7 @@
     .view-section { display: none; padding-bottom: 56px; }
     .view-section.active { display: block; }
 
-    /* Hero Banner with Full Photo & Moving Writing */
+    /* Hero Banner: Single Active Slide + Full Photo + Moving Text */
     .hero-banner {
       position: relative;
       min-height: 440px;
@@ -441,9 +439,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.8;
+      opacity: 0.82;
       z-index: 0;
-      transition: transform 0.65s ease, opacity 0.45s ease;
     }
     .hero-banner::after {
       content: "";
@@ -461,14 +458,8 @@
       padding: 46px 18px;
     }
     @keyframes slideTextIn {
-      0% {
-        opacity: 0;
-        transform: translateX(36px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      0% { opacity: 0; transform: translateX(36px); }
+      100% { opacity: 1; transform: translateX(0); }
     }
     .hero-motion {
       animation: slideTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -528,7 +519,7 @@
     }
     .dot.active { background: var(--accent); width: 10px; height: 10px; }
 
-    /* Category Circles Row */
+    /* 4 Category Circles Row */
     .cat-strip {
       display: flex;
       justify-content: center;
@@ -698,6 +689,7 @@
       flex-direction: column;
       flex: 1;
       text-align: center;
+      background: #FFFFFF;
     }
     .prod-stars {
       font-size: 12px;
@@ -706,8 +698,8 @@
       letter-spacing: 1px;
     }
     .prod-title {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--ink);
       margin-bottom: 4px;
       line-height: 1.35;
@@ -720,7 +712,7 @@
       margin-bottom: 8px;
     }
     .prod-price {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 12px;
@@ -1158,7 +1150,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Subpages (Track, About, Contact) */
+    /* Subpages */
     .page-card {
       max-width: 760px;
       margin: 24px auto 0;
@@ -1446,6 +1438,7 @@
       <button onclick="nextHero()" aria-label="Next slide">›</button>
     </div>
 
+    <!-- 4 Circle Categories -->
     <div class="cat-strip">
       <button class="cat-pill" onclick="openCategory('Linen & Stitch')">
         <div class="cat-circle">
