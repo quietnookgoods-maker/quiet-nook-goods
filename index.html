@@ -99,15 +99,16 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .brand-mark {
+    .brand-q {
       width: 34px;
       height: 34px;
-      border-radius: 9px;
-      background: var(--accent-soft);
+      flex-shrink: 0;
+      border-radius: 50%;
       border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
       color: var(--accent);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -518,7 +519,7 @@
       cursor: pointer;
     }
 
-    /* 4-Column Product Grid */
+    /* Product Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(1, 1fr);
@@ -527,8 +528,8 @@
     @media (min-width: 600px) {
       .product-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (min-width: 1024px) {
-      .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (min-width: 900px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
     }
     .prod-card {
       background: var(--card);
@@ -767,7 +768,7 @@
     .review-heading { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
     .review-body { font-size: 13px; color: var(--muted); }
 
-    /* FAQ Accordion (2-Column Desktop like Monbair FAQ) */
+    /* FAQ Accordion */
     .faq-section-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 20px;
@@ -1152,7 +1153,7 @@
 </head>
 <body>
 
-  <!-- Top Social & Announcement Bar -->
+  <!-- Top Social & Promo Bar -->
   <div class="top-social-bar">
     <div class="top-social-left">
       <a id="topIgLink" href="https://instagram.com/quietnookgoods" target="_blank">Instagram</a>
@@ -1169,7 +1170,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-logo" onclick="switchView('home')">
-        <div class="brand-mark">Q</div>
+        <div class="brand-q">Q</div>
         <div>
           <span class="brand-name">Quiet Nook Goods</span>
           <span class="brand-sub">Slow Craft &amp; Cozy Living</span>
@@ -1210,7 +1211,10 @@
   <!-- Mobile Navigation Drawer -->
   <aside class="side-drawer nav-drawer" id="navDrawer">
     <div class="drawer-head">
-      <span class="brand-name" style="font-size: 21px;">Quiet Nook Goods</span>
+      <div class="brand-logo" onclick="navGo('home')">
+        <div class="brand-q">Q</div>
+        <span class="brand-name" style="font-size: 21px;">Quiet Nook Goods</span>
+      </div>
       <button class="icon-btn" onclick="closeAllOverlays()">✕</button>
     </div>
     <ul class="nav-links">
@@ -1261,7 +1265,7 @@
   <!-- HOME VIEW -->
   <main id="view-home" class="view-section active">
     <section class="hero-banner">
-      <img id="heroBgImg" src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg" alt="Quiet Nook Goods Craft Kits" />
+      <img id="heroBgImg" src="244080.png" alt="Quiet Nook Goods Craft Kits" />
       <div class="hero-inner">
         <button class="hero-pill-btn" id="heroCtaBtn" onclick="switchView('catalog')">EXPLORE QUIET NOOK GOODS →</button>
         <h1 id="heroTitle">Slow-Craft Kits for Quiet Afternoons</h1>
@@ -1280,25 +1284,25 @@
     <div class="cat-strip">
       <button class="cat-pill" onclick="openCategory('Linen & Stitch')">
         <div class="cat-circle">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg" alt="Linen and Stitch" />
+          <img src="244079.png" alt="Linen and Stitch" />
         </div>
         <span>Linen &amp; Stitch</span>
       </button>
       <button class="cat-pill" onclick="openCategory('Wood & Craft')">
         <div class="cat-circle">
-          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Wood and Craft" />
+          <img src="244081.png" alt="Wood and Craft" />
         </div>
         <span>Wood &amp; Craft</span>
       </button>
       <button class="cat-pill" onclick="openCategory('Candle & Soap')">
         <div class="cat-circle">
-          <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=300&q=80" alt="Candle and Soap" />
+          <img src="244082.png" alt="Candle and Soap" />
         </div>
         <span>Candle &amp; Soap</span>
       </button>
       <button class="cat-pill" onclick="openCategory('All')">
         <div class="cat-circle">
-          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=300&q=80" alt="Combo Savers" />
+          <img src="244083.png" alt="All Kits" />
         </div>
         <span>All Kits</span>
       </button>
@@ -1354,7 +1358,7 @@
           </div>
         </div>
         <div class="vision-art">
-          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=700&q=80" alt="Quiet Nook Goods Studio Craft Table" />
+          <img src="244084.png" alt="Quiet Nook Goods Studio Craft Table" />
           <p style="font-size: 12.5px; color: var(--muted);">Malappuram, Kerala · Made to Order on Demand</p>
         </div>
       </div>
@@ -1612,7 +1616,7 @@
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
           Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> brings together calm, beginner-friendly craft sets—embroidery hoops and threads, carved wooden floral printing blocks, and warm soy candle kits.
         </p>
-        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=80" alt="Quiet Nook Goods Craft Materials" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
+        <img src="244084.png" alt="Quiet Nook Goods Craft Materials" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;">
           We operate on a thoughtful made-to-order rhythm with free shipping across India (dispatched within 3–4 days and delivered in 5–8 working days), so every order is packed intentionally without excess waste.
         </p>
@@ -1668,7 +1672,7 @@
     <div class="footer-top-grid">
       <div class="footer-col">
         <div class="brand-logo" style="margin-bottom: 10px;" onclick="switchView('home')">
-          <div class="brand-mark">Q</div>
+          <div class="brand-q">Q</div>
           <span class="brand-name">Quiet Nook Goods</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); max-width: 300px;">
@@ -1741,8 +1745,7 @@
         ratingCount: 14,
         inStock: true,
         bestSeller: true,
-        img: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg",
-        localImg: "images/kit-embroidery.jpg"
+        img: "244079.png"
       },
       {
         id: 2,
@@ -1755,8 +1758,7 @@
         ratingCount: 11,
         inStock: true,
         bestSeller: true,
-        img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-        localImg: "images/kit-woodblocks.jpg"
+        img: "244081.png"
       },
       {
         id: 3,
@@ -1769,8 +1771,7 @@
         ratingCount: 9,
         inStock: true,
         bestSeller: true,
-        img: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80",
-        localImg: "images/kit-candle.jpg"
+        img: "244082.png"
       }
     ];
 
@@ -1785,26 +1786,26 @@
         cta: "EXPLORE QUIET NOOK GOODS →",
         title: "Slow-Craft Kits for Quiet Afternoons",
         desc: "Beginner-friendly embroidery hoops & threads, carved wooden floral printing blocks, and soy candle kits shipped free across India.",
-        img: "https://upload.wikimedia.org/wikipedia/commons/8/8b/Embroidery_thread.jpg"
+        img: "244080.png"
       },
       {
         cta: "SHOP WOODEN BLOCKS →",
         title: "Carved Botanical Woodblocks for Fabric & Paper",
         desc: "Press crisp floral patterns onto tote bags, linen, and handmade cards with tactile hand-carved wooden stamps.",
-        img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80"
+        img: "244081.png"
       },
       {
         cta: "SHOP SOY CANDLE KIT →",
         title: "Warm Evening Rituals with Soy Wax",
         desc: "Natural soy wax, wicks, jars, and scent essentials packed for cozy weekend candle making across India.",
-        img: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=1200&q=80"
+        img: "244082.png"
       }
     ];
 
     const REELS = [
-      { tag: "0:28 · Embroidery", title: "Hoops, 20 threads & beginner stitching tools", productId: 1 },
-      { tag: "0:24 · Woodblocks", title: "Botanical wooden block printing ideas", productId: 2 },
-      { tag: "0:31 · Soy Candle", title: "Pouring a warm candle at home", productId: 3 }
+      { tag: "0:28 · Embroidery", title: "Hoops, 20 threads & beginner stitching tools", productId: 1, img: "244079.png" },
+      { tag: "0:24 · Woodblocks", title: "Botanical wooden block printing ideas", productId: 2, img: "244081.png" },
+      { tag: "0:31 · Soy Candle", title: "Pouring a warm candle at home", productId: 3, img: "244082.png" }
     ];
 
     const REVIEWS = [
@@ -1846,15 +1847,6 @@
     let cart = JSON.parse(localStorage.getItem("qng_cart") || "[]");
     let savedOrders = JSON.parse(localStorage.getItem("qng_orders") || "{}");
     let lastCheckoutOrder = null;
-
-    function handleImgFallback(imgEl, localFallback) {
-      if (!imgEl.dataset.triedLocal && localFallback) {
-        imgEl.dataset.triedLocal = "1";
-        imgEl.src = localFallback;
-      } else {
-        imgEl.style.display = "none";
-      }
-    }
 
     function initStore() {
       document.getElementById("topIgLink").href = STORE_CONFIG.instagramUrl;
@@ -1968,7 +1960,7 @@
         <div class="prod-card">
           <span class="badge ${p.inStock ? "badge-sale" : "badge-sold"}">${p.inStock ? p.discountLabel : "Sold out"}</span>
           <div class="prod-img-wrap">
-            <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="handleImgFallback(this, '${p.localImg || ""}')" />
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
           </div>
           <div class="prod-body">
             <div class="prod-stars">★★★★★ <span style="color: var(--muted); font-size: 11px;">(${p.ratingCount})</span></div>
@@ -2026,7 +2018,7 @@
         return `
           <div class="reel-card">
             <div class="reel-media">
-              ${prod ? `<img src="${prod.img}" alt="${prod.title}" loading="lazy" onerror="handleImgFallback(this, '${prod.localImg || ""}')" />` : ""}
+              <img src="${r.img}" alt="${r.title}" loading="lazy" />
               <span class="reel-tag">${r.tag}</span>
               <div class="reel-title">${r.title}</div>
             </div>
@@ -2071,7 +2063,7 @@
       if (!prod || !prod.inStock) return;
       const existing = cart.find(c => c.id === productId);
       if (existing) existing.qty += 1;
-      else cart.push({ id: prod.id, title: prod.title, subtitle: prod.subtitle, price: prod.price, img: prod.img, localImg: prod.localImg, qty: 1 });
+      else cart.push({ id: prod.id, title: prod.title, subtitle: prod.subtitle, price: prod.price, img: prod.img, qty: 1 });
       saveBag();
       toggleCart(true);
     }
@@ -2106,7 +2098,7 @@
       }
       box.innerHTML = cart.map(item => `
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
-          <img src="${item.img}" alt="${item.title}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;" onerror="handleImgFallback(this, '${item.localImg || ""}')" />
+          <img src="${item.img}" alt="${item.title}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;" />
           <div style="flex: 1;">
             <div style="font-size: 13px; font-weight: 600;">${item.title}</div>
             <div style="font-size: 12px; color: var(--muted);">₹${item.price} × ${item.qty}</div>
@@ -2157,7 +2149,7 @@
           <div class="summary-item">
             <div style="display: flex; align-items: center; gap: 12px;">
               <div class="summary-thumb-wrap">
-                <img src="${item.img}" alt="${item.title}" onerror="handleImgFallback(this, '${item.localImg || ""}')" />
+                <img src="${item.img}" alt="${item.title}" />
                 <span class="summary-qty-badge">${item.qty}</span>
               </div>
               <div>
