@@ -1324,7 +1324,7 @@
 
     <div class="search-bar-wrap" id="searchWrap">
       <div class="search-bar-inner">
-        <input type="text" id="globalSearchInput" placeholder="Search cozy candles, jar candles, evening glow..." oninput="handleSearchInput()" />
+        <input type="text" id="globalSearchInput" placeholder="Search jar candles, combo packs, duo candles..." oninput="handleSearchInput()" />
         <button class="btn-accent" onclick="switchView('catalog')">Search</button>
       </div>
     </div>
@@ -1423,9 +1423,9 @@
       <img id="heroBgImg" src="244080.png" alt="Quiet Nook Goods Candles" />
       <div class="hero-inner">
         <div class="hero-motion" id="heroMotionBox">
-          <button class="hero-pill-btn" id="heroCtaBtn" onclick="switchView('catalog')">SHOP COZY CANDLES →</button>
+          <button class="hero-pill-btn" id="heroCtaBtn" onclick="switchView('catalog')">SHOP CANDLES →</button>
           <h1 id="heroTitle">Cozy Nook Candles for Quiet Evenings</h1>
-          <p id="heroDesc">Handpicked candles, cork-lid glass jars, and warm evening glow shipped free across India.</p>
+          <p id="heroDesc">Individual pink &amp; lavender jar candles, small candle combos, and duo sets shipped free across India.</p>
         </div>
       </div>
     </section>
@@ -1440,27 +1440,27 @@
 
     <!-- 4 Circle Categories -->
     <div class="cat-strip">
-      <button class="cat-pill" onclick="openCategory('Linen & Stitch')">
+      <button class="cat-pill" onclick="openCategory('Jar Candles')">
         <div class="cat-circle">
-          <img src="244079.png" alt="Cozy Nook Candles" />
-        </div>
-        <span>Cozy Candles</span>
-      </button>
-      <button class="cat-pill" onclick="openCategory('Wood & Craft')">
-        <div class="cat-circle">
-          <img src="244081.png" alt="Evening Glow Candles" />
-        </div>
-        <span>Evening Glow</span>
-      </button>
-      <button class="cat-pill" onclick="openCategory('Candle & Soap')">
-        <div class="cat-circle">
-          <img src="244082.png" alt="Cork Jar Candles" />
+          <img src="244082.png" alt="Jar Candles" />
         </div>
         <span>Jar Candles</span>
       </button>
+      <button class="cat-pill" onclick="openCategory('Combo Sets')">
+        <div class="cat-circle">
+          <img src="244084.png" alt="Combo Sets" />
+        </div>
+        <span>Combo Sets</span>
+      </button>
+      <button class="cat-pill" onclick="openCategory('Duo Sets')">
+        <div class="cat-circle">
+          <img src="244083.png" alt="Duo Sets" />
+        </div>
+        <span>Duo Sets</span>
+      </button>
       <button class="cat-pill" onclick="openCategory('All')">
         <div class="cat-circle">
-          <img src="244083.png" alt="All Candles" />
+          <img src="244079.png" alt="All Candles" />
         </div>
         <span>All Candles</span>
       </button>
@@ -1558,9 +1558,9 @@
           <span style="font-size: 13px; color: var(--muted);">Filter:</span>
           <select id="filterCategory" onchange="renderCatalog()">
             <option value="All">Category: All</option>
-            <option value="Linen & Stitch">Cozy Candles</option>
-            <option value="Wood & Craft">Evening Glow</option>
-            <option value="Candle & Soap">Jar Candles</option>
+            <option value="Jar Candles">Jar Candles</option>
+            <option value="Combo Sets">Combo Sets</option>
+            <option value="Duo Sets">Duo Sets</option>
           </select>
           <select id="filterAvail" onchange="renderCatalog()">
             <option value="all">Availability: All</option>
@@ -1777,7 +1777,7 @@
         <h1>About us</h1>
         <p style="font-weight: 700; font-size: 13.5px; margin-bottom: 6px;">ABOUT QUIET NOOK GOODS</p>
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
-          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> brings together calm, handpicked candles and cork-lid jar sets for quiet evenings and slow living.
+          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> brings together calm, handpicked candles, small candle combos, and jar sets for quiet evenings and slow living.
         </p>
         <img src="244084.png" alt="Quiet Nook Goods Candle Table" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;">
@@ -1839,7 +1839,7 @@
           <span class="brand-name">Quiet Nook Goods</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); max-width: 300px;">
-          Handpicked candles and cozy slow-living items. Free shipping across India.
+          Handpicked candles, combos, and cozy slow-living items. Free shipping across India.
         </p>
       </div>
       <div class="footer-col">
@@ -1900,93 +1900,94 @@
     const GPAY_ICON_HTML = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8F0FE"/><path d="M16.5 11.8h-4.3v1.9h2.5c-.2 1-.9 1.7-2.5 1.7a3.2 3.2 0 1 1 0-6.4c.8 0 1.5.3 2 .8l1.4-1.4A5.1 5.1 0 1 0 12.2 17c2.9 0 4.7-2 4.7-4.8 0-.2 0-.3-.4-.4Z" fill="#1A73E8"/></svg><span>G Pay</span>`;
     const PAYPAL_ICON_HTML = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="12" rx="3" fill="#003087"/><rect x="8" y="8" width="13" height="12" rx="3" fill="#0079C1"/></svg><span>PayPal</span>`;
 
+    // Update price, oldPrice, and discountLabel below whenever you want to set final prices
     const PRODUCTS = [
       {
         id: 1,
-        title: "Cozy Nook Candles",
-        subtitle: "Handpicked glow for quiet evenings",
-        description: "Warm evening candles crafted for calm corners, cozy reading nooks, and relaxing home lighting.",
-        category: "Linen & Stitch",
-        price: 599,
-        oldPrice: 799,
-        discountLabel: "25% off",
+        title: "Pink & Lavender Jar Candles",
+        subtitle: "Sold individually (each jar)",
+        description: "Single cork-lid glass jar candle in lavender or pink for calm shelves, side tables, and quiet evenings.",
+        category: "Jar Candles",
+        price: 549,
+        oldPrice: 699,
+        discountLabel: "Price set later",
         ratingCount: 14,
         inStock: true,
         bestSeller: true,
-        img: "244079.png"
+        img: "244082.png"
       },
       {
         id: 2,
-        title: "Evening Glow Candle Set",
-        subtitle: "Warm ambient glow for calm nights",
-        description: "Soft, inviting candle pieces styled to bring gentle warmth to shelves, side tables, and quiet evenings.",
-        category: "Wood & Craft",
+        title: "Small Candle Combo (Pack of 2 + 1 Extra)",
+        subtitle: "Combo of 2 small candles + 1 extra candle",
+        description: "Small candle combo featuring two candles plus one extra candle for warm evening lighting and gifting.",
+        category: "Combo Sets",
         price: 499,
         oldPrice: 649,
-        discountLabel: "23% off",
+        discountLabel: "Price set later",
         ratingCount: 11,
         inStock: true,
         bestSeller: true,
-        img: "244081.png"
+        img: "244084.png"
       },
       {
         id: 3,
-        title: "Cork-Lid Glass Jar Candles",
-        subtitle: "Ribbed glass jars with natural cork lids",
-        description: "Decorative ribbed glass jar candles finished with cork lids for cozy gifting and everyday tabletop warmth.",
-        category: "Candle & Soap",
-        price: 649,
-        oldPrice: 849,
-        discountLabel: "24% off",
+        title: "Duo Candle Set (Sold Separately)",
+        subtitle: "2 candles · each sold separately",
+        description: "Featured pair of candles where each candle is sold separately so you can pick the one you want.",
+        category: "Duo Sets",
+        price: 399,
+        oldPrice: 529,
+        discountLabel: "Price set later",
         ratingCount: 9,
         inStock: true,
         bestSeller: true,
-        img: "244082.png"
+        img: "244083.png"
       }
     ];
 
     const ANNOUNCEMENTS = [
       "FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND",
-      "3 CURATED CANDLE SETS · DIRECT UPI & WHATSAPP ORDERING",
+      "PINK & LAVENDER JARS · SMALL COMBO (2 + 1 EXTRA) · DUO SET",
       "DISPATCHED IN 3–4 DAYS · DELIVERED IN 5–8 WORKING DAYS"
     ];
 
     const HERO_SLIDES = [
       {
-        cta: "SHOP COZY CANDLES →",
-        title: "Cozy Nook Candles for Quiet Evenings",
-        desc: "Handpicked candles, cork-lid glass jars, and warm evening glow shipped free across India.",
-        img: "244080.png"
-      },
-      {
-        cta: "SHOP EVENING GLOW →",
-        title: "Warm Ambient Glow for Calm Nights",
-        desc: "Bring soft evening warmth to your space with handpicked candles shipped free across India.",
-        img: "244081.png"
-      },
-      {
         cta: "SHOP JAR CANDLES →",
-        title: "Cork-Lid Glass Jar Candles",
-        desc: "Ribbed glass jars with cork lids packed for cozy evenings and gifting across India.",
+        title: "Pink & Lavender Jar Candles (Sold Each)",
+        desc: "Individual glass jar candles with cork lids, small candle combos, and duo sets shipped free across India.",
         img: "244082.png"
+      },
+      {
+        cta: "SHOP SMALL COMBO →",
+        title: "Small Candle Combo · 2 Candles + 1 Extra",
+        desc: "Cozy small candles packed as a 2-candle combo with 1 extra candle included.",
+        img: "244084.png"
+      },
+      {
+        cta: "SHOP DUO SET →",
+        title: "Duo Candle Set · Each Sold Separately",
+        desc: "Warm evening candles where each piece is sold separately across India.",
+        img: "244083.png"
       }
     ];
 
     const REELS = [
-      { tag: "0:28 · Cozy Nook", title: "Handpicked glow for quiet evenings", productId: 1, img: "244079.png" },
-      { tag: "0:24 · Evening Glow", title: "Warm ambient candle styling ideas", productId: 2, img: "244081.png" },
-      { tag: "0:31 · Jar Candles", title: "Cork-lid glass jars for cozy nights", productId: 3, img: "244082.png" }
+      { tag: "0:28 · Jar Candles", title: "Pink & lavender jars sold individually", productId: 1, img: "244082.png" },
+      { tag: "0:24 · Combo Pack", title: "Small candle combo of 2 + 1 extra", productId: 2, img: "244084.png" },
+      { tag: "0:31 · Duo Set", title: "2 candles — each sold separately", productId: 3, img: "244083.png" }
     ];
 
     const REVIEWS = [
       { heading: "Warm, calming evening glow", body: "Soft lighting that makes quiet evenings feel much more relaxing." },
-      { heading: "Great tabletop warmth", body: "Looks cozy on a shelf or side table and pairs easily with slow evenings." },
-      { heading: "Cozy cork-lid jars", body: "Nice jar finish and great for gifting or winding down on a quiet weekend." }
+      { heading: "Handy combo & extra piece", body: "Great value getting a small candle set with an extra candle included." },
+      { heading: "Easy to pick what you want", body: "Nice having options sold individually or as a duo without forcing a big bundle." }
     ];
 
     const FAQ_GENERAL = [
-      { q: "Are these candles good for everyday home use?", a: "Yes. Each candle set is selected for easy, cozy use in bedrooms, living rooms, and quiet corners." },
-      { q: "Do they make good gifts?", a: "Yes. The candle sets and cork-lid jar candles work well for housewarmings, birthdays, and thoughtful gifts." },
+      { q: "Are the pink & lavender jars and duo candles sold separately?", a: "Yes. The pink and lavender jar candles are sold individually per jar, and the duo candles are also sold separately." },
+      { q: "What comes in the small candle combo?", a: "It includes a small candle combo of 2 candles plus 1 extra candle." },
       { q: "What is your return or exchange policy?", a: "If an item arrives damaged or incomplete, reach out on WhatsApp within 48 hours of delivery with photos and we will assist you." },
       { q: "Where is Quiet Nook Goods based?", a: "Quiet Nook Goods is based in Malappuram, Kerala, India, shipping across the country." }
     ];
@@ -2005,8 +2006,8 @@
         courier: "India Post Speed Post",
         awb: "EL482910442IN",
         eta: "Estimated delivery within 2–4 days",
-        items: "Cozy Nook Candles x1",
-        total: 599
+        items: "Pink & Lavender Jar Candles x1",
+        total: 549
       }
     };
 
