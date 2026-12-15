@@ -427,7 +427,7 @@
     /* Hero Banner with Full Photo & Moving Writing */
     .hero-banner {
       position: relative;
-      min-height: 430px;
+      min-height: 440px;
       background: #16261B;
       color: #FFFFFF;
       display: flex;
@@ -441,7 +441,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.78;
+      opacity: 0.8;
       z-index: 0;
       transition: transform 0.65s ease, opacity 0.45s ease;
     }
@@ -449,7 +449,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(14, 24, 17, 0.76) 0%, rgba(14, 24, 17, 0.36) 58%, rgba(14, 24, 17, 0.16) 100%);
+      background: linear-gradient(90deg, rgba(14, 24, 17, 0.78) 0%, rgba(14, 24, 17, 0.36) 60%, rgba(14, 24, 17, 0.14) 100%);
       z-index: 0;
     }
     .hero-inner {
@@ -463,7 +463,7 @@
     @keyframes slideTextIn {
       0% {
         opacity: 0;
-        transform: translateX(28px);
+        transform: translateX(36px);
       }
       100% {
         opacity: 1;
@@ -619,7 +619,7 @@
       cursor: pointer;
     }
 
-    /* Product Grid (supports swipe/scroll + grid) */
+    /* Product Grid & Swipeable Track */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(1, 1fr);
@@ -633,11 +633,12 @@
     }
     .swipe-track {
       display: flex;
+      flex-wrap: nowrap;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       gap: 18px;
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       scrollbar-width: thin;
       cursor: grab;
     }
@@ -2018,6 +2019,7 @@
 
     let annIdx = 0;
     let heroIdx = 0;
+    let heroAutoTimer = null;
     let trackMode = "order";
     let discountRate = 0;
     let activeDetailProduct = null;
@@ -2025,6 +2027,14 @@
     let cart = JSON.parse(localStorage.getItem("qng_cart") || "[]");
     let savedOrders = JSON.parse(localStorage.getItem("qng_orders") || "{}");
     let lastCheckoutOrder = null;
+
+    function startHeroAutoSlide() {
+      clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        heroIdx = (heroIdx + 1) % HERO_SLIDES.length;
+        renderHero();
+      }, 4200);
+    }
 
     function initStore() {
       document.getElementById("topIgLink").href = STORE_CONFIG.instagramUrl;
@@ -2047,6 +2057,7 @@
       mailEl.href = "mailto:" + STORE_CONFIG.email;
 
       renderHero();
+      startHeroAutoSlide();
       renderBestSellers();
       enableDragSwipe(document.getElementById("homeBestSellers"));
       renderCatalog();
@@ -2162,9 +2173,18 @@
     function setHero(idx) {
       heroIdx = idx;
       renderHero();
+      startHeroAutoSlide();
     }
-    function nextHero() { heroIdx = (heroIdx + 1) % HERO_SLIDES.length; renderHero(); }
-    function prevHero() { heroIdx = (heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+    function nextHero() {
+      heroIdx = (heroIdx + 1) % HERO_SLIDES.length;
+      renderHero();
+      startHeroAutoSlide();
+    }
+    function prevHero() {
+      heroIdx = (heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHero();
+      startHeroAutoSlide();
+    }
 
     function renderHero() {
       const s = HERO_SLIDES[heroIdx];
