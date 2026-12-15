@@ -422,7 +422,7 @@
     .view-section { display: none; padding-bottom: 56px; }
     .view-section.active { display: block; }
 
-    /* Hero Banner: Single Active Slide + Full Photo + Moving Text */
+    /* Hero Banner */
     .hero-banner {
       position: relative;
       min-height: 440px;
@@ -1324,7 +1324,7 @@
 
     <div class="search-bar-wrap" id="searchWrap">
       <div class="search-bar-inner">
-        <input type="text" id="globalSearchInput" placeholder="Search embroidery hoops, wooden blocks, soy candles..." oninput="handleSearchInput()" />
+        <input type="text" id="globalSearchInput" placeholder="Search cozy candles, jar candles, evening glow..." oninput="handleSearchInput()" />
         <button class="btn-accent" onclick="switchView('catalog')">Search</button>
       </div>
     </div>
@@ -1420,12 +1420,12 @@
   <!-- HOME VIEW -->
   <main id="view-home" class="view-section active">
     <section class="hero-banner">
-      <img id="heroBgImg" src="244080.png" alt="Quiet Nook Goods Craft Kits" />
+      <img id="heroBgImg" src="244080.png" alt="Quiet Nook Goods Candles" />
       <div class="hero-inner">
         <div class="hero-motion" id="heroMotionBox">
-          <button class="hero-pill-btn" id="heroCtaBtn" onclick="switchView('catalog')">EXPLORE QUIET NOOK GOODS →</button>
-          <h1 id="heroTitle">Slow-Craft Kits for Quiet Afternoons</h1>
-          <p id="heroDesc">Beginner-friendly embroidery hoops &amp; threads, carved wooden floral printing blocks, and soy candle kits shipped free across India.</p>
+          <button class="hero-pill-btn" id="heroCtaBtn" onclick="switchView('catalog')">SHOP COZY CANDLES →</button>
+          <h1 id="heroTitle">Cozy Nook Candles for Quiet Evenings</h1>
+          <p id="heroDesc">Handpicked candles, cork-lid glass jars, and warm evening glow shipped free across India.</p>
         </div>
       </div>
     </section>
@@ -1442,27 +1442,27 @@
     <div class="cat-strip">
       <button class="cat-pill" onclick="openCategory('Linen & Stitch')">
         <div class="cat-circle">
-          <img src="244079.png" alt="Linen and Stitch" />
+          <img src="244079.png" alt="Cozy Nook Candles" />
         </div>
-        <span>Linen &amp; Stitch</span>
+        <span>Cozy Candles</span>
       </button>
       <button class="cat-pill" onclick="openCategory('Wood & Craft')">
         <div class="cat-circle">
-          <img src="244081.png" alt="Wood and Craft" />
+          <img src="244081.png" alt="Evening Glow Candles" />
         </div>
-        <span>Wood &amp; Craft</span>
+        <span>Evening Glow</span>
       </button>
       <button class="cat-pill" onclick="openCategory('Candle & Soap')">
         <div class="cat-circle">
-          <img src="244082.png" alt="Candle and Soap" />
+          <img src="244082.png" alt="Cork Jar Candles" />
         </div>
-        <span>Candle &amp; Soap</span>
+        <span>Jar Candles</span>
       </button>
       <button class="cat-pill" onclick="openCategory('All')">
         <div class="cat-circle">
-          <img src="244083.png" alt="All Kits" />
+          <img src="244083.png" alt="All Candles" />
         </div>
-        <span>All Kits</span>
+        <span>All Candles</span>
       </button>
     </div>
 
@@ -1498,7 +1498,7 @@
         <div class="trust-item">
           <div class="trust-icon">♥</div>
           <h3>Slow Craft Care</h3>
-          <p>Thoughtfully packed kits for cozy makers</p>
+          <p>Thoughtfully packed candles for cozy makers</p>
         </div>
       </div>
 
@@ -1508,7 +1508,7 @@
           <p class="vision-sub">Empowering calm, screen-free creative moments — Quiet Nook Goods Studio</p>
           <div class="stats-row">
             <div>
-              <div class="stat-num">3 Kits</div>
+              <div class="stat-num">3 Sets</div>
               <div class="stat-lbl">Curated Lineup</div>
             </div>
             <div>
@@ -1522,7 +1522,7 @@
           </div>
         </div>
         <div class="vision-art">
-          <img src="244084.png" alt="Quiet Nook Goods Studio Craft Table" />
+          <img src="244084.png" alt="Quiet Nook Goods Studio Candle Table" />
           <p style="font-size: 12.5px; color: var(--muted);">Malappuram, Kerala · Made to Order on Demand</p>
         </div>
       </div>
@@ -1558,9 +1558,9 @@
           <span style="font-size: 13px; color: var(--muted);">Filter:</span>
           <select id="filterCategory" onchange="renderCatalog()">
             <option value="All">Category: All</option>
-            <option value="Linen & Stitch">Linen &amp; Stitch</option>
-            <option value="Wood & Craft">Wood &amp; Craft</option>
-            <option value="Candle & Soap">Candle &amp; Soap</option>
+            <option value="Linen & Stitch">Cozy Candles</option>
+            <option value="Wood & Craft">Evening Glow</option>
+            <option value="Candle & Soap">Jar Candles</option>
           </select>
           <select id="filterAvail" onchange="renderCatalog()">
             <option value="all">Availability: All</option>
@@ -1777,9 +1777,9 @@
         <h1>About us</h1>
         <p style="font-weight: 700; font-size: 13.5px; margin-bottom: 6px;">ABOUT QUIET NOOK GOODS</p>
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
-          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> brings together calm, beginner-friendly craft sets—embroidery hoops and threads, carved wooden floral printing blocks, and warm soy candle kits.
+          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> brings together calm, handpicked candles and cork-lid jar sets for quiet evenings and slow living.
         </p>
-        <img src="244084.png" alt="Quiet Nook Goods Craft Materials" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
+        <img src="244084.png" alt="Quiet Nook Goods Candle Table" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;">
           We operate on a thoughtful made-to-order rhythm with free shipping across India (dispatched within 3–4 days and delivered in 5–8 working days), so every order is packed intentionally without excess waste.
         </p>
@@ -1796,7 +1796,7 @@
       <div class="page-card">
         <h1>Contact us</h1>
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
-          Quiet Nook Goods · Questions about kits, orders, or delivery? Send us a message below or reach out directly.
+          Quiet Nook Goods · Questions about candles, orders, or delivery? Send us a message below or reach out directly.
         </p>
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13px; margin-bottom: 18px; display: grid; gap: 6px;">
           <div><strong>Location:</strong> <span id="contactLocText"></span></div>
@@ -1839,7 +1839,7 @@
           <span class="brand-name">Quiet Nook Goods</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); max-width: 300px;">
-          Curated DIY craft kits and cozy slow-living items. Free shipping across India.
+          Handpicked candles and cozy slow-living items. Free shipping across India.
         </p>
       </div>
       <div class="footer-col">
@@ -1874,7 +1874,7 @@
       <div>
         <div style="font-size: 15px; font-weight: 700; margin-bottom: 4px;">Stay Connected with Quiet Nook Goods</div>
         <p style="font-size: 12.5px; color: var(--muted); max-width: 440px;">
-          Connect with us for order queries, kit ideas, and updates from @quietnookgoods.
+          Connect with us for order queries, candle releases, and updates from @quietnookgoods.
         </p>
       </div>
     </div>
@@ -1903,9 +1903,9 @@
     const PRODUCTS = [
       {
         id: 1,
-        title: "Embroidery Hoop & Threads Set",
-        subtitle: "3 hoops, 20 multi threads, needles & craft tools",
-        description: "Includes 3 embroidery hoops, 20 colorful threads, needles, and starter craft tools so you can practice stitches and floral motifs right at home.",
+        title: "Cozy Nook Candles",
+        subtitle: "Handpicked glow for quiet evenings",
+        description: "Warm evening candles crafted for calm corners, cozy reading nooks, and relaxing home lighting.",
         category: "Linen & Stitch",
         price: 599,
         oldPrice: 799,
@@ -1917,9 +1917,9 @@
       },
       {
         id: 2,
-        title: "Wooden Floral Printing Blocks",
-        subtitle: "Carved botanical wooden stamps for fabric & paper",
-        description: "Hand-carved botanical wooden blocks designed for stamping crisp leaf and flower prints onto cotton fabric, tote bags, journals, and paper.",
+        title: "Evening Glow Candle Set",
+        subtitle: "Warm ambient glow for calm nights",
+        description: "Soft, inviting candle pieces styled to bring gentle warmth to shelves, side tables, and quiet evenings.",
         category: "Wood & Craft",
         price: 499,
         oldPrice: 649,
@@ -1931,9 +1931,9 @@
       },
       {
         id: 3,
-        title: "DIY Soy Wax Candle Making Kit",
-        subtitle: "Natural soy wax, wicks, jars & scent essentials",
-        description: "Everything you need for a calm evening candle-making session: natural soy wax flakes, cotton wicks, jars, and soothing scent essentials.",
+        title: "Cork-Lid Glass Jar Candles",
+        subtitle: "Ribbed glass jars with natural cork lids",
+        description: "Decorative ribbed glass jar candles finished with cork lids for cozy gifting and everyday tabletop warmth.",
         category: "Candle & Soap",
         price: 649,
         oldPrice: 849,
@@ -1947,46 +1947,46 @@
 
     const ANNOUNCEMENTS = [
       "FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND",
-      "3 CURATED CRAFT & CANDLE ITEMS · DIRECT UPI & WHATSAPP ORDERING",
+      "3 CURATED CANDLE SETS · DIRECT UPI & WHATSAPP ORDERING",
       "DISPATCHED IN 3–4 DAYS · DELIVERED IN 5–8 WORKING DAYS"
     ];
 
     const HERO_SLIDES = [
       {
-        cta: "EXPLORE QUIET NOOK GOODS →",
-        title: "Slow-Craft Kits for Quiet Afternoons",
-        desc: "Beginner-friendly embroidery hoops & threads, carved wooden floral printing blocks, and soy candle kits shipped free across India.",
+        cta: "SHOP COZY CANDLES →",
+        title: "Cozy Nook Candles for Quiet Evenings",
+        desc: "Handpicked candles, cork-lid glass jars, and warm evening glow shipped free across India.",
         img: "244080.png"
       },
       {
-        cta: "SHOP WOODEN BLOCKS →",
-        title: "Carved Botanical Woodblocks for Fabric & Paper",
-        desc: "Press crisp floral patterns onto tote bags, linen, and handmade cards with tactile hand-carved wooden stamps.",
+        cta: "SHOP EVENING GLOW →",
+        title: "Warm Ambient Glow for Calm Nights",
+        desc: "Bring soft evening warmth to your space with handpicked candles shipped free across India.",
         img: "244081.png"
       },
       {
-        cta: "SHOP SOY CANDLE KIT →",
-        title: "Warm Evening Rituals with Soy Wax",
-        desc: "Natural soy wax, wicks, jars, and scent essentials packed for cozy weekend candle making across India.",
+        cta: "SHOP JAR CANDLES →",
+        title: "Cork-Lid Glass Jar Candles",
+        desc: "Ribbed glass jars with cork lids packed for cozy evenings and gifting across India.",
         img: "244082.png"
       }
     ];
 
     const REELS = [
-      { tag: "0:28 · Embroidery", title: "Hoops, 20 threads & beginner stitching tools", productId: 1, img: "244079.png" },
-      { tag: "0:24 · Woodblocks", title: "Botanical wooden block printing ideas", productId: 2, img: "244081.png" },
-      { tag: "0:31 · Soy Candle", title: "Pouring a warm candle at home", productId: 3, img: "244082.png" }
+      { tag: "0:28 · Cozy Nook", title: "Handpicked glow for quiet evenings", productId: 1, img: "244079.png" },
+      { tag: "0:24 · Evening Glow", title: "Warm ambient candle styling ideas", productId: 2, img: "244081.png" },
+      { tag: "0:31 · Jar Candles", title: "Cork-lid glass jars for cozy nights", productId: 3, img: "244082.png" }
     ];
 
     const REVIEWS = [
-      { heading: "Clean, calming stitch set", body: "Came with three hoop sizes and plenty of thread colors to try beginner patterns right away." },
-      { heading: "Crisp botanical prints", body: "The carved floral blocks stamp cleanly onto cotton and craft paper with a relaxing slow-craft feel." },
-      { heading: "Cozy candle evening", body: "Easy to set up and great for gifting or winding down on a quiet weekend." }
+      { heading: "Warm, calming evening glow", body: "Soft lighting that makes quiet evenings feel much more relaxing." },
+      { heading: "Great tabletop warmth", body: "Looks cozy on a shelf or side table and pairs easily with slow evenings." },
+      { heading: "Cozy cork-lid jars", body: "Nice jar finish and great for gifting or winding down on a quiet weekend." }
     ];
 
     const FAQ_GENERAL = [
-      { q: "Are these items suitable for beginners?", a: "Yes. Each item is chosen for easy, hands-on use at home without requiring specialized studio equipment." },
-      { q: "Can both men and women enjoy these kits?", a: "Yes. All kits and items are designed for anyone who enjoys creative hobbies, gifting, or calm home projects." },
+      { q: "Are these candles good for everyday home use?", a: "Yes. Each candle set is selected for easy, cozy use in bedrooms, living rooms, and quiet corners." },
+      { q: "Do they make good gifts?", a: "Yes. The candle sets and cork-lid jar candles work well for housewarmings, birthdays, and thoughtful gifts." },
       { q: "What is your return or exchange policy?", a: "If an item arrives damaged or incomplete, reach out on WhatsApp within 48 hours of delivery with photos and we will assist you." },
       { q: "Where is Quiet Nook Goods based?", a: "Quiet Nook Goods is based in Malappuram, Kerala, India, shipping across the country." }
     ];
@@ -2005,7 +2005,7 @@
         courier: "India Post Speed Post",
         awb: "EL482910442IN",
         eta: "Estimated delivery within 2–4 days",
-        items: "Embroidery Hoop & Threads Set x1",
+        items: "Cozy Nook Candles x1",
         total: 599
       }
     };
