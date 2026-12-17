@@ -1324,7 +1324,7 @@
 
     <div class="search-bar-wrap" id="searchWrap">
       <div class="search-bar-inner">
-        <input type="text" id="globalSearchInput" placeholder="Search jar candles, combo packs, duo candles..." oninput="handleSearchInput()" />
+        <input type="text" id="globalSearchInput" placeholder="Search jar candles, combo packs, pillar or lantern candles..." oninput="handleSearchInput()" />
         <button class="btn-accent" onclick="switchView('catalog')">Search</button>
       </div>
     </div>
@@ -1424,8 +1424,8 @@
       <div class="hero-inner">
         <div class="hero-motion" id="heroMotionBox">
           <button class="hero-pill-btn" id="heroCtaBtn" onclick="switchView('catalog')">SHOP CANDLES →</button>
-          <h1 id="heroTitle">Cozy Nook Candles for Quiet Evenings</h1>
-          <p id="heroDesc">Individual pink &amp; lavender jar candles, small candle combos, and duo sets shipped free across India.</p>
+          <h1 id="heroTitle">Cozy Nook Candles Sold Individually</h1>
+          <p id="heroDesc">Separate lavender and pink jar candles, small 2+2 candle combos, and individual pillar &amp; lantern candles across India.</p>
         </div>
       </div>
     </section>
@@ -1452,11 +1452,11 @@
         </div>
         <span>Combo Sets</span>
       </button>
-      <button class="cat-pill" onclick="openCategory('Duo Sets')">
+      <button class="cat-pill" onclick="openCategory('Single Candles')">
         <div class="cat-circle">
-          <img src="244083.png" alt="Duo Sets" />
+          <img src="244083.png" alt="Single Candles" />
         </div>
-        <span>Duo Sets</span>
+        <span>Single Candles</span>
       </button>
       <button class="cat-pill" onclick="openCategory('All')">
         <div class="cat-circle">
@@ -1508,8 +1508,8 @@
           <p class="vision-sub">Empowering calm, screen-free creative moments — Quiet Nook Goods Studio</p>
           <div class="stats-row">
             <div>
-              <div class="stat-num">3 Sets</div>
-              <div class="stat-lbl">Curated Lineup</div>
+              <div class="stat-num">5 Items</div>
+              <div class="stat-lbl">Separate Listings</div>
             </div>
             <div>
               <div class="stat-num">5–8 Days</div>
@@ -1522,7 +1522,7 @@
           </div>
         </div>
         <div class="vision-art">
-          <img src="244084.png" alt="Quiet Nook Goods Studio Candle Table" />
+          <img src="244084.png" alt="Quiet Nook Goods Small Candle Combo" />
           <p style="font-size: 12.5px; color: var(--muted);">Malappuram, Kerala · Made to Order on Demand</p>
         </div>
       </div>
@@ -1560,7 +1560,7 @@
             <option value="All">Category: All</option>
             <option value="Jar Candles">Jar Candles</option>
             <option value="Combo Sets">Combo Sets</option>
-            <option value="Duo Sets">Duo Sets</option>
+            <option value="Single Candles">Single Candles</option>
           </select>
           <select id="filterAvail" onchange="renderCatalog()">
             <option value="all">Availability: All</option>
@@ -1569,8 +1569,8 @@
           </select>
           <select id="filterPrice" onchange="renderCatalog()">
             <option value="all">Price: Any</option>
-            <option value="under600">Under ₹600</option>
-            <option value="600plus">₹600 and above</option>
+            <option value="under300">Under ₹300</option>
+            <option value="300plus">₹300 and above</option>
           </select>
         </div>
         <div style="display: flex; align-items: center; gap: 14px;">
@@ -1582,7 +1582,7 @@
               <option value="price-desc">Price, high to low</option>
             </select>
           </label>
-          <span id="catalogCount" style="font-size: 13px; color: var(--muted);">3 products</span>
+          <span id="catalogCount" style="font-size: 13px; color: var(--muted);">5 products</span>
         </div>
       </div>
       <div class="product-grid" id="catalogGrid"></div>
@@ -1777,9 +1777,9 @@
         <h1>About us</h1>
         <p style="font-weight: 700; font-size: 13.5px; margin-bottom: 6px;">ABOUT QUIET NOOK GOODS</p>
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
-          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> brings together calm, handpicked candles, small candle combos, and jar sets for quiet evenings and slow living.
+          Born in Malappuram, Kerala, <strong>Quiet Nook Goods</strong> offers separate jar candles, small candle combos, and individual pillar &amp; lantern candles for quiet evenings and slow living.
         </p>
-        <img src="244084.png" alt="Quiet Nook Goods Candle Table" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
+        <img src="244084.png" alt="Quiet Nook Goods Small Candle Combo" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 16px;" />
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;">
           We operate on a thoughtful made-to-order rhythm with free shipping across India (dispatched within 3–4 days and delivered in 5–8 working days), so every order is packed intentionally without excess waste.
         </p>
@@ -1796,7 +1796,7 @@
       <div class="page-card">
         <h1>Contact us</h1>
         <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
-          Quiet Nook Goods · Questions about candles, orders, or delivery? Send us a message below or reach out directly.
+          Quiet Nook Goods · Questions about individual candles, combos, orders, or delivery? Send us a message below or reach out directly.
         </p>
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13px; margin-bottom: 18px; display: grid; gap: 6px;">
           <div><strong>Location:</strong> <span id="contactLocText"></span></div>
@@ -1839,7 +1839,7 @@
           <span class="brand-name">Quiet Nook Goods</span>
         </div>
         <p style="font-size: 13px; color: var(--muted); max-width: 300px;">
-          Handpicked candles, combos, and cozy slow-living items. Free shipping across India.
+          Individual jar candles, combos, and cozy slow-living items. Free shipping across India.
         </p>
       </div>
       <div class="footer-col">
@@ -1900,17 +1900,16 @@
     const GPAY_ICON_HTML = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8F0FE"/><path d="M16.5 11.8h-4.3v1.9h2.5c-.2 1-.9 1.7-2.5 1.7a3.2 3.2 0 1 1 0-6.4c.8 0 1.5.3 2 .8l1.4-1.4A5.1 5.1 0 1 0 12.2 17c2.9 0 4.7-2 4.7-4.8 0-.2 0-.3-.4-.4Z" fill="#1A73E8"/></svg><span>G Pay</span>`;
     const PAYPAL_ICON_HTML = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="12" rx="3" fill="#003087"/><rect x="8" y="8" width="13" height="12" rx="3" fill="#0079C1"/></svg><span>PayPal</span>`;
 
-    // Update price, oldPrice, and discountLabel below whenever you want to set final prices
     const PRODUCTS = [
       {
         id: 1,
-        title: "Pink & Lavender Jar Candles",
-        subtitle: "Sold individually (each jar)",
-        description: "Single cork-lid glass jar candle in lavender or pink for calm shelves, side tables, and quiet evenings.",
+        title: "Lavender Jar Candle",
+        subtitle: "Sold individually (1 cork-lid jar)",
+        description: "Single lavender cork-lid glass jar candle sold separately for calm corners and quiet evenings.",
         category: "Jar Candles",
-        price: 549,
-        oldPrice: 699,
-        discountLabel: "Price set later",
+        price: 299,
+        oldPrice: 399,
+        discountLabel: "Single jar",
         ratingCount: 14,
         inStock: true,
         bestSeller: true,
@@ -1918,28 +1917,56 @@
       },
       {
         id: 2,
-        title: "Small Candle Combo (Pack of 2 + 1 Extra)",
-        subtitle: "Combo of 2 small candles + 1 extra candle",
-        description: "Small candle combo featuring two candles plus one extra candle for warm evening lighting and gifting.",
+        title: "Pink Jar Candle",
+        subtitle: "Sold individually (1 cork-lid jar)",
+        description: "Single pink cork-lid glass jar candle sold separately for tabletop warmth and cozy spaces.",
+        category: "Jar Candles",
+        price: 299,
+        oldPrice: 399,
+        discountLabel: "Single jar",
+        ratingCount: 12,
+        inStock: true,
+        bestSeller: true,
+        img: "244082.png"
+      },
+      {
+        id: 3,
+        title: "Small Candle Combo (2 Combos of 2 · 4 Candles)",
+        subtitle: "2 combos of 2 candles each (4 candles total)",
+        description: "Small candle combo arranged as two combos of two candles each (4 candles total, without the extra 3rd candle on one side).",
         category: "Combo Sets",
         price: 499,
         oldPrice: 649,
-        discountLabel: "Price set later",
+        discountLabel: "2+2 combo",
         ratingCount: 11,
         inStock: true,
         bestSeller: true,
         img: "244084.png"
       },
       {
-        id: 3,
-        title: "Duo Candle Set (Sold Separately)",
-        subtitle: "2 candles · each sold separately",
-        description: "Featured pair of candles where each candle is sold separately so you can pick the one you want.",
-        category: "Duo Sets",
-        price: 399,
-        oldPrice: 529,
-        discountLabel: "Price set later",
+        id: 4,
+        title: "Ribbed Pillar Candle (Sold Separately)",
+        subtitle: "Single pillar candle · sold separately",
+        description: "Individual textured ribbed pillar candle sold separately—not bundled as a set.",
+        category: "Single Candles",
+        price: 249,
+        oldPrice: 329,
+        discountLabel: "Single piece",
         ratingCount: 9,
+        inStock: true,
+        bestSeller: true,
+        img: "244083.png"
+      },
+      {
+        id: 5,
+        title: "Glass Lantern Candle (Sold Separately)",
+        subtitle: "Single lantern candle · sold separately",
+        description: "Individual glass lantern candle sold separately for warm accent lighting on desks and shelves.",
+        category: "Single Candles",
+        price: 299,
+        oldPrice: 399,
+        discountLabel: "Single piece",
+        ratingCount: 8,
         inStock: true,
         bestSeller: true,
         img: "244083.png"
@@ -1948,47 +1975,47 @@
 
     const ANNOUNCEMENTS = [
       "FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND",
-      "PINK & LAVENDER JARS · SMALL COMBO (2 + 1 EXTRA) · DUO SET",
+      "LAVENDER & PINK JARS SOLD EACH · 2+2 COMBO · SEPARATE CANDLES",
       "DISPATCHED IN 3–4 DAYS · DELIVERED IN 5–8 WORKING DAYS"
     ];
 
     const HERO_SLIDES = [
       {
         cta: "SHOP JAR CANDLES →",
-        title: "Pink & Lavender Jar Candles (Sold Each)",
-        desc: "Individual glass jar candles with cork lids, small candle combos, and duo sets shipped free across India.",
+        title: "Lavender & Pink Jar Candles Sold Each",
+        desc: "Individual lavender and pink cork-lid jar candles plus small 2+2 combos and separate candles shipped free across India.",
         img: "244082.png"
       },
       {
         cta: "SHOP SMALL COMBO →",
-        title: "Small Candle Combo · 2 Candles + 1 Extra",
-        desc: "Cozy small candles packed as a 2-candle combo with 1 extra candle included.",
+        title: "Small Candle Combo · 2 Combos of 2 (4 Total)",
+        desc: "Two combos of two candles each (4 candles total) for warm evening lighting across India.",
         img: "244084.png"
       },
       {
-        cta: "SHOP DUO SET →",
-        title: "Duo Candle Set · Each Sold Separately",
-        desc: "Warm evening candles where each piece is sold separately across India.",
+        cta: "SHOP SINGLE CANDLES →",
+        title: "Pillar & Lantern Candles Sold Separately",
+        desc: "Pick the ribbed pillar candle or glass lantern candle individually—each sold on its own.",
         img: "244083.png"
       }
     ];
 
     const REELS = [
-      { tag: "0:28 · Jar Candles", title: "Pink & lavender jars sold individually", productId: 1, img: "244082.png" },
-      { tag: "0:24 · Combo Pack", title: "Small candle combo of 2 + 1 extra", productId: 2, img: "244084.png" },
-      { tag: "0:31 · Duo Set", title: "2 candles — each sold separately", productId: 3, img: "244083.png" }
+      { tag: "0:28 · Jar Candles", title: "Lavender & pink jars sold separately", productId: 1, img: "244082.png" },
+      { tag: "0:24 · Combo Pack", title: "Small candle combo · 2 combos of 2 (4 total)", productId: 3, img: "244084.png" },
+      { tag: "0:31 · Sold Separately", title: "Individual pillar & lantern candles", productId: 4, img: "244083.png" }
     ];
 
     const REVIEWS = [
-      { heading: "Warm, calming evening glow", body: "Soft lighting that makes quiet evenings feel much more relaxing." },
-      { heading: "Handy combo & extra piece", body: "Great value getting a small candle set with an extra candle included." },
-      { heading: "Easy to pick what you want", body: "Nice having options sold individually or as a duo without forcing a big bundle." }
+      { heading: "Sold separately just as needed", body: "Love being able to grab a single lavender or pink jar without buying a forced bundle." },
+      { heading: "Clean 2+2 combo layout", body: "Easy to split and style across quiet corners and gift bags." },
+      { heading: "Individual pillar & lantern options", body: "Simple pricing for each candle sold on its own." }
     ];
 
     const FAQ_GENERAL = [
-      { q: "Are the pink & lavender jars and duo candles sold separately?", a: "Yes. The pink and lavender jar candles are sold individually per jar, and the duo candles are also sold separately." },
-      { q: "What comes in the small candle combo?", a: "It includes a small candle combo of 2 candles plus 1 extra candle." },
-      { q: "What is your return or exchange policy?", a: "If an item arrives damaged or incomplete, reach out on WhatsApp within 48 hours of delivery with photos and we will assist you." },
+      { q: "Are the lavender and pink jars sold separately?", a: "Yes. Lavender Jar Candle and Pink Jar Candle are listed separately so you can buy one or both individually." },
+      { q: "How is the small candle combo structured?", a: "It is set up as two combos of 2 candles each (4 candles total) rather than having an extra 3rd candle on one side." },
+      { q: "Are the pillar and lantern candles sold as a duo or separately?", a: "They are sold separately as individual items—Ribbed Pillar Candle (Sold Separately) and Glass Lantern Candle (Sold Separately)." },
       { q: "Where is Quiet Nook Goods based?", a: "Quiet Nook Goods is based in Malappuram, Kerala, India, shipping across the country." }
     ];
 
@@ -2006,8 +2033,8 @@
         courier: "India Post Speed Post",
         awb: "EL482910442IN",
         eta: "Estimated delivery within 2–4 days",
-        items: "Pink & Lavender Jar Candles x1",
-        total: 549
+        items: "Lavender Jar Candle x1",
+        total: 299
       }
     };
 
@@ -2267,8 +2294,8 @@
         if (cat !== "All" && p.category !== cat) return false;
         if (avail === "in" && !p.inStock) return false;
         if (avail === "out" && p.inStock) return false;
-        if (price === "under600" && p.price >= 600) return false;
-        if (price === "600plus" && p.price < 600) return false;
+        if (price === "under300" && p.price >= 300) return false;
+        if (price === "300plus" && p.price < 300) return false;
         if (q && !p.title.toLowerCase().includes(q) && !p.subtitle.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q)) return false;
         return true;
       });
