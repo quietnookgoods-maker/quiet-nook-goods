@@ -1569,8 +1569,8 @@
           </select>
           <select id="filterPrice" onchange="renderCatalog()">
             <option value="all">Price: Any</option>
-            <option value="under300">Under ₹300</option>
-            <option value="300plus">₹300 and above</option>
+            <option value="under200">Under ₹200</option>
+            <option value="200plus">₹200 and above</option>
           </select>
         </div>
         <div style="display: flex; align-items: center; gap: 14px;">
@@ -1907,8 +1907,8 @@
         subtitle: "Sold individually (1 cork-lid jar)",
         description: "Single lavender cork-lid glass jar candle sold separately for calm corners and quiet evenings.",
         category: "Jar Candles",
-        price: 299,
-        oldPrice: 399,
+        price: 200,
+        oldPrice: 299,
         discountLabel: "Single jar",
         ratingCount: 14,
         inStock: true,
@@ -1921,8 +1921,8 @@
         subtitle: "Sold individually (1 cork-lid jar)",
         description: "Single pink cork-lid glass jar candle sold separately for tabletop warmth and cozy spaces.",
         category: "Jar Candles",
-        price: 299,
-        oldPrice: 399,
+        price: 200,
+        oldPrice: 299,
         discountLabel: "Single jar",
         ratingCount: 12,
         inStock: true,
@@ -1935,8 +1935,8 @@
         subtitle: "2 combos of 2 candles each (4 candles total)",
         description: "Small candle combo arranged as two combos of two candles each (4 candles total, without the extra 3rd candle on one side).",
         category: "Combo Sets",
-        price: 499,
-        oldPrice: 649,
+        price: 99,
+        oldPrice: 179,
         discountLabel: "2+2 combo",
         ratingCount: 11,
         inStock: true,
@@ -1949,8 +1949,8 @@
         subtitle: "Single pillar candle · sold separately",
         description: "Individual textured ribbed pillar candle sold separately—not bundled as a set.",
         category: "Single Candles",
-        price: 249,
-        oldPrice: 329,
+        price: 170,
+        oldPrice: 249,
         discountLabel: "Single piece",
         ratingCount: 9,
         inStock: true,
@@ -1963,8 +1963,8 @@
         subtitle: "Single lantern candle · sold separately",
         description: "Individual glass lantern candle sold separately for warm accent lighting on desks and shelves.",
         category: "Single Candles",
-        price: 299,
-        oldPrice: 399,
+        price: 170,
+        oldPrice: 249,
         discountLabel: "Single piece",
         ratingCount: 8,
         inStock: true,
@@ -1975,7 +1975,7 @@
 
     const ANNOUNCEMENTS = [
       "FREE SHIPPING ACROSS INDIA · MADE TO ORDER ON DEMAND",
-      "LAVENDER & PINK JARS SOLD EACH · 2+2 COMBO · SEPARATE CANDLES",
+      "LAVENDER & PINK JARS ₹200 · 2+2 COMBO ₹99 · SINGLE CANDLES ₹170",
       "DISPATCHED IN 3–4 DAYS · DELIVERED IN 5–8 WORKING DAYS"
     ];
 
@@ -1983,27 +1983,27 @@
       {
         cta: "SHOP JAR CANDLES →",
         title: "Lavender & Pink Jar Candles Sold Each",
-        desc: "Individual lavender and pink cork-lid jar candles plus small 2+2 combos and separate candles shipped free across India.",
+        desc: "Individual lavender and pink cork-lid jar candles (₹200 each) plus small 2+2 combos and separate candles shipped free across India.",
         img: "Pink Ribbed Candle with Cork Lid.png"
       },
       {
         cta: "SHOP SMALL COMBO →",
         title: "Small Candle Combo · 2 Combos of 2 (4 Total)",
-        desc: "Two combos of two candles each (4 candles total) for warm evening lighting across India.",
+        desc: "Two combos of two candles each (4 candles total) at ₹99 for warm evening lighting across India.",
         img: "Four-Candle Iridescent Glow.png"
       },
       {
         cta: "SHOP SINGLE CANDLES →",
         title: "Pillar & Lantern Candles Sold Separately",
-        desc: "Pick the ribbed pillar candle or glass lantern candle individually—each sold on its own.",
+        desc: "Pick the ribbed pillar candle or glass lantern candle individually at ₹170 each—sold on its own.",
         img: "Warm Glowing Glass Lantern Candle.png"
       }
     ];
 
     const REELS = [
-      { tag: "0:28 · Jar Candles", title: "Pink & lavender jars sold separately", productId: 2, img: "Pink Ribbed Candle with Cork Lid.png" },
-      { tag: "0:24 · Combo Pack", title: "Small candle combo · 2 combos of 2 (4 total)", productId: 3, img: "Four-Candle Iridescent Glow.png" },
-      { tag: "0:31 · Sold Separately", title: "Individual pillar & lantern candles", productId: 4, img: "Cozy Candlelight on Dark Wood.png" }
+      { tag: "0:28 · Jar Candles", title: "Pink & lavender jars sold separately · ₹200", productId: 2, img: "Pink Ribbed Candle with Cork Lid.png" },
+      { tag: "0:24 · Combo Pack", title: "Small candle combo · 2 combos of 2 · ₹99", productId: 3, img: "Four-Candle Iridescent Glow.png" },
+      { tag: "0:31 · Sold Separately", title: "Individual pillar & lantern candles · ₹170", productId: 4, img: "Cozy Candlelight on Dark Wood.png" }
     ];
 
     const REVIEWS = [
@@ -2013,9 +2013,9 @@
     ];
 
     const FAQ_GENERAL = [
-      { q: "Are the lavender and pink jars sold separately?", a: "Yes. Lavender Jar Candle and Pink Jar Candle are listed separately so you can buy one or both individually." },
-      { q: "How is the small candle combo structured?", a: "It is set up as two combos of 2 candles each (4 candles total) rather than having an extra 3rd candle on one side." },
-      { q: "Are the pillar and lantern candles sold as a duo or separately?", a: "They are sold separately as individual items—Ribbed Pillar Candle (Sold Separately) and Glass Lantern Candle (Sold Separately)." },
+      { q: "Are the lavender and pink jars sold separately?", a: "Yes. Lavender Jar Candle and Pink Jar Candle are listed separately at ₹200 each so you can buy one or both individually." },
+      { q: "How is the small candle combo structured?", a: "It is set up as two combos of 2 candles each (4 candles total) at ₹99 rather than having an extra 3rd candle on one side." },
+      { q: "Are the pillar and lantern candles sold as a duo or separately?", a: "They are sold separately as individual items at ₹170 each—Ribbed Pillar Candle (Sold Separately) and Glass Lantern Candle (Sold Separately)." },
       { q: "Where is Quiet Nook Goods based?", a: "Quiet Nook Goods is based in Malappuram, Kerala, India, shipping across the country." }
     ];
 
@@ -2034,7 +2034,7 @@
         awb: "EL482910442IN",
         eta: "Estimated delivery within 2–4 days",
         items: "Lavender Jar Candle x1",
-        total: 299
+        total: 200
       }
     };
 
@@ -2076,6 +2076,13 @@
       const mailEl = document.getElementById("contactEmailLink");
       mailEl.textContent = STORE_CONFIG.email;
       mailEl.href = "mailto:" + STORE_CONFIG.email;
+
+      // Sync any existing cart item prices with updated catalog prices
+      cart = cart.map(item => {
+        const latest = PRODUCTS.find(p => p.id === item.id);
+        return latest ? { ...item, title: latest.title, subtitle: latest.subtitle, price: latest.price, img: latest.img } : item;
+      });
+      localStorage.setItem("qng_cart", JSON.stringify(cart));
 
       renderHero();
       startHeroAutoSlide();
@@ -2294,8 +2301,8 @@
         if (cat !== "All" && p.category !== cat) return false;
         if (avail === "in" && !p.inStock) return false;
         if (avail === "out" && p.inStock) return false;
-        if (price === "under300" && p.price >= 300) return false;
-        if (price === "300plus" && p.price < 300) return false;
+        if (price === "under200" && p.price >= 200) return false;
+        if (price === "200plus" && p.price < 200) return false;
         if (q && !p.title.toLowerCase().includes(q) && !p.subtitle.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q)) return false;
         return true;
       });
